@@ -1,0 +1,27 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+pub mod Scanner
+pub mod Grammar
+
+from Rattle.core.specs.Lemmas.Auto use auto
+from Rattle.core.specs.Lemmas.Text.Str use test_in, test_out
+from Rattle.core.specs.Lemmas.Unsafe.Elements use with_last
+from Rattle.rattle_json.crate.needs use
+    parse-returns-clause-grammar-goal, parse-returns-clause-invalid-goal, parse-returns-clause-ranges-goal
+from Rattle.rattle_json.crate.proofs.Grammar use correct, ordered, rejects
+from std.List use reverse-append, append-nil
+
+-- with_last and reverse-append bridge Vec.pop and the next grammar symbol.
+pub ruleset default_tactic = (auto, with_last, reverse-append, append-nil, test_in, test_out)
+
+pub parse-returns-clause-grammar {𝓁} : parse-returns-clause-grammar-goal {𝓁}
+parse-returns-clause-grammar known = correct known.args.input.now _ known.parse_bytes.ensures.value
+
+pub parse-returns-clause-invalid {𝓁} : parse-returns-clause-invalid-goal {𝓁}
+parse-returns-clause-invalid known =
+    rejects known.args.input.now known.parse_bytes.result (parse-returns-clause-grammar known)
+
+pub parse-returns-clause-ranges {𝓁} : parse-returns-clause-ranges-goal {𝓁}
+parse-returns-clause-ranges known es ok =
+    ordered known.args.input.now es ((parse-returns-clause-grammar known es).0 ok)

@@ -1,0 +1,26 @@
+-- Lexical derivations. The indices are the current DFA state, token start,
+-- byte position, remaining bytes and the list of tokens they produce.
+from RattleGenerated.Prelude use List, [], ℕ, ◌∷◌, ◌≡◌, ◌+◌
+from Rattle.rattle_json.types use
+    Token, Number, dfa-Mode as Mode, Idle, Skip, Emit, Grow, NumberEnd
+from Rattle.rattle_json.specs.Dfa use step, finish
+
+abbrev pub Lexeme : Type 0
+Lexeme = Token × ℕ × ℕ
+
+pub data Lexes : Mode → ℕ → ℕ → List ℕ → List Lexeme → Type 0 where
+  end : {m : Mode} {a i : ℕ} → finish m ≡ Skip → Lexes m a i [] []
+  last : {m : Mode} {a i : ℕ} {t : Token}
+      → finish m ≡ Emit t → Lexes m a i [] [ (t, a, i) ]
+  space : {m : Mode} {a i b : ℕ} {bs : List ℕ} {ts : List Lexeme}
+      → step m b ≡ Skip → Lexes Idle (i + 1) (i + 1) bs ts
+      → Lexes m a i (b ∷ bs) ts
+  more : {m n : Mode} {a i b : ℕ} {bs : List ℕ} {ts : List Lexeme}
+      → step m b ≡ Grow n → Lexes n a (i + 1) bs ts
+      → Lexes m a i (b ∷ bs) ts
+  token : {m : Mode} {a i b : ℕ} {bs : List ℕ} {ts : List Lexeme} {t : Token}
+      → step m b ≡ Emit t → Lexes Idle (i + 1) (i + 1) bs ts
+      → Lexes m a i (b ∷ bs) ((t, a, i + 1) ∷ ts)
+  number : {m : Mode} {a i b : ℕ} {bs : List ℕ} {ts : List Lexeme}
+      → step m b ≡ NumberEnd → Lexes Idle i i (b ∷ bs) ts
+      → Lexes m a i (b ∷ bs) ((Number, a, i) ∷ ts)

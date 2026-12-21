@@ -1,0 +1,24 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from RattleGenerated.Prelude use [], length, ◌+◌, ◌∷◌, ◌≡◌
+from Rattle.rattle_json.crate.given use lexer-lex-given, parse_tokens-given
+from Rattle.rattle_json.specs use run
+from Rattle.rattle_json.specs.Lex use scan, lex
+from Rattle.rattle_json.types use Value
+from std.List use reverse
+
+-- At either loop head, running the specification on what remains must
+-- produce the same result as starting afresh on the original input.
+abbrev pub lexer-lex {𝓁} : lexer-lex-given {𝓁, _}
+lexer-lex = record {
+  loop-byte = λ now.
+      (now.i + length now.byte-iterator ≡ length now.input.now)
+      × (scan now.state now.i now.byte-iterator ≡ lex now.input.now);
+}
+
+abbrev pub parse_tokens {𝓁} : parse_tokens-given {𝓁, _}
+parse_tokens = record {
+  loop-token = λ now.
+      run (reverse now.stack) now.events now.token-iterator ≡ run [ Value ] [] now.tokens.now;
+}

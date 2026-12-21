@@ -1,0 +1,2 @@
+# Supply the checkout with --override_module=rattle=/path/to/rattle/rattle.
+bazel_dep(name = "rattle")

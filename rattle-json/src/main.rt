@@ -1,0 +1,213 @@
+//! JSON parser with a typed event stream. All offsets are UTF-8 byte offsets.
+#![targets("x86_64-linux")]
+
+mod dfa;
+mod lexer;
+
+#[derive(Copy, Clone)]
+enum Token {
+    Null, True, False, Number, StringLit,
+    LBracket, RBracket, LBrace, RBrace, Colon, Comma,
+}
+
+#[derive(Copy, Clone)]
+pub enum Event {
+    NullValue, TrueValue, FalseValue, NumberValue, StringValue, Key,
+    StartArray, EndArray, StartObject, EndObject,
+}
+
+type Lexeme = (Token, usize, usize);
+/// (event, inclusive start, exclusive end) in the original byte slice.
+pub type Spanned = (Event, usize, usize);
+
+// Each symbol stands for the part of a production still to be parsed.
+#[derive(Copy, Clone)]
+enum Symbol { Value, ArrayHead, ArrayTail, ObjectHead, Member, Separator, ObjectTail }
+
+#[derive(Copy, Clone)]
+enum Rule {
+    Reject,
+    Finish(Event),
+    One(Symbol, Option<Event>),
+    Two(Symbol, Symbol, Option<Event>),
+}
+
+use Symbol::*;
+use Rule::*;
+use Event::*;
+
+#[total]
+fn value(token: Token) -> Rule
+    ensures { specs.expansion result ≡ specs.production types.Value token }
+{
+    match token {
+        Token::LBrace => One(ObjectHead, Some(StartObject)),
+        Token::LBracket => One(ArrayHead, Some(StartArray)),
+        Token::StringLit => Finish(StringValue),
+        Token::Number => Finish(NumberValue),
+        Token::Null => Finish(NullValue),
+        Token::True => Finish(TrueValue),
+        Token::False => Finish(FalseValue),
+        _ => Reject,
+    }
+}
+
+#[total]
+fn predict(top: Symbol, token: Token) -> Rule
+    ensures { specs.expansion result ≡ specs.production top token }
+{
+    match top {
+        Value => value(token),
+        // Only the first position admits an empty array. Otherwise parse
+        // a value and resume at ArrayTail, even if the value is nested.
+        ArrayHead => match token {
+            Token::RBracket => Finish(EndArray),
+            _ => match value(token) {
+                Finish(e) => One(ArrayTail, Some(e)),
+                One(a, e) => Two(a, ArrayTail, e),
+                _ => Reject,
+            },
+        },
+        ArrayTail => match token {
+            Token::RBracket => Finish(EndArray),
+            Token::Comma => Two(Value, ArrayTail, None),
+            _ => Reject,
+        },
+        ObjectHead => match token {
+            Token::RBrace => Finish(EndObject),
+            Token::StringLit => One(Separator, Some(Key)),
+            _ => Reject,
+        },
+        Member => match token {
+            Token::StringLit => One(Separator, Some(Key)),
+            _ => Reject,
+        },
+        Separator => match token {
+            Token::Colon => Two(Value, ObjectTail, None),
+            _ => Reject,
+        },
+        ObjectTail => match token {
+            Token::RBrace => Finish(EndObject),
+            Token::Comma => One(Member, None),
+            _ => Reject,
+        },
+    }
+}
+
+// The grammar reads from the left. The implementation pops from the right.
+ghost { from std.List use reverse };
+
+#[total]
+fn pop(stack: &mut Vec<Symbol>) -> Option<Symbol>
+    ensures {
+        reverse stack.old ≡ elim result [ None ↦ [] | Some s ↦ s ∷ reverse stack.new ]
+    }
+{
+    stack.pop()
+}
+
+#[total]
+fn advance(stack: &mut Vec<Symbol>, events: &mut Vec<Spanned>, lexeme: Lexeme) -> bool
+    ensures {
+        specs.advance (reverse stack.old) events.old lexeme ≡
+            cond result (Some (reverse stack.new, events.new)) None
+    }
+{
+    let (token, start, end) = lexeme;
+    let top = match pop(stack) {
+        None => return false,
+        Some(s) => s,
+    };
+    let event = match predict(top, token) {
+        Reject => return false,
+        Finish(e) => Some(e),
+        One(a, e) => {
+            stack.push(a);
+            e
+        }
+        Two(a, b, e) => {
+            stack.push(b);
+            stack.push(a);
+            e
+        }
+    };
+    if let Some(e) = event {
+        events.push((e, start, end));
+    }
+    true
+}
+
+#[total]
+fn parse_tokens(tokens: &[Lexeme]) -> Option<Vec<Spanned>>
+    ensures { result ≡ specs.run [ types.Value ] [] tokens.now }
+{
+    let mut stack = Vec::new();
+    stack.push(Value);
+    let mut events = Vec::new();
+    for &token in tokens {
+        if !advance(&mut stack, &mut events, token) {
+            return None;
+        }
+    }
+    match pop(&mut stack) {
+        None => Some(events),
+        Some(_) => None,
+    }
+}
+
+#[total]
+fn parse_bytes(input: &[u8]) -> Option<Vec<Spanned>>
+    ensures { result ≡ specs.parse input.now }
+{
+    let text = match std::str::from_utf8(input) {
+        Ok(s) => s,
+        Err(_) => return None,
+    };
+    match lexer::lex(text) {
+        Some(tokens) => parse_tokens(&tokens),
+        None => None,
+    }
+}
+
+/// Parse one UTF-8 JSON text. A failure never returns a partial event stream.
+/// Strings and keys include the quotes. Number spans preserve the exact lexeme.
+#[total]
+pub fn parse(input: &[u8]) -> Option<Vec<Spanned>>
+    ensures exact { result ≡ specs.parse input.now }
+    ensures grammar { (es : List specs.Spanned) → (result ≡ Some es) ↔ specs.JSON input.now es }
+    ensures invalid { (result ≡ None) ↔ ((es : List specs.Spanned) → ¬ (specs.JSON input.now es)) }
+    ensures ranges { (es : List specs.Spanned) → result ≡ Some es → specs.Spans 0 (length input.now) es }
+{
+    parse_bytes(input)
+}
+
+#[unconfined]
+fn main() -> u8 {
+    use std::io::{self, Read};
+
+    let mut input = Vec::new();
+    if io::stdin().read_to_end(&mut input).is_err() {
+        return 1;
+    }
+    match parse(&input) {
+        None => println!("invalid"),
+        Some(events) => {
+            for &(event, start, end) in &events {
+                let name = match event {
+                    NullValue => "Null",
+                    TrueValue => "True",
+                    FalseValue => "False",
+                    NumberValue => "Number",
+                    StringValue => "String",
+                    Key => "Key",
+                    StartArray => "StartArray",
+                    EndArray => "EndArray",
+                    StartObject => "StartObject",
+                    EndObject => "EndObject",
+                };
+                println!("{} {} {}", name, start, end);
+            }
+        }
+    }
+    0
+}

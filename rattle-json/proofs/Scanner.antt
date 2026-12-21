@@ -1,0 +1,110 @@
+from RattleGenerated.Prelude use
+    List, [], ℕ, Some, None, Option, refl, length, ◌≤◌, ◌∷◌, ◌++◌, ◌≡◌, ◌≢◌, ◌+◌
+from Rattle.rattle_json.types use
+    Number, dfa-Mode as Mode, dfa-Action as Action, Idle, Skip, Emit, Grow, Bad, NumberEnd
+from Rattle.rattle_json.specs.Dfa use step, finish
+from Rattle.rattle_json.specs.Lex use State, Tokens, apply, read, scan, lex
+from Rattle.rattle_json.specs.Words use Lexes, Lexeme, end, last, space, more, token, number
+from Rattle.rattle_json.specs use Spans
+from std.List use append-nil, append_assoc
+from std.Path use ap, ◌∙◌
+
+-- The scanner handles lookahead in one iteration. In the derivation, a
+-- number can end without consuming the byte that terminated it.
+idle-no-number : (b : ℕ) → step Idle b ≢ NumberEnd
+idle-no-number b = grind
+
+restart : (i b : ℕ) (ts : Tokens)
+    → read (Idle, i, ts) i b ≡ apply (step Idle b) i (i + 1) ts
+restart i b ts = go (step Idle b) refl
+  where
+    go : (a : Action) → step Idle b ≡ a → read (Idle, i, ts) i b ≡ apply a i (i + 1) ts
+    go NumberEnd eq = absurd (idle-no-number b eq)
+    go _ eq = rw eq refl
+
+pub complete : {m : Mode} {a i : ℕ} {bs : List ℕ} {ts : Tokens}
+    → Lexes m a i bs ts → (prefix : Tokens)
+    → scan (m, a, prefix) i bs ≡ Some (prefix ++ ts)
+complete (end eq) prefix = rw (eq, append-nil prefix) refl
+complete (last eq) prefix = rw eq refl
+complete (space eq w) prefix = rw eq (complete w prefix)
+complete (more eq w) prefix = rw eq (complete w prefix)
+complete (token {m} {a} {i} {b} {bs} {ts} {t} eq w) prefix =
+    rw eq (complete w (prefix ++ [ (t, a, i + 1) ])
+        ∙ ap Some (append_assoc prefix [ (t, a, i + 1) ] ts))
+complete (number {m} {a} {i} {b} {bs} {ts} eq w) prefix =
+    let next = prefix ++ [ (Number, a, i) ] in
+    let ih = complete w next in
+    rw eq ((rw (restart i b next) at ih)
+        ∙ ap Some (append_assoc prefix [ (Number, a, i) ] ts))
+
+abbrev Produced : Mode → ℕ → ℕ → List ℕ → Tokens → Tokens → Type 0
+Produced m a i bs prefix result = (ts : Tokens) × Lexes m a i bs ts × (result ≡ prefix ++ ts)
+
+abbrev Induction : ℕ → List ℕ → Tokens → Type 0
+Induction i bs result = (m : Mode) (a : ℕ) (prefix : Tokens)
+    → scan (m, a, prefix) i bs ≡ Some result → Produced m a i bs prefix result
+
+abbrev resume : Option State → ℕ → List ℕ → Option Tokens
+resume o i bs = elim o [ None ↦ None | Some s ↦ scan s i bs ]
+
+-- For the ordinary, consuming step, extract the first rule and apply the
+-- induction hypothesis to the remaining bytes with the new prefix.
+consume : {i b : ℕ} {bs : List ℕ} {result : Tokens}
+    → Induction (i + 1) bs result → (m : Mode) (a : ℕ) (prefix : Tokens)
+    → (action : Action) → step m b ≡ action
+    → resume (apply action a (i + 1) prefix) (i + 1) bs ≡ Some result
+    → Produced m a i (b ∷ bs) prefix result
+consume {i} ih m a prefix Skip eq ok =
+    let (ts, w, same) = ih Idle (i + 1) prefix ok in (ts, space eq w, same)
+consume ih m a prefix (Grow next) eq ok =
+    let (ts, w, same) = ih next a prefix ok in (ts, more eq w, same)
+consume {i} ih m a prefix (Emit t) eq ok =
+    let x : Lexeme = (t, a, i + 1) in
+    let (ts, w, same) = ih Idle (i + 1) (prefix ++ [ x ]) ok in
+    (x ∷ ts, token eq w, same ∙ append_assoc prefix [ x ] ts)
+consume _ _ _ _ Bad _ ok = absurd grind
+consume _ _ _ _ NumberEnd _ ok = absurd grind
+
+sound : (bs : List ℕ) (i : ℕ) (result : Tokens) → Induction i bs result
+sound [] i result m a prefix ok = go (finish m) refl
+  where
+    go : (action : Action) → finish m ≡ action → Produced m a i [] prefix result
+    go Skip eq = ([], end eq, grind only (eq, ok, append-nil prefix))
+    go (Emit t) eq = ([ (t, a, i) ], last eq, grind only (eq, ok))
+    go _ eq = absurd (grind only (eq, ok))
+sound (b ∷ bs) i result m a prefix ok = go (step m b) refl (sound bs (i + 1) result)
+  where
+    go : (action : Action) → step m b ≡ action → Induction (i + 1) bs result
+        → Produced m a i (b ∷ bs) prefix result
+    go NumberEnd eq ih =
+        let x : Lexeme = (Number, a, i) in
+        let (ts, w, same) =
+            consume {i = i} {b = b} ih Idle i (prefix ++ [ x ]) (step Idle b) refl (rw eq at ok) in
+        (x ∷ ts, number eq w, same ∙ append_assoc prefix [ x ] ts)
+    go action eq ih = consume {i = i} {b = b} ih m a prefix action eq (rw eq at ok)
+
+pub lexical : (bs : List ℕ) (ts : Tokens) → lex bs ≡ Some ts → Lexes Idle 0 0 bs ts
+lexical bs ts ok =
+    let (suffix, w, eq) = sound bs 0 ts Idle 0 [] ok in rw eq w
+
+-- Keep lo fixed across whitespace. At the start of a new token (a = i),
+-- the machine is idle, so it cannot close a number without reading a digit.
+ordered : {m : Mode} {a i : ℕ} {bs : List ℕ} {ts : List Lexeme}
+    → Lexes m a i bs ts → (lo hi : ℕ)
+    → lo ≤ a → a ≤ i → (a ≡ i → m ≡ Idle) → i + length bs ≡ hi
+    → Spans lo hi ts
+ordered (end _) _ _ le bound _ len = omega
+ordered (last eq) _ _ le bound idle len = (le, grind, omega)
+ordered (space _ d) lo hi le bound _ len =
+    ordered d lo hi omega omega (λ _. refl) omega
+ordered (more _ d) lo hi le bound _ len =
+    ordered d lo hi le omega (λ eq. absurd omega) omega
+ordered (token _ d) _ hi le bound _ len =
+    (le, omega, ordered d _ hi omega omega (λ _. refl) omega)
+ordered (number {m} {a} {i} {b} eq d) _ hi le bound idle len =
+    let neq : a ≢ i = λ p. idle-no-number b (rw (idle p) at eq) in
+    (le, grind, ordered d i hi omega omega (λ _. refl) len)
+
+pub word-spans : (bs : List ℕ) (ts : List Lexeme) → Lexes Idle 0 0 bs ts → Spans 0 (length bs) ts
+word-spans bs _ d = ordered d 0 (length bs) omega omega (λ _. refl) omega

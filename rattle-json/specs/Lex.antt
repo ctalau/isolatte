@@ -1,0 +1,38 @@
+from RattleGenerated.Prelude use List, None, Option, Some, [], ℕ, ◌++◌, ◌+◌, ◌∷◌
+from Rattle.rattle_json.types use
+    dfa-Action as Action, dfa-Mode as Mode, Number, Idle, Bad, Skip, Emit, Grow, NumberEnd
+from Rattle.rattle_json.specs.Dfa use finish, step
+from Rattle.rattle_json.specs.Words use Lexeme
+
+abbrev pub Tokens : Type 0
+Tokens = List Lexeme
+
+abbrev pub State : Type 0
+State = Mode × ℕ × Tokens
+
+abbrev pub apply : Action → ℕ → ℕ → Tokens → Option State
+apply Skip _ end ts = Some (Idle, end, ts)
+apply (Grow m) start _ ts = Some (m, start, ts)
+apply (Emit t) start end ts = Some (Idle, end, ts ++ [ (t, start, end) ])
+apply Bad _ _ _ = None
+apply NumberEnd _ _ _ = None
+
+abbrev pub read : State → ℕ → ℕ → Option State
+read s i b = elim (step s.0 b) [
+  | NumberEnd ↦ apply (step Idle b) i (i + 1) (s.2 ++ [ (Number, s.1, i) ])
+  | a ↦ apply a s.1 (i + 1) s.2
+]
+
+abbrev pub done : State → ℕ → Option Tokens
+done s end = elim (finish s.0) [
+  | Skip ↦ Some s.2
+  | Emit t ↦ Some (s.2 ++ [ (t, s.1, end) ])
+  | _ ↦ None
+]
+
+abbrev pub scan : State → ℕ → List ℕ → Option Tokens
+scan s i [] = done s i
+scan s i (b ∷ bs) = elim (read s i b) [ None ↦ None | Some next ↦ scan next (i + 1) bs ]
+
+abbrev pub lex : List ℕ → Option Tokens
+lex = scan (Idle, 0, []) 0
