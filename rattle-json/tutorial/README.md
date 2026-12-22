@@ -18,7 +18,7 @@ If your player needs a separate caption file, download the matching SRT.
 |---|---|---|---|---|
 | [1. Setup](#1-setup) | Which bytes count as whitespace? | A total function and a postcondition | [MP4 · 6:58](videos/Rattle-Lesson-01.mp4) | [SRT](videos/Rattle-Lesson-01.srt) |
 | [2. Booleans](#2-booleans) | Can a parser reject too much? | Equivalence and a deliberate proof failure | [MP4 · 4:34](videos/Rattle-Lesson-02.mp4) | [SRT](videos/Rattle-Lesson-02.srt) |
-| [3. Strings](#3-strings) | What makes a byte sequence a JSON string? | Unicode witnesses, induction and a loop invariant | [MP4 · 7:00](videos/Rattle-Lesson-03.mp4) | [SRT](videos/Rattle-Lesson-03.srt) |
+| [3. Strings](#3-strings) | What makes a byte sequence a JSON string? | Unicode witnesses, induction and a loop invariant | [MP4 · 19:09](videos/Rattle-Lesson-03.mp4) | [SRT](videos/Rattle-Lesson-03.srt) |
 | [4. Objects](#4-objects) | Why does `{}` work while `{"a":"b",}` fails? | A stack of pending grammar symbols | [MP4 · 5:33](videos/Rattle-Lesson-04.mp4) | [SRT](videos/Rattle-Lesson-04.srt) |
 | [5. Full JSON](#5-full-json) | Which event list does a nested document describe? | Soundness and completeness by derivation | [MP4 · 8:39](videos/Rattle-Lesson-05.mp4) | [SRT](videos/Rattle-Lesson-05.srt) |
 
@@ -132,6 +132,11 @@ for `returns-clause-yes` and `returns-clause-no`. The very same input,
 check again. This is a useful way to test whether a contract is strong enough.
 
 ## 3. Strings
+
+In the [video](videos/Rattle-Lesson-03.mp4), start at **1:45** to read the
+Unicode spec, **8:50** to follow the scanner diagrams, or **16:18** to see
+why the loop and the recursive scan agree. At **13:00**, watch the fourth
+hex digit decide whether a closing quote can finish a string.
 
 The next checkpoint recognizes one Boolean or quoted string, with optional
 JSON whitespace. It returns a token kind. We'll attach byte ranges in lesson 5.
