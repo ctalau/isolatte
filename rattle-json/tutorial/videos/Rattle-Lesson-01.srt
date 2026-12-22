@@ -1,0 +1,537 @@
+1
+00:00:00,360 --> 00:00:03,340
+Take a look at the little
+gap after this comma.
+
+2
+00:00:03,340 --> 00:00:06,890
+If I take it out, do we still
+have the same JSON? We do.
+
+3
+00:00:06,890 --> 00:00:09,386
+Now, what about the gap inside a name?
+
+4
+00:00:09,920 --> 00:00:13,630
+That space belongs to the name.
+So, even before we start
+
+5
+00:00:13,630 --> 00:00:17,120
+building our parser, we've
+got a useful little question.
+
+6
+00:00:17,120 --> 00:00:20,354
+Outside a string, which
+bytes can we safely skip?
+
+7
+00:00:20,840 --> 00:00:24,910
+Welcome to lesson one. We'll write
+down the rule, look at the code,
+
+8
+00:00:24,910 --> 00:00:28,360
+and let Rattle check that the
+two agree. Just watch along.
+
+9
+00:00:28,360 --> 00:00:29,610
+I'll do the typing.
+
+10
+00:00:30,480 --> 00:00:33,800
+I'm in the Rattle JSON
+folder on a Linux machine.
+
+11
+00:00:33,800 --> 00:00:37,870
+The tutorial uses an unofficial,
+prebuilt copy of the tools.
+
+12
+00:00:37,870 --> 00:00:42,173
+I've already downloaded the archive
+from the link in the guide.
+
+13
+00:00:42,680 --> 00:00:45,610
+Before unpacking it,
+I'll check its fingerprint.
+
+14
+00:00:45,610 --> 00:00:49,430
+This is the same long number
+printed in the setup instructions.
+
+15
+00:00:49,430 --> 00:00:50,639
+We've got a match.
+
+16
+00:00:51,200 --> 00:00:55,540
+I'll make a home for the tools under
+build, then use tar to unpack them.
+
+17
+00:00:55,540 --> 00:00:59,842
+That last option takes off one outer
+folder. We'll skip the wait here.
+
+18
+00:01:00,320 --> 00:01:04,600
+Now I'll put the tools' bin folder at
+the front of my shell's search path.
+
+19
+00:01:04,600 --> 00:01:07,362
+That way, I can call rattle-run by name.
+
+20
+00:01:07,880 --> 00:01:11,430
+Let's check where the shell finds it.
+There it is, inside build,
+
+21
+00:01:11,430 --> 00:01:13,087
+tools, bin. We're ready.
+
+22
+00:01:14,040 --> 00:01:17,940
+I'll use tree to look inside the
+first lesson. Just three files.
+
+23
+00:01:17,940 --> 00:01:21,253
+I like to think of these as
+three separate questions.
+
+24
+00:01:21,800 --> 00:01:25,770
+What's the computer going to do?
+That's in source. What should it do?
+
+25
+00:01:25,770 --> 00:01:29,060
+That's the specification.
+And how do we know they agree?
+
+26
+00:01:29,060 --> 00:01:30,719
+That's where proofs come in.
+
+27
+00:01:31,680 --> 00:01:35,530
+Let's step inside the lesson folder.
+I'll open main dot rt in Vim.
+
+28
+00:01:35,530 --> 00:01:40,002
+We'll start in the middle,
+where the actual decision gets made.
+
+29
+00:01:40,520 --> 00:01:45,400
+Here's our function, called space.
+It takes one byte, called B,
+
+30
+00:01:45,400 --> 00:01:48,960
+and gives us a Boolean.
+That's just a yes or a no.
+
+31
+00:01:48,960 --> 00:01:51,978
+One byte gives us 256 possible inputs.
+
+32
+00:01:52,520 --> 00:01:56,290
+Follow the match down to line eight.
+That little B before each
+
+33
+00:01:56,290 --> 00:02:00,120
+quote means we're looking at a
+byte. The first pair of quotes
+
+34
+00:02:00,120 --> 00:02:02,954
+holds an ordinary space.
+It's almost invisible.
+
+35
+00:02:03,440 --> 00:02:06,920
+Then there's a line feed,
+a carriage return, and a tab.
+
+36
+00:02:06,920 --> 00:02:10,280
+Those vertical bars mean any
+one of the four will do.
+
+37
+00:02:10,280 --> 00:02:12,594
+If we find a match, we return true.
+
+38
+00:02:13,160 --> 00:02:17,270
+And that underscore on the next line?
+It catches everything else.
+
+39
+00:02:17,270 --> 00:02:21,460
+A comma lands here, so we return false.
+We need to keep that comma.
+
+40
+00:02:21,460 --> 00:02:23,018
+It separates the items.
+
+41
+00:02:23,480 --> 00:02:27,590
+Now let's go back up.
+The first line tells Rattle we're
+
+42
+00:02:27,590 --> 00:02:31,980
+targeting 64-bit Linux on an
+x86 processor. Just below that,
+
+43
+00:02:31,980 --> 00:02:33,658
+total makes a promise.
+
+44
+00:02:34,160 --> 00:02:38,500
+For every byte we hand it, this function
+has to finish without panicking.
+
+45
+00:02:38,500 --> 00:02:42,674
+That's useful. But a function that
+always says no could do that, too.
+
+46
+00:02:43,160 --> 00:02:45,700
+So here's the line that really matters.
+
+47
+00:02:45,700 --> 00:02:49,640
+Ensures says that the answer we
+return has to equal the answer
+
+48
+00:02:49,640 --> 00:02:52,741
+from a rule named space,
+in the specification.
+
+49
+00:02:53,240 --> 00:02:57,720
+The three horizontal lines mean
+equality. And that last B matters.
+
+50
+00:02:57,720 --> 00:03:02,671
+We're asking both sides the very same
+question about the very same byte.
+
+51
+00:03:03,600 --> 00:03:07,630
+Let's open the specification beside
+our mental picture of that match.
+
+52
+00:03:07,630 --> 00:03:11,020
+The file is called Lib,
+in the specs directory.
+
+53
+00:03:11,020 --> 00:03:14,247
+This is written in Rattle's
+proof language, AnTT.
+
+54
+00:03:14,720 --> 00:03:18,920
+On line three, that double struck
+N stands for a natural number.
+
+55
+00:03:18,920 --> 00:03:23,120
+The arrow says that space takes
+a number and produces a Boolean.
+
+56
+00:03:23,120 --> 00:03:25,901
+Here, we describe bytes by their numbers.
+
+57
+00:03:26,480 --> 00:03:31,160
+Look at the first comparison.
+eqb asks, is B equal to thirty two?
+
+58
+00:03:31,160 --> 00:03:35,677
+That's the number for an ordinary
+space. The double bars mean or.
+
+59
+00:03:36,200 --> 00:03:40,860
+Nine is a tab. Ten is a line feed.
+Thirteen is a carriage return.
+
+60
+00:03:40,860 --> 00:03:45,420
+Notice the order changed.
+That's fine. We're asking whether
+
+61
+00:03:45,420 --> 00:03:46,911
+any comparison succeeds.
+
+62
+00:03:47,480 --> 00:03:51,220
+Let's try a comma in our heads.
+Its number is forty four.
+
+63
+00:03:51,220 --> 00:03:55,530
+All four comparisons say no.
+And in the code, we fell through
+
+64
+00:03:55,530 --> 00:03:57,381
+to the underscore. Same answer.
+
+65
+00:03:58,320 --> 00:04:02,350
+One more file. This time I'll
+open Lib in the proofs directory.
+
+66
+00:04:02,350 --> 00:04:05,767
+It has the same file name,
+but a very different job.
+
+67
+00:04:06,320 --> 00:04:10,150
+The first two lines set up the
+target we're proving things about.
+
+68
+00:04:10,150 --> 00:04:13,810
+Down on line four, we're picking
+the library's automatic proof
+
+69
+00:04:13,810 --> 00:04:15,218
+tactic as our default.
+
+70
+00:04:15,680 --> 00:04:19,300
+A tactic is a way of finding a
+proof. Here it can handle the
+
+71
+00:04:19,300 --> 00:04:22,730
+four matching bytes, and the
+case where none of them match.
+
+72
+00:04:22,730 --> 00:04:25,026
+Rattle still has to check that proof.
+
+73
+00:04:25,520 --> 00:04:28,940
+Let's go back to main for a
+moment. Right at the bottom,
+
+74
+00:04:28,940 --> 00:04:32,320
+there's a little demonstration.
+It calls space twice,
+
+75
+00:04:32,320 --> 00:04:34,930
+once with a space, and once with a comma.
+
+76
+00:04:35,480 --> 00:04:39,170
+Unconfined lets main do things
+like print to the terminal.
+
+77
+00:04:39,170 --> 00:04:43,220
+The promise we just studied belongs
+to the small space function.
+
+78
+00:04:43,220 --> 00:04:46,682
+It doesn't make a claim about
+what the terminal displays.
+
+79
+00:04:47,640 --> 00:04:50,110
+I'll quit Vim and go back up two folders.
+
+80
+00:04:50,110 --> 00:04:53,850
+Now, from the project root,
+let's take a peek at the lesson
+
+81
+00:04:53,850 --> 00:04:55,194
+script before we run it.
+
+82
+00:04:55,760 --> 00:05:00,400
+The number one picks our setup folder.
+The important flag here is --proved.
+
+83
+00:05:00,400 --> 00:05:04,000
+It asks for the proofs to be
+checked as part of the build.
+
+84
+00:05:04,000 --> 00:05:07,559
+--build-only saves the program
+for us to run separately.
+
+85
+00:05:08,120 --> 00:05:12,154
+Let's run the script with the number one.
+I'll cut straight to the result.
+
+86
+00:05:12,680 --> 00:05:16,970
+Verified. That covers every possible
+input to our little function.
+
+87
+00:05:16,970 --> 00:05:20,682
+Now let's run the executable
+and see those two examples.
+
+88
+00:05:21,200 --> 00:05:26,130
+Space, true. Comma, false. So far,
+so good. But here's my favorite part.
+
+89
+00:05:26,130 --> 00:05:30,013
+What happens if we teach the
+function one extra trick?
+
+90
+00:05:30,960 --> 00:05:34,900
+Back in Vim, I'll add form feed
+as another way to get true.
+
+91
+00:05:34,900 --> 00:05:38,910
+Some languages treat it as
+whitespace. JSON doesn't.
+
+92
+00:05:38,910 --> 00:05:41,991
+The specification stays
+exactly as it was.
+
+93
+00:05:42,560 --> 00:05:45,820
+I've saved that edit.
+Think about our two examples.
+
+94
+00:05:45,820 --> 00:05:49,340
+A space would still pass,
+and a comma would still fail.
+
+95
+00:05:49,340 --> 00:05:52,546
+Would those two examples
+ever catch this mistake?
+
+96
+00:05:53,120 --> 00:05:56,910
+Let's ask the proof checker.
+This time I'll save the diagnostics
+
+97
+00:05:56,910 --> 00:06:00,802
+in a file, so we can take a look
+at just the interesting lines.
+
+98
+00:06:01,280 --> 00:06:05,500
+There's the failed promise. The checker
+couldn't prove the result of space.
+
+99
+00:06:05,500 --> 00:06:07,575
+Let's pull out the values it found.
+
+100
+00:06:08,120 --> 00:06:11,610
+Look at the last number.
+Twelve. That's form feed.
+
+101
+00:06:11,610 --> 00:06:15,520
+Our rule says false, but the match
+in our edited code says true.
+
+102
+00:06:15,520 --> 00:06:18,682
+That's a concrete example
+of where they disagree.
+
+103
+00:06:19,560 --> 00:06:23,180
+I'll reopen the file, remove
+that extra pattern, and save it.
+
+104
+00:06:23,180 --> 00:06:25,919
+We're back to the four
+bytes we started with.
+
+105
+00:06:26,480 --> 00:06:29,730
+One final build, and then
+we'll run the program.
+
+106
+00:06:29,730 --> 00:06:33,670
+The double ampersand means the
+second command only runs if
+
+107
+00:06:33,670 --> 00:06:35,293
+the first one succeeds.
+
+108
+00:06:35,840 --> 00:06:40,470
+There we go. The two examples show us
+what happens for a space and a comma.
+
+109
+00:06:40,470 --> 00:06:44,930
+The proof is what caught the mistake
+on a byte we never thought to test.
+
+110
+00:06:45,440 --> 00:06:50,320
+Next time, we'll take that same idea
+and use it to parse two whole words.
+
+111
+00:06:50,320 --> 00:06:54,720
+True, and false. For now,
+we've got our first verified piece
+
+112
+00:06:54,720 --> 00:06:56,002
+of a JSON parser.
