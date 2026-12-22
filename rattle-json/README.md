@@ -1,4 +1,17 @@
-# A verified JSON parser in Rattle
+# Build a verified JSON parser in Rattle
+
+**[Start the five-lesson tutorial](tutorial/README.md)**. Each checkpoint
+builds an executable and checks its proof. The final lesson uses this directory.
+
+| Lesson | Build | Learn |
+|---|---|---|
+| [1. Setup](tutorial/README.md#1-setup) | A JSON whitespace classifier | Run Rattle and read an AnTT postcondition |
+| [2. Booleans](tutorial/README.md#2-booleans) | A parser for `true` and `false` | Prove both directions and diagnose a broken proof |
+| [3. Strings](tutorial/README.md#3-strings) | Quoted strings and escapes | Model UTF-8 and prove a scanner loop correct |
+| [4. Objects](tutorial/README.md#4-objects) | Objects with string keys and values | Implement grammar rules with a stack |
+| [5. Full JSON](tutorial/README.md#5-full-json) | Nested JSON with exact event ranges | Prove soundness, completeness and span bounds |
+
+## The finished parser
 
 [`parse`](src/main.rt) accepts a byte slice and returns `Option<Vec<Spanned>>`.
 A successful parse gives the structure of one complete UTF-8 JSON text in

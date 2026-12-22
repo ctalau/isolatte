@@ -1,0 +1,10 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+from Rattle.core.specs.Lemmas.Auto use auto
+from Rattle.core.specs.Lemmas.Text.Str use test_in, test_out
+from Rattle.core.specs.Lemmas.Unsafe.Elements use with_last
+from std.List use reverse-append, append-nil
+
+from Rattle.rattle_json.specs.Unicode use valid, witness
+pub ruleset default_tactic = (auto, valid, witness, test_in, test_out, with_last, reverse-append, append-nil)

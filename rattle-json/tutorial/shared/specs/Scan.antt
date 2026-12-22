@@ -1,0 +1,53 @@
+from RattleGenerated.Prelude use
+    Bool, List, ℕ, [], Option, Some, None, cond, eqb, leb, ◌&&◌, ◌||◌, ◌∷◌, ◌++◌, ◌≡◌
+from Rattle.rattle_json.types use
+    scanner-Mode as Mode, Idle, T, Tr, Tru, F, Fa, Fal, Fals, Text, Escape, Hex1, Hex2, Hex3, Hex4,
+    scanner-Action as Action, Stay, Emit, Bad,
+    scanner-Token as Token, Yes, No, Quoted, Open, Close, Colon, Comma
+from Rattle.core.specs.Text.Str use is_utf8
+
+abbrev pub start : ℕ → Action
+start b =
+    cond (eqb b 32 || eqb b 9 || eqb b 10 || eqb b 13) (Stay Idle) (
+    cond (eqb b 116) (Stay T) (
+    cond (eqb b 102) (Stay F) (
+    cond (eqb b 34) (Stay Text) (
+    cond (eqb b 123) (Emit Open) (
+    cond (eqb b 125) (Emit Close) (
+    cond (eqb b 58) (Emit Colon) (
+    cond (eqb b 44) (Emit Comma) Bad)))))))
+
+abbrev pub hex : ℕ → Bool
+hex b = (leb 48 b && leb b 57) || (leb 65 b && leb b 70) || (leb 97 b && leb b 102)
+
+abbrev escape : ℕ → Bool
+escape b = eqb b 34 || eqb b 47 || eqb b 92 || eqb b 98 ||
+    eqb b 102 || eqb b 110 || eqb b 114 || eqb b 116
+
+abbrev pub step : Mode → ℕ → Action
+step Idle b = start b
+step T b = cond (eqb b 114) (Stay Tr) Bad
+step Tr b = cond (eqb b 117) (Stay Tru) Bad
+step Tru b = cond (eqb b 101) (Emit Yes) Bad
+step F b = cond (eqb b 97) (Stay Fa) Bad
+step Fa b = cond (eqb b 108) (Stay Fal) Bad
+step Fal b = cond (eqb b 115) (Stay Fals) Bad
+step Fals b = cond (eqb b 101) (Emit No) Bad
+step Text b = cond (eqb b 34) (Emit Quoted) (
+    cond (eqb b 92) (Stay Escape) (cond (leb 32 b) (Stay Text) Bad))
+step Escape b = cond (escape b) (Stay Text) (cond (eqb b 117) (Stay Hex1) Bad)
+step Hex1 b = cond (hex b) (Stay Hex2) Bad
+step Hex2 b = cond (hex b) (Stay Hex3) Bad
+step Hex3 b = cond (hex b) (Stay Hex4) Bad
+step Hex4 b = cond (hex b) (Stay Text) Bad
+
+abbrev pub scan : Mode → List Token → List ℕ → Option (List Token)
+scan m out [] = elim m [ Idle ↦ Some out | _ ↦ None ]
+scan m out (b ∷ bs) = elim (step m b) [
+  | Bad ↦ None
+  | Stay next ↦ scan next out bs
+  | Emit t ↦ scan Idle (out ++ [ t ]) bs
+]
+
+abbrev pub tokens : List ℕ → Option (List Token)
+tokens bs = cond (is_utf8 bs) (scan Idle [] bs) None

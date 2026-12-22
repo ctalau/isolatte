@@ -1,0 +1,27 @@
+#![targets("x86_64-linux")]
+
+#[total]
+fn parse(input: &[u8]) -> Option<bool>
+    ensures yes { (result ≡ Some true) ↔ (input.now ≡ [ 116, 114, 117, 101 ]) }
+    ensures no { (result ≡ Some false) ↔ (input.now ≡ [ 102, 97, 108, 115, 101 ]) }
+{
+    if input == b"true" {
+        Some(true)
+    } else if input == b"false" {
+        Some(false)
+    } else {
+        None
+    }
+}
+
+#[unconfined]
+fn main() {
+    use std::io::{self, Read};
+    let mut bytes = Vec::new();
+    io::stdin().read_to_end(&mut bytes).unwrap();
+    match parse(&bytes) {
+        Some(true) => println!("true"),
+        Some(false) => println!("false"),
+        None => println!("invalid"),
+    }
+}

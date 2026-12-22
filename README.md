@@ -17,7 +17,7 @@ Security and sandboxing experiments for running untrusted code with granular iso
 
 ## Formal verification
 
-- [**rattle-json**](rattle-json/) — a JSON event parser in Anthropic's Rattle with machine-checked proofs of soundness, completeness and byte range bounds
+- [**rattle-json**](rattle-json/) — a [five-lesson tutorial](rattle-json/tutorial/README.md) on building a JSON parser in Anthropic’s Rattle and proving it correct in AnTT
 
 ## Security research
 

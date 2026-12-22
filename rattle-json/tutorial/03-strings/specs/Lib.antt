@@ -1,0 +1,14 @@
+pub mod Unicode
+pub mod Scan
+from RattleGenerated.Prelude use List, ℕ, Option, Some, None, [], ◌∷◌
+from Rattle.rattle_json.types use scanner-Token as Token, Yes, No, Quoted
+from Rattle.rattle_json.specs.Scan use tokens
+
+abbrev pub single : List Token → Option Token
+single (Yes ∷ []) = Some Yes
+single (No ∷ []) = Some No
+single (Quoted ∷ []) = Some Quoted
+single _ = None
+
+abbrev pub literal : List ℕ → Option Token
+literal bs = elim (tokens bs) [ None ↦ None | Some ts ↦ single ts ]
