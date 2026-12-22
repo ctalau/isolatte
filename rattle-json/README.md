@@ -1,7 +1,7 @@
 # Build a verified JSON parser in Rattle
 
-**[Start the five-lesson tutorial](tutorial/README.md)**. Each checkpoint
-builds an executable and checks its proof. The final lesson uses this directory.
+**[Watch the five lessons](tutorial/README.md#video-lessons)** or [build along](tutorial/README.md#1-setup).
+Each checkpoint builds an executable and checks its proof. The final lesson uses this directory.
 
 | Lesson | Build | Learn |
 |---|---|---|

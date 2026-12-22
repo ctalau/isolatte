@@ -1,0 +1,662 @@
+1
+00:00:00,400 --> 00:00:03,580
+Let's spend this last lesson
+with one tiny document.
+
+2
+00:00:03,580 --> 00:00:07,100
+We have an object, an array inside it,
+and a number that ends
+
+3
+00:00:07,100 --> 00:00:11,310
+without a closing quote. How will
+we know where that number stops?
+
+4
+00:00:11,310 --> 00:00:13,181
+And who remembers the object?
+
+5
+00:00:13,800 --> 00:00:17,870
+We're back at the project root.
+I'll ask tree for the contents
+
+6
+00:00:17,870 --> 00:00:21,170
+of source, specs, and proofs.
+This time we're working directly
+
+7
+00:00:21,170 --> 00:00:25,898
+with the full parser. We'll follow our
+document through all three folders.
+
+8
+00:00:26,520 --> 00:00:30,070
+Lesson five tells our script
+to build the project itself.
+
+9
+00:00:30,070 --> 00:00:32,520
+I've skipped the wait for verification.
+
+10
+00:00:32,520 --> 00:00:37,317
+Let's look at the answers first, then
+we'll see exactly what Rattle checked.
+
+11
+00:00:37,920 --> 00:00:41,390
+Here goes our example,
+straight into standard input.
+
+12
+00:00:41,390 --> 00:00:44,920
+Each line is an event followed
+by two byte positions.
+
+13
+00:00:44,920 --> 00:00:49,370
+The opening brace starts at zero
+and ends just before position one.
+
+14
+00:00:49,370 --> 00:00:51,533
+There's no event for the colon.
+
+15
+00:00:52,080 --> 00:00:55,760
+Look at Number in the output above.
+Six to twelve means start
+
+16
+00:00:55,760 --> 00:00:59,340
+at six and stop before twelve.
+The shell's cut command counts
+
+17
+00:00:59,340 --> 00:01:02,840
+from one, so I'll ask for
+bytes seven through twelve.
+
+18
+00:01:02,840 --> 00:01:06,247
+There's our original spelling,
+including the exponent.
+
+19
+00:01:07,240 --> 00:01:09,960
+Let's open main. Compare these two lists.
+
+20
+00:01:09,960 --> 00:01:14,560
+A token records what the scanner saw.
+An event tells us what it meant.
+
+21
+00:01:14,560 --> 00:01:19,330
+There's just one string token,
+but the grammar can give it two roles.
+
+22
+00:01:19,330 --> 00:01:20,597
+Key, or string value.
+
+23
+00:01:21,240 --> 00:01:26,090
+Both lists carry positions. Here a
+lexeme groups a token with two offsets.
+
+24
+00:01:26,090 --> 00:01:29,820
+Spanned uses an event instead.
+Subtract the start from the
+
+25
+00:01:29,820 --> 00:01:33,700
+end and you get the number of
+bytes, even when a character
+
+26
+00:01:33,700 --> 00:01:35,045
+takes several bytes.
+
+27
+00:01:36,040 --> 00:01:39,950
+Let's switch to the file that
+decides what to do with each byte.
+
+28
+00:01:39,950 --> 00:01:42,610
+Recognize the modes from lesson three?
+
+29
+00:01:42,610 --> 00:01:45,960
+We've added several just
+for numbers. In particular,
+
+30
+00:01:45,960 --> 00:01:49,720
+zero has its own mode so we
+can stop a leading zero from
+
+31
+00:01:49,720 --> 00:01:51,210
+absorbing another digit.
+
+32
+00:01:51,840 --> 00:01:55,450
+I'll scroll down to integer.
+Zero takes the first path.
+
+33
+00:01:55,450 --> 00:01:58,410
+The other digits take us
+into the integer mode.
+
+34
+00:01:58,410 --> 00:02:02,210
+After a minus sign, we have to
+go through this same check.
+
+35
+00:02:02,760 --> 00:02:06,140
+Here's start. Brackets now
+emit tokens right away.
+
+36
+00:02:06,140 --> 00:02:10,040
+A lower case N begins null.
+And that minus sign at the start
+
+37
+00:02:10,040 --> 00:02:12,191
+of our number puts us in Minus.
+
+38
+00:02:12,840 --> 00:02:16,370
+A little farther down,
+look at decimal and exponent.
+
+39
+00:02:16,370 --> 00:02:20,240
+A dot can extend the integer.
+An E can start an exponent.
+
+40
+00:02:20,240 --> 00:02:25,109
+If neither extends the number,
+we get Number End. Hold on to that name.
+
+41
+00:02:25,680 --> 00:02:29,850
+Follow our number in step.
+After minus, one takes us to Int.
+
+42
+00:02:29,850 --> 00:02:33,920
+The dot changes that to Dot.
+Now we owe the parser a digit.
+
+43
+00:02:33,920 --> 00:02:37,223
+Zero pays that off and
+takes us into Fraction.
+
+44
+00:02:37,800 --> 00:02:41,010
+The E opens an exponent.
+We could take a sign here,
+
+45
+00:02:41,010 --> 00:02:45,400
+but we have a two, so we go straight
+to Power. Next comes the comma.
+
+46
+00:02:45,400 --> 00:02:48,042
+It's no digit. There's Number End again.
+
+47
+00:02:48,600 --> 00:02:52,790
+And if there weren't a comma?
+Finish handles the end of the input.
+
+48
+00:02:52,790 --> 00:02:56,460
+Power can finish a number.
+The mode just after E can't.
+
+49
+00:02:56,460 --> 00:03:01,082
+That's why a missing exponent digit
+matters even at the very last byte.
+
+50
+00:03:02,080 --> 00:03:05,890
+Let's open the lexer. In the
+ordinary case, Emit saves the
+
+51
+00:03:05,890 --> 00:03:10,765
+token with its start and end. We go
+back to Idle, ready for the next byte.
+
+52
+00:03:11,400 --> 00:03:15,370
+Here's the special case.
+At position twelve we save the number
+
+53
+00:03:15,370 --> 00:03:19,030
+with twelve as its exclusive
+end. Look one line down.
+
+54
+00:03:19,030 --> 00:03:23,070
+We give that very same byte to
+step again, this time in Idle.
+
+55
+00:03:23,070 --> 00:03:25,354
+Now the comma gets its own token.
+
+56
+00:03:25,920 --> 00:03:30,660
+Scroll down to the loop. There's just
+one increment, on line sixty eight.
+
+57
+00:03:30,660 --> 00:03:34,750
+Two tokens came out of that last
+call to read, yet the input
+
+58
+00:03:34,750 --> 00:03:36,887
+moved forward by exactly one byte.
+
+59
+00:03:37,440 --> 00:03:41,470
+Let's see the same idea in the
+rules. Compare token and number
+
+60
+00:03:41,470 --> 00:03:44,950
+at the bottom. Token continues
+with the remaining bytes.
+
+61
+00:03:44,950 --> 00:03:47,650
+Number leaves B at the
+front of that list.
+
+62
+00:03:47,650 --> 00:03:50,285
+It's the comma we still need to process.
+
+63
+00:03:50,880 --> 00:03:54,380
+Why can we combine those steps?
+Here's the restart proof.
+
+64
+00:03:54,380 --> 00:03:58,800
+In Idle there's no number under way,
+so we can't get another Number End.
+
+65
+00:03:58,800 --> 00:04:02,370
+That rules out the tricky case,
+and the other actions agree
+
+66
+00:04:02,370 --> 00:04:03,767
+directly with apply.
+
+67
+00:04:04,720 --> 00:04:08,850
+Back in main, let's follow the
+stack. The first job is Value.
+
+68
+00:04:08,850 --> 00:04:13,000
+The opening brace gives us Object
+Head and a Start Object event.
+
+69
+00:04:13,000 --> 00:04:16,690
+An opening bracket would do
+the same thing for an array.
+
+70
+00:04:17,280 --> 00:04:22,190
+Scroll to Object Head. The quoted K
+emits Key and schedules Separator.
+
+71
+00:04:22,190 --> 00:04:25,580
+The colon gives us two jobs,
+Value and Object Tail.
+
+72
+00:04:25,580 --> 00:04:30,295
+We must finish that value before
+we're allowed to close the object.
+
+73
+00:04:30,840 --> 00:04:34,560
+Let's scroll back up a little.
+Our value opens an array.
+
+74
+00:04:34,560 --> 00:04:38,010
+Array Head sees the number
+and schedules Array Tail.
+
+75
+00:04:38,010 --> 00:04:41,800
+The comma then schedules another
+Value before Array Tail.
+
+76
+00:04:41,800 --> 00:04:43,493
+That next value is true.
+
+77
+00:04:44,040 --> 00:04:48,380
+Here's the pending work just after
+the comma, next job on the left.
+
+78
+00:04:48,380 --> 00:04:52,340
+True finishes Value. The closing
+bracket finishes Array Tail.
+
+79
+00:04:52,340 --> 00:04:56,440
+Look at what's been waiting
+patiently underneath. Object Tail.
+
+80
+00:04:56,440 --> 00:04:58,463
+That's who remembers the brace.
+
+81
+00:04:59,040 --> 00:05:03,170
+Let's go back to the object rules.
+The closing brace finishes
+
+82
+00:05:03,170 --> 00:05:07,360
+Object Tail and emits End Object.
+If we'd seen a comma instead,
+
+83
+00:05:07,360 --> 00:05:08,983
+we'd need another member.
+
+84
+00:05:09,600 --> 00:05:13,120
+Now look at how advance carries
+out those instructions.
+
+85
+00:05:13,120 --> 00:05:17,000
+For two jobs it pushes B before A,
+just like last lesson.
+
+86
+00:05:17,000 --> 00:05:21,591
+If there's an event, we copy the start
+and end straight from the token.
+
+87
+00:05:22,200 --> 00:05:25,610
+Here's the whole grammar loop.
+We begin with one Value,
+
+88
+00:05:25,610 --> 00:05:29,390
+call advance for each token,
+and finally check that there's
+
+89
+00:05:29,390 --> 00:05:33,466
+nothing left to pop. Only then can
+we give back the list of events.
+
+90
+00:05:34,480 --> 00:05:37,970
+Scroll down to the public parser.
+Find the double arrow on
+
+91
+00:05:37,970 --> 00:05:42,520
+line one hundred and seventy seven.
+We met it with true and false.
+
+92
+00:05:42,520 --> 00:05:45,450
+Now it's about every
+possible list of events.
+
+93
+00:05:45,450 --> 00:05:49,031
+Even a wrong label or a
+misplaced offset would matter.
+
+94
+00:05:49,680 --> 00:05:54,450
+I'll open the specification so we
+can see what that claim refers to.
+
+95
+00:05:54,450 --> 00:05:59,410
+Each production names a job, a token,
+the new jobs, and an optional event.
+
+96
+00:05:59,410 --> 00:06:02,439
+Look at the colon.
+Two jobs, and no event.
+
+97
+00:06:03,000 --> 00:06:06,460
+Label turns that missing
+event into an empty list.
+
+98
+00:06:06,460 --> 00:06:09,880
+When there is an event,
+it keeps the token's range.
+
+99
+00:06:09,880 --> 00:06:14,350
+Below it, expand joins one legal
+production to a derivation
+
+100
+00:06:14,350 --> 00:06:16,143
+for all the remaining tokens.
+
+101
+00:06:16,680 --> 00:06:21,150
+Here is JSON itself. We need
+valid UTF-8, a way to turn these
+
+102
+00:06:21,150 --> 00:06:26,750
+bytes into tokens, and a derivation
+from Value giving these precise events.
+
+103
+00:06:26,750 --> 00:06:31,402
+The range rule just below allows
+gaps, like the skipped colon.
+
+104
+00:06:32,440 --> 00:06:36,070
+Let's open the grammar proof.
+Start with a successful run.
+
+105
+00:06:36,070 --> 00:06:40,060
+The helper named first recovers
+the production it must have used,
+
+106
+00:06:40,060 --> 00:06:42,740
+together with a successful
+run on the rest.
+
+107
+00:06:42,740 --> 00:06:45,199
+That gives us a way to work backwards.
+
+108
+00:06:45,840 --> 00:06:49,480
+Now read sound. If both
+lists are empty we're done.
+
+109
+00:06:49,480 --> 00:06:52,690
+If just one is empty,
+success was impossible.
+
+110
+00:06:52,690 --> 00:06:57,450
+Otherwise we recover the first rule
+and call sound on fewer tokens.
+
+111
+00:06:57,450 --> 00:07:02,055
+Expand puts the pieces together.
+Every success has a derivation.
+
+112
+00:07:02,640 --> 00:07:05,980
+For completeness, start with
+the derivation instead.
+
+113
+00:07:05,980 --> 00:07:08,590
+Each expansion tells us the rule to use.
+
+114
+00:07:08,590 --> 00:07:11,520
+We let the output already
+contain some events.
+
+115
+00:07:11,520 --> 00:07:15,260
+That way, after adding the
+first label, the same argument
+
+116
+00:07:15,260 --> 00:07:16,829
+still works on the rest.
+
+117
+00:07:17,400 --> 00:07:20,050
+The scanner proof brings
+us back to bytes.
+
+118
+00:07:20,050 --> 00:07:24,010
+On line sixty eight we put soundness
+and completeness together.
+
+119
+00:07:24,010 --> 00:07:28,218
+That's our double arrow, with the
+exact output list on both sides.
+
+120
+00:07:28,800 --> 00:07:33,110
+Down at the bottom, ordered carries
+the byte bounds through the grammar.
+
+121
+00:07:33,110 --> 00:07:36,960
+Rejects tells us that returning
+None means there's no event
+
+122
+00:07:36,960 --> 00:07:40,380
+list that fits, and vice versa.
+These claims are about the
+
+123
+00:07:40,380 --> 00:07:42,007
+formal rules we wrote.
+
+124
+00:07:43,000 --> 00:07:46,750
+One last scroll through main.
+Here's where the event names
+
+125
+00:07:46,750 --> 00:07:51,060
+and offsets get printed. This
+printing code sits outside the proof.
+
+126
+00:07:51,060 --> 00:07:54,990
+And checking that our rules
+capture the written JSON standard
+
+127
+00:07:54,990 --> 00:07:56,527
+is a separate job too.
+
+128
+00:07:57,120 --> 00:08:00,920
+Let's give the same string two
+jobs. The first K is a key.
+
+129
+00:08:00,920 --> 00:08:05,100
+The second is a string value.
+Same bytes, two different events.
+
+130
+00:08:05,100 --> 00:08:09,367
+Notice the gap between four and five,
+right where the colon sits.
+
+131
+00:08:09,960 --> 00:08:14,506
+Here's an exponent with no digits.
+The scanner can't finish it. Invalid.
+
+132
+00:08:15,120 --> 00:08:18,500
+And here's a different failure.
+Every token is fine,
+
+133
+00:08:18,500 --> 00:08:23,101
+but a comma left Value waiting.
+The closing bracket can't do that job.
+
+134
+00:08:23,640 --> 00:08:27,300
+Let's end where we started.
+There's the number, ending just
+
+135
+00:08:27,300 --> 00:08:30,610
+before the comma. There's true.
+Then the array closes,
+
+136
+00:08:30,610 --> 00:08:34,800
+and finally the object. From four
+whitespace bytes to a complete
+
+137
+00:08:34,800 --> 00:08:37,786
+event stream, we can
+now explain every line.
+

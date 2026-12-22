@@ -6,13 +6,21 @@ Each lesson has a working checkpoint. Read its contract, predict the result
 on the examples, then ask Rattle to prove it. You can edit one checkpoint
 without completing the others first.
 
-| Lesson | Question | New proof technique |
-|---|---|---|
-| [1. Setup](#1-setup) | Which bytes count as whitespace? | A total function and a postcondition |
-| [2. Booleans](#2-booleans) | Can a parser reject too much? | Equivalence and a deliberate proof failure |
-| [3. Strings](#3-strings) | What makes a byte sequence a JSON string? | Unicode witnesses, induction and a loop invariant |
-| [4. Objects](#4-objects) | Why does `{}` work while `{"a":"b",}` fails? | A stack of pending grammar symbols |
-| [5. Full JSON](#5-full-json) | Which event list does a nested document describe? | Soundness and completeness by derivation |
+## Video lessons
+
+You can watch without installing anything. Each chapter follows a small example
+through the code, the proof and the terminal output. The videos use Kokoro
+narration and a simulated terminal drawn from Vim buffers and recorded command
+output. Long builds are cut. Each MP4 includes chapters and English captions.
+If your player needs a separate caption file, download the matching SRT.
+
+| Written lesson | Question | New proof technique | Video | Captions |
+|---|---|---|---|---|
+| [1. Setup](#1-setup) | Which bytes count as whitespace? | A total function and a postcondition | [MP4 · 6:58](videos/Rattle-Lesson-01.mp4) | [SRT](videos/Rattle-Lesson-01.srt) |
+| [2. Booleans](#2-booleans) | Can a parser reject too much? | Equivalence and a deliberate proof failure | [MP4 · 4:34](videos/Rattle-Lesson-02.mp4) | [SRT](videos/Rattle-Lesson-02.srt) |
+| [3. Strings](#3-strings) | What makes a byte sequence a JSON string? | Unicode witnesses, induction and a loop invariant | [MP4 · 7:00](videos/Rattle-Lesson-03.mp4) | [SRT](videos/Rattle-Lesson-03.srt) |
+| [4. Objects](#4-objects) | Why does `{}` work while `{"a":"b",}` fails? | A stack of pending grammar symbols | [MP4 · 5:33](videos/Rattle-Lesson-04.mp4) | [SRT](videos/Rattle-Lesson-04.srt) |
+| [5. Full JSON](#5-full-json) | Which event list does a nested document describe? | Soundness and completeness by derivation | [MP4 · 8:39](videos/Rattle-Lesson-05.mp4) | [SRT](videos/Rattle-Lesson-05.srt) |
 
 Run all commands from `rattle-json/`. The [lesson script](lesson) compiles
 the selected crate under the name used by its AnTT imports. Lessons 3 and
