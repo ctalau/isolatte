@@ -1,0 +1,79 @@
+#![targets("x86_64-linux")]
+mod table;
+use table::Token;
+ghost { use Rattle.dtd.specs.Table as dfa };
+
+#[total]
+fn check(parent: Token, children: &[Token]) -> bool
+    ensures { result ≡ specs.run (dfa.start parent) children.now }
+{
+    let mut state = table::start(parent);
+    for &child in children {
+        state = table::step(state, child);
+    }
+    table::finish(state)
+}
+
+#[total]
+pub fn validate(parent: Token, children: &[Token]) -> bool
+    ensures model { result ≡ specs.valid parent children.now }
+{
+    check(parent, children)
+}
+
+type Record = (Token, Vec<Token>);
+
+#[total]
+pub fn document(records: &[Record]) -> bool
+    ensures { result ≡ specs.document records.now }
+{
+    if records.is_empty() {
+        return false;
+    }
+    for record in records {
+        if !validate(record.0, &record.1) {
+            return false;
+        }
+    }
+    true
+}
+
+// Wire format per element: parent, direct children, zero terminator.
+#[unconfined]
+fn main() -> u8 {
+    use std::io::{self, Read};
+    let mut input = Vec::new();
+    if io::stdin().read_to_end(&mut input).is_err() {
+        return 2;
+    }
+    let mut records = Vec::new();
+    let mut parent = None;
+    let mut children = Vec::new();
+    for &b in &input {
+        if b == 0 {
+            match parent {
+                Some(p) => records.push((p, children)),
+                None => return 2,
+            }
+            children = Vec::new();
+            parent = None;
+        } else {
+            let token = match table::decode(b) {
+                Some(t) => t,
+                None => return 2,
+            };
+            match parent {
+                None => parent = Some(token),
+                Some(_) => children.push(token),
+            }
+        }
+    }
+    if let Some(_) = parent { return 2; }
+    if document(&records) {
+        println!("valid");
+        0
+    } else {
+        println!("invalid");
+        1
+    }
+}

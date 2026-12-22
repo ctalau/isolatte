@@ -1,0 +1,12 @@
+from RattleGenerated.Prelude use Bool, true, false
+from Rattle.dtd.types use table-Token as Token, E_book, E_title, E_chapter, E_p, E_br, Text, Space, Misc
+abbrev pub same : Token → Token → Bool
+same E_book E_book = true
+same E_title E_title = true
+same E_chapter E_chapter = true
+same E_p E_p = true
+same E_br E_br = true
+same Text Text = true
+same Space Space = true
+same Misc Misc = true
+same _ _ = false

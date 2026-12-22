@@ -1,0 +1,69 @@
+-- A model describes the children still allowed at this point.
+from RattleGenerated.Prelude use Bool, true, false, cond, List, [], ◌∷◌, ◌||◌, ◌&&◌
+from Rattle.dtd.types use table-Token as Token, Text, Space, Misc
+
+pub data Model : Type 0 where
+  reject : Model
+  done : Model
+  EMPTY : Model
+  ANY : Model
+  tag : Token → Model
+  seq : Model → Model → Model
+  alt : Model → Model → Model
+  star : Model → Model
+  plus : Model → Model
+
+abbrev pub optional : Model → Model
+optional r = alt done r
+
+abbrev pub pcdata : Model
+pcdata = tag Text
+
+-- Can the element close now?
+abbrev pub nullable : Model → Bool
+nullable reject = false
+nullable done = true
+nullable EMPTY = true
+nullable ANY = true
+nullable (tag _) = false
+nullable (seq a b) = nullable a && nullable b
+nullable (alt a b) = nullable a || nullable b
+nullable (star _) = true
+nullable (plus r) = nullable r
+
+-- Drop impossible branches and completed prefixes.
+abbrev either : Model → Model → Model
+either reject b = b
+either a reject = a
+either a b = alt a b
+
+abbrev thenDo : Model → Model → Model
+thenDo reject _ = reject
+thenDo done b = b
+thenDo a b = seq a b
+
+-- Brzozowski derivative. In a sequence the next token can start
+-- the second part exactly when the first can already finish.
+abbrev pub derive : (Token → Token → Bool) → Model → Token → Model
+derive eq reject _ = reject
+derive eq done _ = reject
+derive eq EMPTY _ = reject
+derive eq ANY _ = ANY
+derive eq (tag name) t = cond (eq name t) done reject
+derive eq (alt a b) t = either (derive eq a t) (derive eq b t)
+derive eq (seq a b) t = either (thenDo (derive eq a t) b)
+    (cond (nullable a) (derive eq b t) reject)
+derive eq (star r) t = thenDo (derive eq r t) (star r)
+derive eq (plus r) t = thenDo (derive eq r t) (star r)
+
+-- EMPTY forbids even whitespace and comments. Elsewhere these events
+-- never affect acceptance, including in mixed content.
+abbrev pub consume : (Token → Token → Bool) → Model → Token → Model
+consume _ EMPTY _ = reject
+consume _ r Space = r
+consume _ r Misc = r
+consume eq r t = derive eq r t
+
+abbrev pub accepts : (Token → Token → Bool) → Model → List Token → Bool
+accepts eq r [] = nullable r
+accepts eq r (t ∷ ts) = accepts eq (consume eq r t) ts

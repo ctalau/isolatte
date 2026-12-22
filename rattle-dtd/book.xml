@@ -1,0 +1,8 @@
+<book>
+  <title>Field notes</title>
+  <chapter>
+    <title>Snow</title>
+    <p>First line<br/>second line.</p>
+  </chapter>
+  <chapter/>
+</book>

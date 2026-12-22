@@ -1,0 +1,17 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from RattleGenerated.Prelude use ◌≡◌
+from Rattle.dtd.crate.given use check-given, document-given
+from Rattle.dtd.specs use run, allValid, document as validDoc
+from Rattle.dtd.specs.Table use start
+
+abbrev pub check {𝓁} : check-given {𝓁, _}
+check = record {
+  loop-child = λ now. run now.state now.child-iterator ≡ run (start now.parent) now.children.now;
+}
+
+abbrev pub document {𝓁} : document-given {𝓁, _}
+document = record {
+  loop-record = λ now. allValid now.record-iterator ≡ validDoc now.records.now;
+}

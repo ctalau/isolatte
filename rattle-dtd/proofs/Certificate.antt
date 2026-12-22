@@ -1,0 +1,102 @@
+-- All cases must reduce to equality. No assumptions about the compiler.
+from RattleGenerated.Prelude use ◌≡◌, refl
+from Rattle.dtd.types use table-Token as Token, table-State as State, E_book, E_title, E_chapter, E_p, E_br, Text, Space, Misc, S0, S1, S2, S3, S4, S5, S6, S7, S8
+from Rattle.dtd.specs.Model use nullable, consume
+from Rattle.dtd.specs.Schema use element
+from Rattle.dtd.specs.Table use meaning, start, step, finish
+from Rattle.dtd.specs.Names use same
+
+pub initial : (p : Token) → meaning (start p) ≡ element p
+initial E_book = refl
+initial E_title = refl
+initial E_chapter = refl
+initial E_p = refl
+initial E_br = refl
+initial Text = refl
+initial Space = refl
+initial Misc = refl
+
+pub final : (s : State) → finish s ≡ nullable (meaning s)
+final S0 = refl
+final S1 = refl
+final S2 = refl
+final S3 = refl
+final S4 = refl
+final S5 = refl
+final S6 = refl
+final S7 = refl
+final S8 = refl
+
+pub transition : (s : State) (t : Token) → meaning (step s t) ≡ consume same (meaning s) t
+transition S0 E_book = refl
+transition S0 E_title = refl
+transition S0 E_chapter = refl
+transition S0 E_p = refl
+transition S0 E_br = refl
+transition S0 Text = refl
+transition S0 Space = refl
+transition S0 Misc = refl
+transition S1 E_book = refl
+transition S1 E_title = refl
+transition S1 E_chapter = refl
+transition S1 E_p = refl
+transition S1 E_br = refl
+transition S1 Text = refl
+transition S1 Space = refl
+transition S1 Misc = refl
+transition S2 E_book = refl
+transition S2 E_title = refl
+transition S2 E_chapter = refl
+transition S2 E_p = refl
+transition S2 E_br = refl
+transition S2 Text = refl
+transition S2 Space = refl
+transition S2 Misc = refl
+transition S3 E_book = refl
+transition S3 E_title = refl
+transition S3 E_chapter = refl
+transition S3 E_p = refl
+transition S3 E_br = refl
+transition S3 Text = refl
+transition S3 Space = refl
+transition S3 Misc = refl
+transition S4 E_book = refl
+transition S4 E_title = refl
+transition S4 E_chapter = refl
+transition S4 E_p = refl
+transition S4 E_br = refl
+transition S4 Text = refl
+transition S4 Space = refl
+transition S4 Misc = refl
+transition S5 E_book = refl
+transition S5 E_title = refl
+transition S5 E_chapter = refl
+transition S5 E_p = refl
+transition S5 E_br = refl
+transition S5 Text = refl
+transition S5 Space = refl
+transition S5 Misc = refl
+transition S6 E_book = refl
+transition S6 E_title = refl
+transition S6 E_chapter = refl
+transition S6 E_p = refl
+transition S6 E_br = refl
+transition S6 Text = refl
+transition S6 Space = refl
+transition S6 Misc = refl
+transition S7 E_book = refl
+transition S7 E_title = refl
+transition S7 E_chapter = refl
+transition S7 E_p = refl
+transition S7 E_br = refl
+transition S7 Text = refl
+transition S7 Space = refl
+transition S7 Misc = refl
+transition S8 E_book = refl
+transition S8 E_title = refl
+transition S8 E_chapter = refl
+transition S8 E_p = refl
+transition S8 E_br = refl
+transition S8 Text = refl
+transition S8 Space = refl
+transition S8 Misc = refl
