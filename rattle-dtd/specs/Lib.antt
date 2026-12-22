@@ -1,0 +1,27 @@
+pub mod Model
+pub mod Schema
+pub mod Names
+pub mod Table
+
+from RattleGenerated.Prelude use Bool, true, false, List, [], ◌∷◌
+from Rattle.dtd.types use table-Token as Token, table-State as State
+from Model use accepts
+from Schema use element
+from Names use same
+from Table use start, step, finish
+
+abbrev pub valid : Token → List Token → Bool
+valid parent children = accepts same (element parent) children
+
+abbrev pub run : State → List Token → Bool
+run s [] = finish s
+run s (t ∷ ts) = run (step s t) ts
+
+-- The XML reader emits one record for each element, including leaves.
+abbrev pub allValid : List (Token × List Token) → Bool
+allValid [] = true
+allValid (r ∷ rs) = elim (valid r.0 r.1) [ true ↦ allValid rs | false ↦ false ]
+
+abbrev pub document : List (Token × List Token) → Bool
+document [] = false
+document (r ∷ rs) = allValid (r ∷ rs)

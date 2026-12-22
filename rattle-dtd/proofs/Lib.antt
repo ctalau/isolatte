@@ -1,0 +1,28 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+pub from Rattle.core.specs.Lemmas.Auto use with_lists as default_tactic
+pub mod Certificate
+
+from RattleGenerated.Prelude use List, [], ◌∷◌, ◌≡◌
+from std.Path use ap, ◌∙◌
+from Rattle.dtd.types use table-Token as Token, table-State as State
+from Rattle.dtd.specs use run, valid
+from Rattle.dtd.specs.Names use same
+from Rattle.dtd.specs.Table use start, step, meaning
+from Rattle.dtd.specs.Model use accepts
+from Certificate use initial, transition, final
+from Rattle.dtd.crate.needs use validate-returns-clause-model-goal
+
+-- An arbitrary suffix gives the same answer in the two representations.
+-- For [] the final bit is exactly nullability. For t ∷ ts, first apply
+-- the induction hypothesis, then replace the next state by the derivative.
+agrees : (s : State) (ts : List Token) → run s ts ≡ accepts same (meaning s) ts
+agrees s [] = final s
+agrees s (t ∷ ts) = agrees (step s t) ts ∙ ap (λ r. accepts same r ts) (transition s t)
+
+pub validate-returns-clause-model {𝓁} : validate-returns-clause-model-goal {𝓁}
+validate-returns-clause-model known =
+    known.check.ensures.value ∙
+    agrees (start known.args.parent) known.args.children.now ∙
+    ap (λ r. accepts same r known.args.children.now) (initial known.args.parent)

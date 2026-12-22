@@ -1,0 +1,5 @@
+<!ELEMENT book    (title, chapter+)>
+<!ELEMENT title   (#PCDATA)>
+<!ELEMENT chapter (title?, (p | br)*)>
+<!ELEMENT p       (#PCDATA | br)*>
+<!ELEMENT br      EMPTY>

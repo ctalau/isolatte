@@ -1,0 +1,110 @@
+-- Generated candidate DFA and its interpretation.
+from RattleGenerated.Prelude use Bool, true, false
+from Rattle.dtd.types use table-Token as Token, table-State as State, E_book, E_title, E_chapter, E_p, E_br, Text, Space, Misc, S0, S1, S2, S3, S4, S5, S6, S7, S8
+from Rattle.dtd.specs.Model use Model, EMPTY, ANY, tag, seq, alt, optional, star, plus, pcdata, reject, done
+
+abbrev pub meaning : State → Model
+meaning S0 = seq (tag E_title) (plus (tag E_chapter))
+meaning S1 = star pcdata
+meaning S2 = seq (optional (tag E_title)) (star (alt (tag E_p) (tag E_br)))
+meaning S3 = star (alt pcdata (tag E_br))
+meaning S4 = EMPTY
+meaning S5 = reject
+meaning S6 = plus (tag E_chapter)
+meaning S7 = star (alt (tag E_p) (tag E_br))
+meaning S8 = star (tag E_chapter)
+
+abbrev pub start : Token → State
+start E_book = S0
+start E_title = S1
+start E_chapter = S2
+start E_p = S3
+start E_br = S4
+start Text = S5
+start Space = S5
+start Misc = S5
+
+abbrev pub finish : State → Bool
+finish S0 = false
+finish S1 = true
+finish S2 = true
+finish S3 = true
+finish S4 = true
+finish S5 = false
+finish S6 = false
+finish S7 = true
+finish S8 = true
+
+abbrev pub step : State → Token → State
+step S0 E_book = S5
+step S0 E_title = S6
+step S0 E_chapter = S5
+step S0 E_p = S5
+step S0 E_br = S5
+step S0 Text = S5
+step S0 Space = S0
+step S0 Misc = S0
+step S1 E_book = S5
+step S1 E_title = S5
+step S1 E_chapter = S5
+step S1 E_p = S5
+step S1 E_br = S5
+step S1 Text = S1
+step S1 Space = S1
+step S1 Misc = S1
+step S2 E_book = S5
+step S2 E_title = S7
+step S2 E_chapter = S5
+step S2 E_p = S7
+step S2 E_br = S7
+step S2 Text = S5
+step S2 Space = S2
+step S2 Misc = S2
+step S3 E_book = S5
+step S3 E_title = S5
+step S3 E_chapter = S5
+step S3 E_p = S5
+step S3 E_br = S3
+step S3 Text = S3
+step S3 Space = S3
+step S3 Misc = S3
+step S4 E_book = S5
+step S4 E_title = S5
+step S4 E_chapter = S5
+step S4 E_p = S5
+step S4 E_br = S5
+step S4 Text = S5
+step S4 Space = S5
+step S4 Misc = S5
+step S5 E_book = S5
+step S5 E_title = S5
+step S5 E_chapter = S5
+step S5 E_p = S5
+step S5 E_br = S5
+step S5 Text = S5
+step S5 Space = S5
+step S5 Misc = S5
+step S6 E_book = S5
+step S6 E_title = S5
+step S6 E_chapter = S8
+step S6 E_p = S5
+step S6 E_br = S5
+step S6 Text = S5
+step S6 Space = S6
+step S6 Misc = S6
+step S7 E_book = S5
+step S7 E_title = S5
+step S7 E_chapter = S5
+step S7 E_p = S7
+step S7 E_br = S7
+step S7 Text = S5
+step S7 Space = S7
+step S7 Misc = S7
+step S8 E_book = S5
+step S8 E_title = S5
+step S8 E_chapter = S8
+step S8 E_p = S5
+step S8 E_br = S5
+step S8 Text = S5
+step S8 Space = S8
+step S8 Misc = S8
