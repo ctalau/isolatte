@@ -1,0 +1,347 @@
+1
+00:00:00,400 --> 00:00:04,590
+Imagine a parser that says false.
+Did we just read the word false?
+
+2
+00:00:04,590 --> 00:00:08,460
+Or did somebody forget the last
+letter of true? Welcome back.
+
+3
+00:00:08,460 --> 00:00:12,093
+Today we'll give those two
+situations different answers.
+
+4
+00:00:13,120 --> 00:00:15,980
+I'm in the same project
+folder as last time.
+
+5
+00:00:15,980 --> 00:00:19,330
+Let's ask tree to show us lesson
+two. There's our main file
+
+6
+00:00:19,330 --> 00:00:23,600
+under source, and a short proof.
+The specs folder is empty.
+
+7
+00:00:23,600 --> 00:00:25,389
+We'll see why in a moment.
+
+8
+00:00:25,920 --> 00:00:30,370
+I'll open main in Vim. Near the top,
+parse borrows a slice of bytes.
+
+9
+00:00:30,370 --> 00:00:32,890
+See that word Option around the Boolean?
+
+10
+00:00:32,890 --> 00:00:35,991
+It gives us somewhere
+to put a third answer.
+
+11
+00:00:36,600 --> 00:00:40,130
+Let's start with the body.
+The little B turns the word in
+
+12
+00:00:40,130 --> 00:00:43,740
+quotes into bytes. This comparison
+checks the whole slice.
+
+13
+00:00:43,740 --> 00:00:48,335
+When it matches, we wrap true in Some.
+That wrapper means we got a value.
+
+14
+00:00:48,960 --> 00:00:53,140
+Now look one branch lower.
+False gets exactly the same wrapper.
+
+15
+00:00:53,140 --> 00:00:57,230
+Anything else falls through to None.
+Even an empty input takes
+
+16
+00:00:57,230 --> 00:00:58,370
+that last path.
+
+17
+00:00:59,320 --> 00:01:03,720
+We can fit the entire specification
+right here, above the body.
+
+18
+00:01:03,720 --> 00:01:07,970
+Take the line named yes.
+The four numbers on the right are
+
+19
+00:01:07,970 --> 00:01:11,589
+the character codes for T,
+R, U, and E, in lower case.
+
+20
+00:01:12,120 --> 00:01:15,860
+That double arrow is worth
+reading slowly. Left to right,
+
+21
+00:01:15,860 --> 00:01:20,160
+if we return Some true, those four
+bytes must be the entire input.
+
+22
+00:01:20,160 --> 00:01:24,901
+A parser that quietly ignores an extra
+letter would break that promise.
+
+23
+00:01:25,440 --> 00:01:28,980
+Read it backwards now. If the
+bytes spell true, we have to
+
+24
+00:01:28,980 --> 00:01:32,080
+succeed with true.
+That catches a different bug.
+
+25
+00:01:32,080 --> 00:01:34,750
+Imagine a parser that
+always returns None.
+
+26
+00:01:34,750 --> 00:01:38,861
+It never gives a wrong value,
+but it throws away every right one.
+
+27
+00:01:39,480 --> 00:01:42,820
+Line six makes both
+promises again, for false.
+
+28
+00:01:42,820 --> 00:01:46,980
+Now take the three letters T,
+R, U. Neither list matches,
+
+29
+00:01:46,980 --> 00:01:51,322
+so neither successful result is
+possible. Only None is left.
+
+30
+00:01:52,360 --> 00:01:56,200
+Let's scroll down to main.
+It makes a new vector, then reads
+
+31
+00:01:56,200 --> 00:02:00,850
+all the way to the end of standard input.
+Every byte goes into that vector.
+
+32
+00:02:00,850 --> 00:02:03,647
+Keep that in mind when
+we run our examples.
+
+33
+00:02:04,200 --> 00:02:07,350
+Here are the three lines we
+could see in the terminal.
+
+34
+00:02:07,350 --> 00:02:11,830
+Invalid is just the way main prints
+None. The proof covers parse.
+
+35
+00:02:11,830 --> 00:02:15,466
+We're using this little printing
+routine to see its answers.
+
+36
+00:02:16,080 --> 00:02:19,960
+I'll switch to the proof file.
+This really is the whole file.
+
+37
+00:02:19,960 --> 00:02:23,220
+The last line chooses the
+tactic called with lists.
+
+38
+00:02:23,220 --> 00:02:26,820
+It lets Rattle relate the slice
+comparisons we wrote to the
+
+39
+00:02:26,820 --> 00:02:29,309
+mathematical lists in our contract.
+
+40
+00:02:30,280 --> 00:02:33,460
+Let's close Vim and run the
+lesson script with two.
+
+41
+00:02:33,460 --> 00:02:37,690
+That checks the proof and builds
+the program. I've cut out the wait.
+
+42
+00:02:37,690 --> 00:02:40,714
+The verified line tells
+us both clauses passed.
+
+43
+00:02:41,280 --> 00:02:45,500
+Here, printf writes the word false.
+Percent S means print this
+
+44
+00:02:45,500 --> 00:02:50,460
+string just as it is. The vertical bar
+pipes those bytes into our program.
+
+45
+00:02:50,460 --> 00:02:53,037
+There's false. A successful parse.
+
+46
+00:02:53,640 --> 00:02:57,150
+Now I'll drop the E from true.
+This is the case we thought
+
+47
+00:02:57,150 --> 00:03:01,365
+through together. We get invalid,
+so we can actually see the difference.
+
+48
+00:03:01,920 --> 00:03:06,550
+Here's a sneaky one. Backslash N
+asks printf to add a line break.
+
+49
+00:03:06,550 --> 00:03:10,460
+The word looks right. But that
+line break is a fifth byte,
+
+50
+00:03:10,460 --> 00:03:13,506
+and our list has only
+four. Invalid again.
+
+51
+00:03:14,560 --> 00:03:18,260
+Let's give the proof a little
+work to do. I'll open main again.
+
+52
+00:03:18,260 --> 00:03:21,490
+Look at line eleven, right under
+the comparison with false.
+
+53
+00:03:21,490 --> 00:03:25,741
+What if we accidentally copied the
+answer from the branch above it?
+
+54
+00:03:26,280 --> 00:03:29,500
+I'll change just this one
+result to true and save.
+
+55
+00:03:29,500 --> 00:03:33,240
+Imagine passing in false.
+We're now claiming we read true,
+
+56
+00:03:33,240 --> 00:03:36,390
+and failing to report the
+false we actually read.
+
+57
+00:03:36,390 --> 00:03:38,485
+Which of our promises survives?
+
+58
+00:03:39,120 --> 00:03:43,160
+Let's run the same build again.
+The two and the angle bracket
+
+59
+00:03:43,160 --> 00:03:48,018
+send error messages into a file. Notice
+there's no verified line this time.
+
+60
+00:03:48,600 --> 00:03:52,260
+I'll ask grep for just the
+names of those two obligations.
+
+61
+00:03:52,260 --> 00:03:56,290
+Sort with the U flag keeps each
+name once. There they are.
+
+62
+00:03:56,290 --> 00:04:00,399
+One wrong answer breaks both clauses,
+in opposite directions.
+
+63
+00:04:00,960 --> 00:04:04,790
+Back in Vim, I've restored Some
+false. Look across from that
+
+64
+00:04:04,790 --> 00:04:08,320
+comparison to its result.
+The spelling in the input and the
+
+65
+00:04:08,320 --> 00:04:10,690
+value inside Some line up again.
+
+66
+00:04:11,680 --> 00:04:15,260
+One last check. The double
+ampersand waits for the proof to
+
+67
+00:04:15,260 --> 00:04:18,960
+pass before we feed in true.
+This time there's no newline.
+
+68
+00:04:18,960 --> 00:04:20,471
+And there's our answer.
+
+69
+00:04:21,520 --> 00:04:25,080
+We've learned how to promise
+that every success is deserved,
+
+70
+00:04:25,080 --> 00:04:28,910
+and every valid input succeeds.
+Next we'll add quotes.
+
+71
+00:04:28,910 --> 00:04:32,423
+That tiny change will take
+us all the way to Unicode.
+

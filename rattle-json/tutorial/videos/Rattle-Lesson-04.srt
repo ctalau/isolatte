@@ -1,0 +1,424 @@
+1
+00:00:00,400 --> 00:00:03,540
+Take a look at those closing
+braces. On the left,
+
+2
+00:00:03,540 --> 00:00:07,260
+a brace closes a perfectly good
+empty object. On the right,
+
+3
+00:00:07,260 --> 00:00:10,500
+one little comma makes the
+closing brace illegal.
+
+4
+00:00:10,500 --> 00:00:13,266
+How does a parser
+remember the difference?
+
+5
+00:00:13,800 --> 00:00:17,580
+Welcome to lesson four. Let's
+look around the objects folder.
+
+6
+00:00:17,580 --> 00:00:22,210
+See the arrow next to scanner? We're
+using the scanner we proved last time.
+
+7
+00:00:22,210 --> 00:00:25,941
+The interesting change today
+is what we do with its tokens.
+
+8
+00:00:26,520 --> 00:00:29,590
+I'll ask the script to check
+and build lesson four.
+
+9
+00:00:29,590 --> 00:00:32,800
+We'll start with two examples,
+then open the code and trace
+
+10
+00:00:32,800 --> 00:00:35,162
+exactly where their paths split.
+
+11
+00:00:35,760 --> 00:00:40,430
+First the empty object. As before,
+printf sends the characters
+
+12
+00:00:40,430 --> 00:00:44,040
+between single quotes to
+the program. We get object.
+
+13
+00:00:44,040 --> 00:00:47,389
+This checkpoint answers
+a yes or no question.
+
+14
+00:00:48,000 --> 00:00:52,160
+Now a key, a colon, a value,
+and that extra comma. Invalid.
+
+15
+00:00:52,160 --> 00:00:55,170
+Keep the comma in mind
+as we open the rules.
+
+16
+00:00:56,200 --> 00:01:00,170
+I'm opening the specification first.
+Think of the list on the
+
+17
+00:01:00,170 --> 00:01:03,260
+left as a stack of things
+we still need to see.
+
+18
+00:01:03,260 --> 00:01:08,447
+The next job always comes first. At the
+start we have just one job, Object.
+
+19
+00:01:09,000 --> 00:01:13,380
+Read line eleven with me.
+If the job is Object and the token
+
+20
+00:01:13,380 --> 00:01:16,510
+is an opening brace,
+replace that job with First.
+
+21
+00:01:16,510 --> 00:01:19,140
+Everything named rest stays untouched.
+
+22
+00:01:19,140 --> 00:01:23,274
+Line twelve says an immediate
+closing brace finishes First.
+
+23
+00:01:23,880 --> 00:01:27,590
+Suppose we see a quoted key
+instead. We use up the key and
+
+24
+00:01:27,590 --> 00:01:31,800
+put three jobs in its place.
+Look for a separator, then a value,
+
+25
+00:01:31,800 --> 00:01:33,695
+then the tail of the object.
+
+26
+00:01:34,320 --> 00:01:38,060
+Our next token is a colon.
+That takes care of Separator.
+
+27
+00:01:38,060 --> 00:01:40,490
+A quoted string takes care of Value.
+
+28
+00:01:40,490 --> 00:01:44,498
+For today, even a perfectly
+good Boolean can't do that job.
+
+29
+00:01:45,120 --> 00:01:49,030
+That leaves Tail. A closing
+brace would finish the object.
+
+30
+00:01:49,030 --> 00:01:52,940
+A comma switches the job to Key.
+Look up at line fourteen.
+
+31
+00:01:52,940 --> 00:01:57,773
+Key needs a quoted token. There's no
+rule for Key with a closing brace.
+
+32
+00:01:58,320 --> 00:02:03,280
+Down here, run calls advance once per
+token. None means stop with false.
+
+33
+00:02:03,280 --> 00:02:07,290
+When the input runs out,
+line twenty two asks whether the job
+
+34
+00:02:07,290 --> 00:02:10,482
+list is empty too.
+That's our entire grammar.
+
+35
+00:02:11,440 --> 00:02:16,120
+Let's switch over to main. There's the
+list of six jobs in the Symbol type.
+
+36
+00:02:16,120 --> 00:02:20,240
+We'll store them in a vector.
+It has a handy operation called pop,
+
+37
+00:02:20,240 --> 00:02:22,407
+which takes the last element off.
+
+38
+00:02:23,040 --> 00:02:26,260
+Notice the mismatch.
+Our rules take the first job.
+
+39
+00:02:26,260 --> 00:02:29,660
+Pop takes the last. So we
+read the vector backwards.
+
+40
+00:02:29,660 --> 00:02:33,170
+The contract says the old reversed
+vector starts with the job
+
+41
+00:02:33,170 --> 00:02:36,375
+we removed, followed
+by what's still there.
+
+42
+00:02:36,960 --> 00:02:40,680
+Let's scroll to advance.
+Look for reverse on both sides.
+
+43
+00:02:40,680 --> 00:02:44,400
+If the function succeeds,
+the new vector, read backwards,
+
+44
+00:02:44,400 --> 00:02:48,280
+must be exactly the list our
+rule gave us. If it fails,
+
+45
+00:02:48,280 --> 00:02:50,295
+that rule must have returned None.
+
+46
+00:02:50,880 --> 00:02:54,210
+We pop one job and look at
+it together with the token.
+
+47
+00:02:54,210 --> 00:02:58,420
+On an opening brace, we push First.
+With First and a closing
+
+48
+00:02:58,420 --> 00:03:01,805
+brace we do nothing.
+The pop already removed the job.
+
+49
+00:03:02,400 --> 00:03:06,360
+Now watch the order for a
+quoted key. Tail goes in first.
+
+50
+00:03:06,360 --> 00:03:10,320
+Then Value. Separator goes in
+last. So if I pop right now,
+
+51
+00:03:10,320 --> 00:03:14,157
+I get Separator. That's
+exactly what the colon needs.
+
+52
+00:03:14,760 --> 00:03:18,100
+Here's the physical vector,
+with the top on the right.
+
+53
+00:03:18,100 --> 00:03:20,350
+Let's take away Separator for the colon.
+
+54
+00:03:20,350 --> 00:03:23,658
+Take away Value for our
+quoted string. What's left?
+
+55
+00:03:24,640 --> 00:03:28,520
+Just Tail. Look at line thirty
+eight. For a comma we push Key.
+
+56
+00:03:28,520 --> 00:03:32,420
+If we accidentally pushed First
+instead, we'd give the parser
+
+57
+00:03:32,420 --> 00:03:36,034
+permission to finish an
+empty object all over again.
+
+58
+00:03:36,600 --> 00:03:40,420
+Let's scroll down to the loop.
+It starts by pushing Object.
+
+59
+00:03:40,420 --> 00:03:44,850
+For each token we call advance and
+stop on the very first failure.
+
+60
+00:03:44,850 --> 00:03:48,890
+What happens if a second object
+starts after the first one ends?
+
+61
+00:03:49,440 --> 00:03:52,990
+The very next advance has
+nothing to pop. It fails.
+
+62
+00:03:52,990 --> 00:03:57,560
+There's a second way to go wrong.
+If we forget the final brace,
+
+63
+00:03:57,560 --> 00:04:02,498
+this last pop finds an unfinished job.
+Line fifty seven rejects that too.
+
+64
+00:04:03,120 --> 00:04:05,860
+Now parse stitches our
+two stages together.
+
+65
+00:04:05,860 --> 00:04:08,740
+A scanner failure gives
+false straight away.
+
+66
+00:04:08,740 --> 00:04:12,722
+Otherwise the entire token vector
+goes to the object checker.
+
+67
+00:04:13,320 --> 00:04:16,750
+And there's main. Those two
+printed words from the beginning
+
+68
+00:04:16,750 --> 00:04:20,030
+come directly from this decision.
+Let's see what keeps the
+
+69
+00:04:20,030 --> 00:04:22,111
+loop faithful to the rules we read.
+
+70
+00:04:23,080 --> 00:04:26,880
+I'll open the stack invariant.
+Read the right side first.
+
+71
+00:04:26,880 --> 00:04:30,380
+Start with Object and run on
+all the tokens. On the left,
+
+72
+00:04:30,380 --> 00:04:35,711
+reverse the current stack, then run on
+just the tokens we haven't used yet.
+
+73
+00:04:36,360 --> 00:04:40,670
+We promise those answers are equal.
+Initially they're the same call.
+
+74
+00:04:40,670 --> 00:04:44,050
+Each successful advance performs
+one rule, so we can remove
+
+75
+00:04:44,050 --> 00:04:48,350
+one token from the remaining work
+without changing the answer.
+
+76
+00:04:48,350 --> 00:04:52,106
+When no tokens remain,
+both checks ask whether we're done.
+
+77
+00:04:53,080 --> 00:04:56,480
+Let's try a comma followed
+by an actual second key.
+
+78
+00:04:56,480 --> 00:05:00,310
+This time Key sees a quoted
+token and we get to do the whole
+
+79
+00:05:00,310 --> 00:05:02,639
+sequence again. Both pairs fit.
+
+80
+00:05:03,240 --> 00:05:07,800
+Now a Boolean in the value position.
+The scanner can recognize true.
+
+81
+00:05:07,800 --> 00:05:11,520
+It's our little object grammar
+that insists on a string.
+
+82
+00:05:11,520 --> 00:05:13,674
+Invalid, just as we predicted.
+
+83
+00:05:14,280 --> 00:05:18,750
+Two complete objects. This is the
+empty stack with tokens left over.
+
+84
+00:05:18,750 --> 00:05:19,637
+Rejected.
+
+85
+00:05:20,280 --> 00:05:24,640
+And here's the opposite. We ran out
+of tokens with Tail still waiting.
+
+86
+00:05:24,640 --> 00:05:28,380
+Next time we'll let a value
+start an entire array, while the
+
+87
+00:05:28,380 --> 00:05:31,333
+stack remembers the object
+waiting underneath.
+
