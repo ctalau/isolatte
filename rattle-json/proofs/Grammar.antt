@@ -1,0 +1,94 @@
+from RattleGenerated.Prelude use
+    List, [], ℕ, Option, Some, None, true, false, Bool, refl, length, ◌≤◌, ◌<◌, ◌++◌, ◌∷◌, ◌≡◌, ◌↔◌
+from Rattle.core.specs.Lemmas.Text.Str use test_in, test_out
+from Rattle.core.specs.Text.Str use is_utf8
+from Rattle.rattle_json.types use Symbol, Value, Event
+from Rattle.rattle_json.specs.Lex use lex
+use Rattle.rattle_json.crate.proofs.Scanner as Scanner
+from Rattle.rattle_json.specs use
+    Derives, empty, expand, JSON, Lexeme, Spanned, Spans, Production, label, production, run, parse
+from std.List use append-nil, append_assoc
+from std.Path use ap, sym, ◌∙◌
+
+-- Invert a successful first step without assuming a particular production.
+first : (s : Symbol) (rest : List Symbol) (out : List Spanned) (t : Lexeme)
+    (ts : List Lexeme) (result : List Spanned)
+    → run (s ∷ rest) out (t ∷ ts) ≡ Some result
+    → (rhs : List Symbol) × (e : Option Event) × (production s t.0 ≡ Some (rhs, e))
+      × (run (rhs ++ rest) (out ++ label e t) ts ≡ Some result)
+first s rest out t ts result ok = go (production s t.0) refl
+  where
+    go : (p : Production) → production s t.0 ≡ p
+        → (rhs : List Symbol) × (e : Option Event) × (production s t.0 ≡ Some (rhs, e))
+          × (run (rhs ++ rest) (out ++ label e t) ts ≡ Some result)
+    go None eq = absurd (grind only (ok, eq))
+    go (Some (rhs, e)) eq = (rhs, e, eq, grind only (ok, eq))
+
+-- Generalize over both the pending suffix and the output prefix. Each
+-- recursive call consumes one terminal, even for arbitrarily deep nesting.
+pub sound : (pending : List Symbol) (out : List Spanned) (ts : List Lexeme)
+    (result : List Spanned) → run pending out ts ≡ Some result
+    → (es : List Spanned) × Derives pending ts es × (result ≡ out ++ es)
+sound [] out [] result ok = ([], empty, grind (append-nil out))
+sound (_ ∷ _) _ [] _ ok = absurd grind
+sound [] _ (_ ∷ _) _ ok = absurd grind
+sound (s ∷ rest) out (t ∷ ts) result ok =
+    let (rhs, e, rule, next) = first s rest out t ts result ok in
+    let (es, d, same) = sound (rhs ++ rest) (out ++ label e t) ts result next in
+    (label e t ++ es, expand rule d, same ∙ append_assoc out (label e t) es)
+
+pub complete : {pending : List Symbol} {ts : List Lexeme} {es : List Spanned}
+    → Derives pending ts es → (out : List Spanned) → run pending out ts ≡ Some (out ++ es)
+complete empty out = ap Some (sym (append-nil out))
+complete (expand {s} {rest} {rhs} {e} {t} rule d) out =
+    let ih = complete d (out ++ label e t) in
+    grind only (rule, ih, append_assoc out (label e t) _)
+
+-- Include UTF-8 checking and lexical failure in the two directions.
+pub parse-sound : (input : List ℕ) (es : List Spanned)
+    → parse input ≡ Some es → JSON input es
+parse-sound input es ok = go (is_utf8 input) refl (lex input) refl
+  where
+    go : (b : Bool) → is_utf8 input ≡ b → (o : Option (List Lexeme)) → lex input ≡ o → JSON input es
+    go false b _ _ = absurd (grind only (b, ok))
+    go true b None eq = absurd (grind only (b, eq, ok))
+    go true b (Some ts) eq =
+        let accepted : run [ Value ] [] ts ≡ Some es = grind only (b, eq, ok) in
+        let (actual, derives, same) = sound [ Value ] [] ts es accepted in
+        (test_out input b, (ts, Scanner.lexical input ts eq, rw same derives))
+
+pub parse-complete : (input : List ℕ) (es : List Spanned)
+    → JSON input es → parse input ≡ Some es
+parse-complete input es (utf, (ts, words, derives)) =
+    rw (test_in utf, Scanner.complete words []) (complete derives [])
+
+pub correct : (input : List ℕ) (result : Option (List Spanned))
+    → result ≡ parse input
+    → (es : List Spanned) → (result ≡ Some es) ↔ JSON input es
+correct input result exact es = rw exact (parse-sound input es, parse-complete input es)
+
+-- A derivation can drop a punctuation token or relabel its span. In the
+-- former case, weaken the lower bound on the next event across the gap.
+transfer : (e : Option Event) (t : Lexeme) (es : List Spanned) (lo hi : ℕ)
+    → lo ≤ t.1 → t.1 < t.2 → Spans t.2 hi es → Spans lo hi (label e t ++ es)
+transfer (Some _) _ _ _ _ before width tail = (before, width, tail)
+transfer None _ [] _ _ before width tail = omega
+transfer None _ (_ ∷ _) _ _ before width tail = (omega tail.0, tail.1, tail.2)
+
+preserves : {pending : List Symbol} {ts : List Lexeme} {es : List Spanned}
+    → Derives pending ts es → (lo hi : ℕ) → Spans lo hi ts → Spans lo hi es
+preserves empty _ _ spans = spans
+preserves (expand {s} {rest} {rhs} {e} {t} {ts} {es} _ d) lo hi spans =
+    transfer e t es lo hi spans.0 spans.1 (preserves d t.2 hi spans.2)
+
+pub ordered : (input : List ℕ) (es : List Spanned) → JSON input es → Spans 0 (length input) es
+ordered input es (_, (ts, words, d)) = preserves d 0 (length input) (Scanner.word-spans input ts words)
+
+-- The negative result is part of the API, including malformed UTF-8.
+pub rejects : (input : List ℕ) (result : Option (List Spanned))
+    → ((es : List Spanned) → (result ≡ Some es) ↔ JSON input es)
+    → (result ≡ None) ↔ ((es : List Spanned) → ¬ (JSON input es))
+rejects input None iff =
+    (λ _ es d. absurd (grind only ((iff es).1 d)), λ _. refl)
+rejects input (Some es) iff =
+    (λ eq. absurd grind, λ invalid. absurd (invalid es ((iff es).0 refl)))

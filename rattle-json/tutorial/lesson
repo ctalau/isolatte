@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")"
+case ${1:-} in
+  1) dir=01-setup ;;
+  2) dir=02-booleans ;;
+  3) dir=03-strings ;;
+  4) dir=04-objects ;;
+  5) dir=.. ;;
+  *) echo "usage: tutorial/lesson 1|2|3|4|5" >&2; exit 2 ;;
+esac
+mkdir -p ../build
+rattle-run --proved --name rattle_json --build-only -o "../build/lesson-$1" "$dir" >/dev/null
+echo "Verified build/lesson-$1"

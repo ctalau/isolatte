@@ -1,0 +1,187 @@
+//! Byte transitions for one JSON token. The scanner accepts a &str, so a
+//! non-ASCII byte can be copied inside a string without rechecking UTF-8.
+
+use crate::Token;
+ghost { use Rattle.rattle_json.specs.Dfa as dfa };
+
+#[derive(Copy, Clone)]
+pub enum Mode {
+    Idle,
+    // Each name is the prefix already consumed.
+    N, Nu, Nul, T, Tr, Tru, F, Fa, Fal, Fals,
+    // Hex1 through Hex4 expect one hexadecimal digit each after \u.
+    Text, Escape, Hex1, Hex2, Hex3, Hex4,
+    // Zero and Int differ because 0 cannot take another integer digit.
+    Minus, Zero, Int, Dot, Fraction, Exp, Sign, Power,
+}
+
+#[derive(Copy, Clone)]
+pub enum Action {
+    Skip,
+    Grow(Mode),
+    /// This byte belongs to the token and ends it.
+    Emit(Token),
+    /// Finish the number *before* this byte. Reprocess the byte in Idle.
+    NumberEnd,
+    Bad,
+}
+
+use self::Action::{Bad, Emit, Grow, NumberEnd, Skip};
+use self::Mode::*;
+
+#[total]
+fn digit(b: u8) -> bool
+    ensures { result ≡ dfa.digit b }
+{
+    b'0' <= b && b <= b'9'
+}
+
+#[total]
+fn hex(b: u8) -> bool
+    ensures { result ≡ dfa.hex b }
+{
+    digit(b) || (b'A' <= b && b <= b'F') || (b'a' <= b && b <= b'f')
+}
+
+#[total]
+fn simple_escape(b: u8) -> bool
+    ensures { result ≡ dfa.simple_escape b }
+{
+    match b {
+        b'"' | b'\\' | b'/' | b'b' | b'f' | b'n' | b'r' | b't' => true,
+        _ => false,
+    }
+}
+
+#[total]
+fn ws(b: u8) -> bool
+    ensures { result ≡ dfa.ws b }
+{
+    match b {
+        b' ' | b'\t' | b'\n' | b'\r' => true,
+        _ => false,
+    }
+}
+
+#[total]
+fn integer(b: u8) -> Action
+    ensures { result ≡ dfa.integer b }
+{
+    if b == b'0' {
+        Grow(Zero)
+    } else if digit(b) {
+        Grow(Int)
+    } else {
+        Bad
+    }
+}
+
+#[total]
+fn start(b: u8) -> Action
+    ensures { result ≡ dfa.start b }
+{
+    match b {
+        b'[' => Emit(Token::LBracket),
+        b']' => Emit(Token::RBracket),
+        b'{' => Emit(Token::LBrace),
+        b'}' => Emit(Token::RBrace),
+        b':' => Emit(Token::Colon),
+        b',' => Emit(Token::Comma),
+        b'n' => Grow(N),
+        b't' => Grow(T),
+        b'f' => Grow(F),
+        b'"' => Grow(Text),
+        b'-' => Grow(Minus),
+        _ => if ws(b) { Skip } else { integer(b) },
+    }
+}
+
+#[total]
+fn escape(b: u8) -> Action
+    ensures { result ≡ dfa.escape b }
+{
+    if b == b'u' {
+        Grow(Hex1)
+    } else if simple_escape(b) {
+        Grow(Text)
+    } else {
+        Bad
+    }
+}
+
+#[total]
+fn text(b: u8) -> Action
+    ensures { result ≡ dfa.text b }
+{
+    match b {
+        b'"' => Emit(Token::StringLit),
+        b'\\' => Grow(Escape),
+        _ => if b < 0x20 { Bad } else { Grow(Text) },
+    }
+}
+
+#[total]
+fn exponent(b: u8) -> Action
+    ensures { result ≡ dfa.exponent b }
+{
+    if b == b'e' || b == b'E' { Grow(Exp) } else { NumberEnd }
+}
+
+#[total]
+fn decimal(b: u8) -> Action
+    ensures { result ≡ dfa.decimal b }
+{
+    if b == b'.' { Grow(Dot) } else { exponent(b) }
+}
+
+#[total]
+pub fn step(mode: Mode, byte: u8) -> Action
+    ensures { result ≡ dfa.step mode byte }
+{
+    match mode {
+        Idle => start(byte),
+        N => if byte == b'u' { Grow(Nu) } else { Bad },
+        Nu => if byte == b'l' { Grow(Nul) } else { Bad },
+        Nul => if byte == b'l' { Emit(Token::Null) } else { Bad },
+        T => if byte == b'r' { Grow(Tr) } else { Bad },
+        Tr => if byte == b'u' { Grow(Tru) } else { Bad },
+        Tru => if byte == b'e' { Emit(Token::True) } else { Bad },
+        F => if byte == b'a' { Grow(Fa) } else { Bad },
+        Fa => if byte == b'l' { Grow(Fal) } else { Bad },
+        Fal => if byte == b's' { Grow(Fals) } else { Bad },
+        Fals => if byte == b'e' { Emit(Token::False) } else { Bad },
+        Text => text(byte),
+        Escape => escape(byte),
+        Hex1 => if hex(byte) { Grow(Hex2) } else { Bad },
+        Hex2 => if hex(byte) { Grow(Hex3) } else { Bad },
+        Hex3 => if hex(byte) { Grow(Hex4) } else { Bad },
+        Hex4 => if hex(byte) { Grow(Text) } else { Bad },
+        // Dot, Exp and Sign still need at least one digit.
+        Minus => integer(byte),
+        Zero => decimal(byte),
+        Int => if digit(byte) { Grow(Int) } else { decimal(byte) },
+        Dot => if digit(byte) { Grow(Fraction) } else { Bad },
+        Fraction => if digit(byte) { Grow(Fraction) } else { exponent(byte) },
+        Exp => if byte == b'+' || byte == b'-' {
+            Grow(Sign)
+        } else if digit(byte) {
+            Grow(Power)
+        } else {
+            Bad
+        },
+        Sign => if digit(byte) { Grow(Power) } else { Bad },
+        Power => if digit(byte) { Grow(Power) } else { NumberEnd },
+    }
+}
+
+/// Only numbers can end without a final byte that triggers Emit.
+#[total]
+pub fn finish(mode: Mode) -> Action
+    ensures { result ≡ dfa.finish mode }
+{
+    match mode {
+        Idle => Skip,
+        Zero | Int | Fraction | Power => Emit(Token::Number),
+        _ => Bad,
+    }
+}

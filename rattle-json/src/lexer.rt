@@ -1,0 +1,71 @@
+use crate::{Lexeme, Token};
+use crate::dfa::{Action, Mode, finish, step};
+
+ghost { use Rattle.rattle_json.specs.Lex as lexicon };
+
+type Tokens = Vec<Lexeme>;
+type State = (Mode, usize, Tokens);
+
+#[total]
+fn apply(action: Action, start: usize, end: usize, mut tokens: Tokens) -> Option<State>
+    ensures { result ≡ lexicon.apply action start end tokens }
+{
+    match action {
+        Action::Skip => Some((Mode::Idle, end, tokens)),
+        Action::Grow(mode) => Some((mode, start, tokens)),
+        Action::Emit(token) => {
+            tokens.push((token, start, end));
+            Some((Mode::Idle, end, tokens))
+        }
+        Action::Bad | Action::NumberEnd => None,
+    }
+}
+
+// Numbers have no end marker of their own. A delimiter finishes the
+// number at i, then starts the next token or whitespace at the same i.
+#[total]
+fn read(state: State, i: usize, byte: u8) -> Option<State>
+    requires { i + 1 < 2 ^ 64 }
+    ensures { result ≡ lexicon.read state i byte }
+{
+    let (mode, start, mut tokens) = state;
+    match step(mode, byte) {
+        Action::NumberEnd => {
+            tokens.push((Token::Number, start, i));
+            apply(step(Mode::Idle, byte), i, i + 1, tokens)
+        }
+        action => apply(action, start, i + 1, tokens),
+    }
+}
+
+#[total]
+fn done(state: State, end: usize) -> Option<Tokens>
+    ensures { result ≡ lexicon.done state end }
+{
+    let (mode, start, mut tokens) = state;
+    match finish(mode) {
+        Action::Skip => Some(tokens),
+        Action::Emit(token) => {
+            tokens.push((token, start, end));
+            Some(tokens)
+        }
+        _ => None,
+    }
+}
+
+/// Return each token and its half-open byte range in the original UTF-8 input.
+#[total]
+pub fn lex(input: &str) -> Option<Tokens>
+    ensures { result ≡ lexicon.lex input.now }
+{
+    let mut state = (Mode::Idle, 0, Vec::new());
+    let mut i = 0;
+    for &byte in input.as_bytes() {
+        state = match read(state, i, byte) {
+            Some(next) => next,
+            None => return None,
+        };
+        i += 1;
+    }
+    done(state, i)
+}

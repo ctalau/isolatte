@@ -1,0 +1,108 @@
+ghost { use Rattle.rattle_json.specs.Unicode as unicode };
+ghost { use Rattle.rattle_json.specs.Scan as spec };
+
+#[derive(Copy, Clone)]
+pub enum Token { Yes, No, Quoted, Open, Close, Colon, Comma }
+
+#[derive(Copy, Clone)]
+enum Mode {
+    Idle, T, Tr, Tru, F, Fa, Fal, Fals,
+    Text, Escape, Hex1, Hex2, Hex3, Hex4,
+}
+
+#[derive(Copy, Clone)]
+enum Action { Stay(Mode), Emit(Token), Bad }
+
+use self::Mode::*;
+use self::Action::*;
+use self::Token::*;
+
+#[total]
+fn start(b: u8) -> Action
+    ensures { result ≡ spec.start b }
+{
+    match b {
+        b' ' | b'\n' | b'\r' | b'\t' => Stay(Idle),
+        b't' => Stay(T),
+        b'f' => Stay(F),
+        b'"' => Stay(Text),
+        b'{' => Emit(Open),
+        b'}' => Emit(Close),
+        b':' => Emit(Colon),
+        b',' => Emit(Comma),
+        _ => Bad,
+    }
+}
+
+#[total]
+fn hex(b: u8) -> bool
+    ensures { result ≡ spec.hex b }
+{
+    (b'0' <= b && b <= b'9') || (b'A' <= b && b <= b'F') || (b'a' <= b && b <= b'f')
+}
+
+#[total]
+fn step(mode: Mode, b: u8) -> Action
+    ensures { result ≡ spec.step mode b }
+{
+    match mode {
+        Idle => start(b),
+        T => if b == b'r' { Stay(Tr) } else { Bad },
+        Tr => if b == b'u' { Stay(Tru) } else { Bad },
+        Tru => if b == b'e' { Emit(Yes) } else { Bad },
+        F => if b == b'a' { Stay(Fa) } else { Bad },
+        Fa => if b == b'l' { Stay(Fal) } else { Bad },
+        Fal => if b == b's' { Stay(Fals) } else { Bad },
+        Fals => if b == b'e' { Emit(No) } else { Bad },
+        Text => match b {
+            b'"' => Emit(Quoted),
+            b'\\' => Stay(Escape),
+            _ => if b < 32 { Bad } else { Stay(Text) },
+        },
+        Escape => match b {
+            b'"' | b'\\' | b'/' | b'b' | b'f' | b'n' | b'r' | b't' => Stay(Text),
+            b'u' => Stay(Hex1),
+            _ => Bad,
+        },
+        Hex1 => if hex(b) { Stay(Hex2) } else { Bad },
+        Hex2 => if hex(b) { Stay(Hex3) } else { Bad },
+        Hex3 => if hex(b) { Stay(Hex4) } else { Bad },
+        Hex4 => if hex(b) { Stay(Text) } else { Bad },
+    }
+}
+
+#[total]
+fn scan(text: &str) -> Option<Vec<Token>>
+    ensures { result ≡ spec.scan types.Idle [] text.now }
+{
+    let mut mode = Idle;
+    let mut out = Vec::new();
+    for &b in text.as_bytes() {
+        match step(mode, b) {
+            Bad => return None,
+            Stay(next) => mode = next,
+            Emit(t) => {
+                out.push(t);
+                mode = Idle;
+            }
+        }
+    }
+    match mode {
+        Idle => Some(out),
+        _ => None,
+    }
+}
+
+#[total]
+pub fn tokens(input: &[u8]) -> Option<Vec<Token>>
+    ensures { result ≡ spec.tokens input.now }
+    ensures utf8 {
+        (ts : List types.scanner-Token) → (result ≡ Some ts) ↔
+        (unicode.UTF8 input.now × (spec.scan types.Idle [] input.now ≡ Some ts))
+    }
+{
+    match std::str::from_utf8(input) {
+        Ok(text) => scan(text),
+        Err(_) => None,
+    }
+}

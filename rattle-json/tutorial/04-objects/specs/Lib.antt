@@ -1,0 +1,26 @@
+pub mod Unicode
+pub mod Scan
+from RattleGenerated.Prelude use List, ℕ, Bool, true, false, Option, Some, None, [], ◌∷◌
+from Rattle.rattle_json.types use
+    scanner-Token as Token, Quoted, Open, Close, Colon, Comma,
+    Symbol, Object, First, Key, Separator, Value, Tail
+from Rattle.rattle_json.specs.Scan use tokens
+
+-- The leftmost symbol is next. Each rule consumes exactly one token.
+abbrev pub advance : List Symbol → Token → Option (List Symbol)
+advance (Object ∷ rest) Open = Some (First ∷ rest)
+advance (First ∷ rest) Close = Some rest
+advance (First ∷ rest) Quoted = Some (Separator ∷ Value ∷ Tail ∷ rest)
+advance (Key ∷ rest) Quoted = Some (Separator ∷ Value ∷ Tail ∷ rest)
+advance (Separator ∷ rest) Colon = Some rest
+advance (Value ∷ rest) Quoted = Some rest
+advance (Tail ∷ rest) Comma = Some (Key ∷ rest)
+advance (Tail ∷ rest) Close = Some rest
+advance _ _ = None
+
+abbrev pub run : List Symbol → List Token → Bool
+run pending [] = elim pending [ [] ↦ true | _ ∷ _ ↦ false ]
+run pending (t ∷ ts) = elim (advance pending t) [ None ↦ false | Some next ↦ run next ts ]
+
+abbrev pub object : List ℕ → Bool
+object bs = elim (tokens bs) [ None ↦ false | Some ts ↦ run [ Object ] ts ]

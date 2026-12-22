@@ -1,0 +1,100 @@
+-- Lexical productions of RFC 8259 §§2–4, 6–7. All byte constants are ASCII.
+from RattleGenerated.Prelude use Bool, cond, eqb, leb, ℕ, ◌&&◌, ◌||◌
+from Rattle.rattle_json.types use
+    dfa-Action as Action, Skip, Grow, Emit, NumberEnd, Bad,
+    dfa-Mode as Mode, Idle, N, Nu, Nul, T, Tr, Tru, F, Fa, Fal, Fals,
+    Text, Escape, Hex1, Hex2, Hex3, Hex4,
+    Minus, Zero, Int, Dot, Fraction, Exp, Sign, Power,
+    Null, True, False, Number, StringLit, LBracket, RBracket, LBrace, RBrace, Colon, Comma
+
+abbrev pub digit : ℕ → Bool
+digit b = leb 48 b && leb b 57
+
+abbrev pub hex : ℕ → Bool
+hex b = digit b || (leb 65 b && leb b 70) || (leb 97 b && leb b 102)
+
+-- \"  \\  \/  \b  \f  \n  \r  \t
+abbrev pub simple_escape : ℕ → Bool
+simple_escape b =
+    eqb b 34 || eqb b 92 || eqb b 47 ||
+    eqb b 98 || eqb b 102 || eqb b 110 || eqb b 114 || eqb b 116
+
+abbrev pub ws : ℕ → Bool
+ws b = eqb b 32 || eqb b 9 || eqb b 10 || eqb b 13
+
+-- int = zero / (digit1-9 *DIGIT)
+abbrev pub integer : ℕ → Action
+integer b = cond (eqb b 48) (Grow Zero) (cond (digit b) (Grow Int) Bad)
+
+abbrev pub start : ℕ → Action
+start b =
+    cond (ws b) Skip (
+    cond (eqb b 91) (Emit LBracket) (
+    cond (eqb b 93) (Emit RBracket) (
+    cond (eqb b 123) (Emit LBrace) (
+    cond (eqb b 125) (Emit RBrace) (
+    cond (eqb b 58) (Emit Colon) (
+    cond (eqb b 44) (Emit Comma) (
+    cond (eqb b 110) (Grow N) (
+    cond (eqb b 116) (Grow T) (
+    cond (eqb b 102) (Grow F) (
+    cond (eqb b 34) (Grow Text) (
+    cond (eqb b 45) (Grow Minus) (integer b))))))))))))
+
+-- A Unicode escape encodes exactly four hex digits. Preserve each escape
+-- lexically, including those for individual UTF-16 surrogate code units.
+abbrev pub escape : ℕ → Action
+escape b = cond (simple_escape b) (Grow Text) (cond (eqb b 117) (Grow Hex1) Bad)
+
+abbrev pub text : ℕ → Action
+text b =
+    cond (eqb b 34) (Emit StringLit) (
+    cond (eqb b 92) (Grow Escape) (
+    cond (leb 32 b) (Grow Text) Bad))
+
+-- number = [minus] int [frac] [exp]
+-- frac   = decimal-point 1*DIGIT
+-- exp    = e [minus / plus] 1*DIGIT
+abbrev pub exponent : ℕ → Action
+exponent b = cond (eqb b 69 || eqb b 101) (Grow Exp) NumberEnd
+
+abbrev pub decimal : ℕ → Action
+decimal b = cond (eqb b 46) (Grow Dot) (exponent b)
+
+abbrev pub step : Mode → ℕ → Action
+step Idle b = start b
+
+step N b = cond (eqb b 117) (Grow Nu) Bad
+step Nu b = cond (eqb b 108) (Grow Nul) Bad
+step Nul b = cond (eqb b 108) (Emit Null) Bad
+step T b = cond (eqb b 114) (Grow Tr) Bad
+step Tr b = cond (eqb b 117) (Grow Tru) Bad
+step Tru b = cond (eqb b 101) (Emit True) Bad
+step F b = cond (eqb b 97) (Grow Fa) Bad
+step Fa b = cond (eqb b 108) (Grow Fal) Bad
+step Fal b = cond (eqb b 115) (Grow Fals) Bad
+step Fals b = cond (eqb b 101) (Emit False) Bad
+
+step Text b = text b
+step Escape b = escape b
+step Hex1 b = cond (hex b) (Grow Hex2) Bad
+step Hex2 b = cond (hex b) (Grow Hex3) Bad
+step Hex3 b = cond (hex b) (Grow Hex4) Bad
+step Hex4 b = cond (hex b) (Grow Text) Bad
+
+step Minus b = integer b
+step Zero b = decimal b
+step Int b = cond (digit b) (Grow Int) (decimal b)
+step Dot b = cond (digit b) (Grow Fraction) Bad
+step Fraction b = cond (digit b) (Grow Fraction) (exponent b)
+step Exp b = cond (eqb b 43 || eqb b 45) (Grow Sign) (cond (digit b) (Grow Power) Bad)
+step Sign b = cond (digit b) (Grow Power) Bad
+step Power b = cond (digit b) (Grow Power) NumberEnd
+
+abbrev pub finish : Mode → Action
+finish Idle = Skip
+finish Zero = Emit Number
+finish Int = Emit Number
+finish Fraction = Emit Number
+finish Power = Emit Number
+finish _ = Bad

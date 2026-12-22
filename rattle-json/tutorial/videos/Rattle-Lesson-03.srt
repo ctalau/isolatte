@@ -1,0 +1,1311 @@
+1
+00:00:00,800 --> 00:00:04,090
+Both of these strings say snow.
+The one on the left has a
+
+2
+00:00:04,090 --> 00:00:08,040
+single character between the quotes.
+The one on the right has six.
+
+3
+00:00:08,040 --> 00:00:11,362
+Let's see what happens when
+we hand them to our parser.
+
+4
+00:00:12,540 --> 00:00:17,120
+Here's lesson three. The dash and
+capital L limit the tree to two levels.
+
+5
+00:00:17,120 --> 00:00:20,870
+Those arrows point to shared files.
+We'll keep the same scanner
+
+6
+00:00:20,870 --> 00:00:23,166
+when we start working with objects.
+
+7
+00:00:24,300 --> 00:00:27,400
+I'll run the proof and build
+for lesson three first.
+
+8
+00:00:27,400 --> 00:00:30,500
+That verified message covers
+our new string rules.
+
+9
+00:00:30,500 --> 00:00:33,497
+Let's get a feel for them
+before we read the proof.
+
+10
+00:00:34,620 --> 00:00:37,040
+The single quotes belong to the shell.
+
+11
+00:00:37,040 --> 00:00:41,440
+The double quotes inside them are
+actual bytes we send to our program.
+
+12
+00:00:41,440 --> 00:00:44,926
+We get string. That's the
+kind of token we recognized.
+
+13
+00:00:46,020 --> 00:00:50,230
+Now I'll type a backslash,
+a lower case U, and four hex digits.
+
+14
+00:00:50,230 --> 00:00:53,510
+Percent S preserves those
+characters. String again.
+
+15
+00:00:53,510 --> 00:00:57,841
+We haven't had to turn that escape
+back into a snow character.
+
+16
+00:01:00,560 --> 00:01:03,360
+Let's put the terminal
+aside for a minute.
+
+17
+00:01:03,360 --> 00:01:07,460
+A byte is a number from zero
+to two hundred and fifty five.
+
+18
+00:01:07,460 --> 00:01:11,690
+Our first question is whether
+these numbers could be the UTF-8
+
+19
+00:01:11,690 --> 00:01:13,298
+encoding of some text.
+
+20
+00:01:15,320 --> 00:01:19,300
+The second question is about JSON.
+Take away the final quote.
+
+21
+00:01:19,300 --> 00:01:23,280
+We can still read every character,
+so the first check passes.
+
+22
+00:01:23,280 --> 00:01:27,333
+But there's no complete string.
+That's a job for the scanner.
+
+23
+00:01:29,360 --> 00:01:32,170
+There are two ways we'll
+describe each check.
+
+24
+00:01:32,170 --> 00:01:35,100
+In the spec we write down
+what answer is right.
+
+25
+00:01:35,100 --> 00:01:38,760
+In the program we say how to get it.
+The proof has to connect
+
+26
+00:01:38,760 --> 00:01:43,293
+them for every input. Let's learn to
+read one of those specs together.
+
+27
+00:01:45,920 --> 00:01:48,890
+Let's open the Unicode
+specification in Vim.
+
+28
+00:01:48,890 --> 00:01:52,130
+Line eight tells us which
+numbers we can encode.
+
+29
+00:01:52,130 --> 00:01:56,190
+We allow numbers below the
+surrogate range, or above it up to
+
+30
+00:01:56,190 --> 00:01:59,405
+the Unicode limit.
+That gap will matter later.
+
+31
+00:02:01,400 --> 00:02:04,980
+The word pub makes the name
+available to other modules.
+
+32
+00:02:04,980 --> 00:02:09,040
+The double struck N means a
+natural number, including zero.
+
+33
+00:02:09,040 --> 00:02:12,200
+We use Type zero here
+because we want evidence.
+
+34
+00:02:12,200 --> 00:02:16,229
+A value of this type is a proof
+that our number is allowed.
+
+35
+00:02:18,200 --> 00:02:22,200
+That line is written in AnTT.
+A colon introduces a type.
+
+36
+00:02:22,200 --> 00:02:27,040
+Read the arrow as takes a natural number
+and gives us a condition to prove.
+
+37
+00:02:27,040 --> 00:02:31,962
+The little C in the next line stands
+for whichever number we chose.
+
+38
+00:02:33,920 --> 00:02:37,270
+The symbol like a U with
+a plus gives us a choice.
+
+39
+00:02:37,270 --> 00:02:41,390
+We can prove the left condition,
+or we can prove the right one.
+
+40
+00:02:41,390 --> 00:02:45,740
+On the right, the multiplication
+sign means we need both bounds.
+
+41
+00:02:45,740 --> 00:02:47,383
+Watch where snow lands.
+
+42
+00:02:50,120 --> 00:02:53,250
+Now try the number D
+eight zero zero in hex.
+
+43
+00:02:53,250 --> 00:02:57,230
+It's right at the start of the gap.
+It's too big for the first
+
+44
+00:02:57,230 --> 00:03:00,920
+choice, and too small for the second.
+There's no way to supply
+
+45
+00:03:00,920 --> 00:03:02,197
+that evidence.
+
+46
+00:03:04,020 --> 00:03:07,480
+A continuation byte carries
+six bits of information.
+
+47
+00:03:07,480 --> 00:03:11,380
+Remainder after division by
+sixty four keeps those six bits.
+
+48
+00:03:11,380 --> 00:03:16,481
+Add one hundred and twenty eight,
+and the top two bits become one and zero.
+
+49
+00:03:19,160 --> 00:03:23,540
+Let's unpack that syntax.
+Abbrev gives a name to a definition.
+
+50
+00:03:23,540 --> 00:03:27,120
+Tail takes one natural
+number and returns another.
+
+51
+00:03:27,120 --> 00:03:31,535
+The equals sign on the next line
+tells us how to calculate it.
+
+52
+00:03:33,560 --> 00:03:37,490
+Try tail of one hundred and
+seventy. We write the argument
+
+53
+00:03:37,490 --> 00:03:40,700
+after the name, with a space.
+Sixty four fits twice,
+
+54
+00:03:40,700 --> 00:03:44,290
+with forty two left over.
+Add the prefix, one hundred and
+
+55
+00:03:44,290 --> 00:03:48,261
+twenty eight, and we're back
+at one hundred and seventy.
+
+56
+00:03:50,100 --> 00:03:54,700
+Look at bytes. The comparisons choose
+the shortest encoding that fits.
+
+57
+00:03:54,700 --> 00:03:59,110
+Plain ASCII takes just one byte.
+As the numbers grow, we get two,
+
+58
+00:03:59,110 --> 00:04:02,731
+three, or four bytes.
+Snow takes the third branch.
+
+59
+00:04:04,760 --> 00:04:09,160
+Here, cond has three parts.
+A test, an answer if it passes,
+
+60
+00:04:09,160 --> 00:04:12,530
+and an answer if it fails.
+L T B asks whether one number is
+
+61
+00:04:12,530 --> 00:04:16,590
+less than another.
+The square brackets make a list,
+
+62
+00:04:16,590 --> 00:04:18,757
+even if there's only one byte.
+
+63
+00:04:20,720 --> 00:04:24,930
+For the letter A, sixty five is
+below one hundred and twenty eight.
+
+64
+00:04:24,930 --> 00:04:27,820
+So we get the list with
+just sixty five in it.
+
+65
+00:04:27,820 --> 00:04:31,770
+For snow, the first two tests
+fail. The third succeeds.
+
+66
+00:04:31,770 --> 00:04:33,394
+Let's draw that branch.
+
+67
+00:04:34,980 --> 00:04:38,710
+Let's slow down on that calculation.
+The high group is nine.
+
+68
+00:04:38,710 --> 00:04:42,210
+Add two hundred and twenty four
+and we get two hundred and
+
+69
+00:04:42,210 --> 00:04:45,420
+thirty three, or E nine in hex.
+The other groups are twenty
+
+70
+00:04:45,420 --> 00:04:47,057
+seven and forty two.
+
+71
+00:04:48,560 --> 00:04:52,610
+Here's the whole calculation.
+Read across the three groups.
+
+72
+00:04:52,610 --> 00:04:56,410
+The first gets the three byte
+prefix. The other two get the
+
+73
+00:04:56,410 --> 00:05:01,575
+continuation prefix we just worked out.
+Now read the bottom row in hex.
+
+74
+00:05:03,180 --> 00:05:07,180
+Let's check our arithmetic.
+I'll pipe just the character to
+
+75
+00:05:07,180 --> 00:05:10,930
+the byte dump utility. These
+options hide the address and
+
+76
+00:05:10,930 --> 00:05:14,870
+print one byte at a time in hex.
+There's E nine, nine B, A A.
+
+77
+00:05:14,870 --> 00:05:16,302
+Exactly three bytes.
+
+78
+00:05:17,700 --> 00:05:21,660
+Back to Vim. I'll scroll down
+from bytes to Text and encode.
+
+79
+00:05:21,660 --> 00:05:24,150
+Text checks that every
+number is a scalar.
+
+80
+00:05:24,150 --> 00:05:28,020
+Encode puts the bytes for the
+first number in front of the
+
+81
+00:05:28,020 --> 00:05:29,243
+encoding of the rest.
+
+82
+00:05:31,880 --> 00:05:35,710
+Let's draw the list with A and
+snow. The four dots separate
+
+83
+00:05:35,710 --> 00:05:39,810
+the first item from the remaining
+list. C gets the first number.
+
+84
+00:05:39,810 --> 00:05:44,030
+C S gets everything after it.
+Those empty brackets mean we've
+
+85
+00:05:44,030 --> 00:05:44,895
+reached the end.
+
+86
+00:05:46,880 --> 00:05:49,430
+Encode calls itself on a shorter list.
+
+87
+00:05:49,430 --> 00:05:53,030
+When it reaches the empty
+list it gives back no bytes.
+
+88
+00:05:53,030 --> 00:05:56,880
+Then the double plus joins the
+pieces. One byte for A goes in
+
+89
+00:05:56,880 --> 00:05:59,170
+front of three bytes for snow.
+
+90
+00:06:01,020 --> 00:06:05,210
+Here's the definition of valid
+UTF-8. To prove it, give me a
+
+91
+00:06:05,210 --> 00:06:08,990
+list of numbers, evidence
+that every one is a scalar,
+
+92
+00:06:08,990 --> 00:06:14,206
+and a reason their encoding is exactly
+the input. That list is our witness.
+
+93
+00:06:16,160 --> 00:06:19,130
+Let's read that last
+line in three pieces.
+
+94
+00:06:19,130 --> 00:06:23,710
+First we choose a list of numbers.
+Then Text asks us to prove
+
+95
+00:06:23,710 --> 00:06:27,450
+every member is a scalar.
+Finally the three horizontal bars
+
+96
+00:06:27,450 --> 00:06:32,653
+ask for equality. Encoding our list
+has to reproduce the original bytes.
+
+97
+00:06:35,360 --> 00:06:40,040
+Why bother with equality? Suppose
+somebody sends these two bytes for A.
+
+98
+00:06:40,040 --> 00:06:43,090
+Our encoder always chooses
+the short spelling.
+
+99
+00:06:43,090 --> 00:06:46,600
+It gives us forty one in hex.
+The bytes don't match.
+
+100
+00:06:46,600 --> 00:06:49,015
+That rules out this longer spelling.
+
+101
+00:06:50,820 --> 00:06:54,580
+The library has its own encoder.
+How do we know they agree?
+
+102
+00:06:54,580 --> 00:06:57,760
+Start with an empty list.
+Both give us no bytes.
+
+103
+00:06:57,760 --> 00:07:01,787
+That's what reflexivity,
+written here as refl, takes care of.
+
+104
+00:07:03,660 --> 00:07:07,150
+Now suppose the two encoders
+already agree on the tail.
+
+105
+00:07:07,150 --> 00:07:11,140
+The call at the end of line thirty
+five gives us that equality.
+
+106
+00:07:11,140 --> 00:07:14,810
+A P lets us put the very same
+bytes in front of each side.
+
+107
+00:07:14,810 --> 00:07:16,569
+That's the induction step.
+
+108
+00:07:18,560 --> 00:07:23,090
+Here's what that proof looks like.
+Cover up the first character.
+
+109
+00:07:23,090 --> 00:07:27,220
+Suppose the two encoders already
+agree on snow. Now uncover A.
+
+110
+00:07:27,220 --> 00:07:30,730
+Both add the same byte at the
+front. Putting equal things
+
+111
+00:07:30,730 --> 00:07:33,751
+after the same prefix gives equal lists.
+
+112
+00:07:36,440 --> 00:07:40,910
+Why are we allowed to suppose that?
+Each time we ask about a shorter list.
+
+113
+00:07:40,910 --> 00:07:44,670
+Eventually we get down to two
+empty lists, where we already
+
+114
+00:07:44,670 --> 00:07:47,535
+know the answer. We can
+build back up from there.
+
+115
+00:07:49,380 --> 00:07:52,340
+Scrolling down, we have
+two little translations.
+
+116
+00:07:52,340 --> 00:07:56,090
+Each keeps the evidence for the
+first scalar and works through
+
+117
+00:07:56,090 --> 00:08:00,120
+the rest of the list. One goes
+into the library's representation.
+
+118
+00:08:00,120 --> 00:08:01,521
+The other comes back.
+
+119
+00:08:03,420 --> 00:08:06,090
+At the bottom we put
+both pieces together.
+
+120
+00:08:06,090 --> 00:08:10,070
+Valid takes our witness to the
+library. Witness brings it back.
+
+121
+00:08:10,070 --> 00:08:13,690
+See that sym on the last line?
+It turns the encoding equality
+
+122
+00:08:13,690 --> 00:08:15,731
+around for the return trip.
+
+123
+00:08:17,720 --> 00:08:22,300
+Think of two labels on the same
+box. The library calls its
+
+124
+00:08:22,300 --> 00:08:27,480
+condition Is UTF-8. We call ours
+UTF-8. Going both ways matters.
+
+125
+00:08:27,480 --> 00:08:32,000
+We want the library to accept
+every encoding we allow,
+
+126
+00:08:32,000 --> 00:08:34,533
+and to reject everything we exclude.
+
+127
+00:08:37,160 --> 00:08:40,400
+Let's open the scanner.
+Look at these three types.
+
+128
+00:08:40,400 --> 00:08:43,920
+A token is what we find.
+A mode tells us where we are.
+
+129
+00:08:43,920 --> 00:08:48,191
+An action says whether to keep reading,
+emit a token, or give up.
+
+130
+00:08:50,840 --> 00:08:55,050
+Let's pause here. A state is a
+small memory of what we've read.
+
+131
+00:08:55,050 --> 00:08:58,930
+These rounded boxes are states.
+A label on an arrow tells us
+
+132
+00:08:58,930 --> 00:09:03,941
+which byte we have to read to move
+along it. Our starting state is Idle.
+
+133
+00:09:05,960 --> 00:09:10,470
+Stay keeps us working on the current
+input, and can change the state.
+
+134
+00:09:10,470 --> 00:09:15,210
+Emit hands a finished token to the
+next stage and resets us to Idle.
+
+135
+00:09:15,210 --> 00:09:18,720
+Bad stops the scanner.
+Those three are actions.
+
+136
+00:09:18,720 --> 00:09:21,109
+Only the boxes remember anything.
+
+137
+00:09:22,980 --> 00:09:27,500
+Back at the top of the file,
+enum gives a type a set of alternatives.
+
+138
+00:09:27,500 --> 00:09:32,280
+For instance, a mode can be Text or
+Escape, but it can't be both at once.
+
+139
+00:09:32,280 --> 00:09:36,998
+The ghost imports give the proof names
+for the rules we want to follow.
+
+140
+00:09:38,820 --> 00:09:43,380
+In the starting mode we skip the four
+whitespace bytes from lesson one.
+
+141
+00:09:43,380 --> 00:09:47,230
+A quote moves us into Text.
+From here on, an ordinary space
+
+142
+00:09:47,230 --> 00:09:48,806
+belongs to the string.
+
+143
+00:09:50,840 --> 00:09:54,960
+Let's watch Idle at work. Space,
+tab, line feed, and carriage
+
+144
+00:09:54,960 --> 00:09:59,850
+return take us straight back to Idle.
+An opening brace emits Open.
+
+145
+00:09:59,850 --> 00:10:04,474
+The closing brace, colon and comma
+each have a token of their own.
+
+146
+00:10:06,440 --> 00:10:09,280
+Let's line up one rule in both languages.
+
+147
+00:10:09,280 --> 00:10:13,470
+In Rattle, match looks for a pattern.
+In the spec, the number
+
+148
+00:10:13,470 --> 00:10:17,940
+thirty four is the same double
+quote byte. Both choose Stay Text.
+
+149
+00:10:17,940 --> 00:10:22,335
+Ensures asks Rattle to prove
+agreement for every possible byte.
+
+150
+00:10:24,180 --> 00:10:26,710
+Here's a helper we'll need in a moment.
+
+151
+00:10:26,710 --> 00:10:30,610
+A hex digit can be an ordinary
+digit, an upper case letter
+
+152
+00:10:30,610 --> 00:10:33,803
+from A through F, or the
+same letter in lower case.
+
+153
+00:10:35,700 --> 00:10:40,160
+Notice what happened to true.
+Each letter moves us to another mode.
+
+154
+00:10:40,160 --> 00:10:42,970
+We only emit Yes when we see the final E.
+
+155
+00:10:42,970 --> 00:10:46,731
+That lets us recognize a word
+inside a longer document.
+
+156
+00:10:49,400 --> 00:10:53,030
+We'll read true one byte at a time.
+Lower case T takes us into
+
+157
+00:10:53,030 --> 00:10:57,500
+the state called T. That means we've
+already seen the first letter.
+
+158
+00:10:57,500 --> 00:11:00,474
+What would let us leave
+that state? Only an R.
+
+159
+00:11:02,480 --> 00:11:06,610
+Now we've seen T R. The only
+possible next letter is U.
+
+160
+00:11:06,610 --> 00:11:10,580
+That takes us to the state named
+after the first three letters.
+
+161
+00:11:10,580 --> 00:11:14,898
+E finishes the word. We emit Yes
+and go straight back to Idle.
+
+162
+00:11:16,880 --> 00:11:20,790
+Here's the other path.
+F remembers the first letter.
+
+163
+00:11:20,790 --> 00:11:26,470
+A gets us to F A. L gets us to F A L.
+S leaves just one letter outstanding.
+
+164
+00:11:26,470 --> 00:11:31,133
+The final E emits No. That's a
+successfully recognized false.
+
+165
+00:11:33,080 --> 00:11:38,100
+What if we read T, R, and then X?
+There's no arrow for X from this state.
+
+166
+00:11:38,100 --> 00:11:42,240
+That's Bad. If we simply ran
+out after R, we would fail too.
+
+167
+00:11:42,240 --> 00:11:45,221
+Only Idle can accept
+the end of the input.
+
+168
+00:11:47,100 --> 00:11:50,840
+Here comes our snow example.
+We've read the opening quote.
+
+169
+00:11:50,840 --> 00:11:53,880
+In Text, another quote
+would finish the string.
+
+170
+00:11:53,880 --> 00:11:57,880
+A backslash moves us into Escape.
+A raw line break fails that
+
+171
+00:11:57,880 --> 00:11:59,539
+check against thirty two.
+
+172
+00:12:02,240 --> 00:12:04,930
+Let's draw the string part separately.
+
+173
+00:12:04,930 --> 00:12:09,010
+The opening quote takes us into
+Text. An ordinary letter loops
+
+174
+00:12:09,010 --> 00:12:13,670
+back to Text. A space does the same,
+this time as part of the string.
+
+175
+00:12:13,670 --> 00:12:16,130
+The closing quote sends out Quoted.
+
+176
+00:12:18,080 --> 00:12:22,030
+Now watch what happens when we
+put a backslash before a quote.
+
+177
+00:12:22,030 --> 00:12:26,180
+We take the detour through Escape.
+From there, the quote is data.
+
+178
+00:12:26,180 --> 00:12:30,391
+It takes us back to Text. We still
+need one more quote to finish.
+
+179
+00:12:32,360 --> 00:12:37,510
+Here are all eight simple escapes.
+Each takes that same road back to Text.
+
+180
+00:12:37,510 --> 00:12:41,910
+The letter N is allowed here.
+An actual line break inside Text
+
+181
+00:12:41,910 --> 00:12:46,442
+would be rejected. And a Q after
+a backslash has no route at all.
+
+182
+00:12:48,300 --> 00:12:52,130
+Now the U puts us in the first
+hex mode. Nine, six, E, A.
+
+183
+00:12:52,130 --> 00:12:55,390
+Four successful checks
+take us back to Text.
+
+184
+00:12:55,390 --> 00:12:58,841
+Only now can the closing
+quote finish our token.
+
+185
+00:13:01,520 --> 00:13:05,480
+Let's put the whole escape on
+screen. After the opening quote
+
+186
+00:13:05,480 --> 00:13:09,900
+and backslash we reach Escape.
+A lower case U takes us to Hex one.
+
+187
+00:13:09,900 --> 00:13:14,813
+The one means we're waiting for digit
+one. We haven't consumed a digit yet.
+
+188
+00:13:16,760 --> 00:13:20,450
+Watch the highlighted byte.
+Nine takes us to Hex two.
+
+189
+00:13:20,450 --> 00:13:23,890
+Six takes us to Hex three.
+E takes us to Hex four.
+
+190
+00:13:23,890 --> 00:13:28,400
+Now we're waiting for the fourth
+digit. A gets us back to Text.
+
+191
+00:13:28,400 --> 00:13:31,461
+The last quote can
+finally close the string.
+
+192
+00:13:33,440 --> 00:13:37,430
+Let's try it again with only
+three digits. After A, B and C,
+
+193
+00:13:37,430 --> 00:13:41,570
+take a moment to predict the
+state. We're in Hex four.
+
+194
+00:13:41,570 --> 00:13:46,199
+That closing quote is no hex digit,
+so there's no way back to Text.
+
+195
+00:13:48,920 --> 00:13:52,150
+Here's the whole machine
+together. Start in Idle.
+
+196
+00:13:52,150 --> 00:13:54,790
+The upper paths remember part of a word.
+
+197
+00:13:54,790 --> 00:13:58,340
+The lower path remembers
+where we are inside a string.
+
+198
+00:13:58,340 --> 00:14:01,509
+At any moment we only
+need one of these states.
+
+199
+00:14:04,020 --> 00:14:08,110
+Look back at these four lines
+in Vim. Each one asks the same
+
+200
+00:14:08,110 --> 00:14:11,940
+question about one byte.
+Only the destination changes.
+
+201
+00:14:11,940 --> 00:14:16,758
+This is how the machine counts to four
+without keeping a separate counter.
+
+202
+00:14:19,400 --> 00:14:23,130
+Let's scroll down to the loop.
+Each byte gets one step.
+
+203
+00:14:23,130 --> 00:14:27,370
+Bad exits early. Stay changes
+the mode. Emit adds a token to
+
+204
+00:14:27,370 --> 00:14:30,090
+the vector and sends us back to Idle.
+
+205
+00:14:31,980 --> 00:14:34,970
+When we run out of bytes,
+only Idle succeeds.
+
+206
+00:14:34,970 --> 00:14:39,070
+Even if every step so far looked
+fine, a missing closing quote
+
+207
+00:14:39,070 --> 00:14:41,945
+leaves us in Text,
+so we reject the input.
+
+208
+00:14:43,740 --> 00:14:47,960
+At the bottom, the library checks
+UTF-8 before scan gets to run.
+
+209
+00:14:47,960 --> 00:14:52,120
+The contract above it says
+exactly what success means.
+
+210
+00:14:52,120 --> 00:14:57,353
+We need valid bytes and a scan that
+produces this particular list of tokens.
+
+211
+00:14:59,360 --> 00:15:03,040
+Let's take the double arrow apart.
+Choose any token list.
+
+212
+00:15:03,040 --> 00:15:07,110
+If the function returns that list,
+the input has to be valid
+
+213
+00:15:07,110 --> 00:15:10,720
+and the spec must produce the
+same list. Read it backwards,
+
+214
+00:15:10,720 --> 00:15:15,106
+and the function owes us that result
+whenever both conditions hold.
+
+215
+00:15:17,700 --> 00:15:21,680
+Let's compare the loop with its
+specification. Here in AnTT,
+
+216
+00:15:21,680 --> 00:15:25,350
+each recursive call uses the
+remaining bytes. Look at Emit.
+
+217
+00:15:25,350 --> 00:15:30,331
+We add one token to the end of the
+list and start the next call in Idle.
+
+218
+00:15:32,960 --> 00:15:37,050
+Let's translate one rule.
+The arguments to scan are the mode,
+
+219
+00:15:37,050 --> 00:15:40,680
+the tokens already found,
+and the bytes still waiting.
+
+220
+00:15:40,680 --> 00:15:43,650
+The pattern on the left
+splits off one byte.
+
+221
+00:15:43,650 --> 00:15:47,085
+Elim asks which of the
+three actions step gave us.
+
+222
+00:15:49,040 --> 00:15:52,880
+For Stay, keep the same output
+list and use the new mode.
+
+223
+00:15:52,880 --> 00:15:56,470
+For Emit, append one token
+and start again in Idle.
+
+224
+00:15:56,470 --> 00:16:00,100
+In both cases the next call
+works on the shorter list.
+
+225
+00:16:00,100 --> 00:16:01,949
+Bad simply returns None.
+
+226
+00:16:03,780 --> 00:16:07,680
+Here's the stopping rule.
+When the remaining list is empty,
+
+227
+00:16:07,680 --> 00:16:10,590
+the word elim tells us
+to inspect the mode.
+
+228
+00:16:10,590 --> 00:16:13,920
+The little arrow connects
+a pattern to its answer.
+
+229
+00:16:13,920 --> 00:16:17,009
+The underscore catches
+every unfinished mode.
+
+230
+00:16:18,900 --> 00:16:22,430
+Here's the connection.
+Look to the right of the equality.
+
+231
+00:16:22,430 --> 00:16:25,790
+That's a scan from the beginning.
+On the left we finish from
+
+232
+00:16:25,790 --> 00:16:30,070
+the current mode, the tokens already
+found, and the unread bytes.
+
+233
+00:16:30,070 --> 00:16:32,214
+Both must give the same answer.
+
+234
+00:16:34,160 --> 00:16:38,780
+Take the string A in quotes. On the
+right we always start at the beginning.
+
+235
+00:16:38,780 --> 00:16:42,610
+On the left we've read the opening
+quote, so our mode is Text.
+
+236
+00:16:42,610 --> 00:16:45,362
+If we finish from here,
+what should we get?
+
+237
+00:16:48,080 --> 00:16:52,040
+After A we're still in Text.
+The last quote emits Quoted.
+
+238
+00:16:52,040 --> 00:16:56,680
+Now the left side has an empty input,
+one token, and the mode Idle.
+
+239
+00:16:56,680 --> 00:16:59,760
+That's exactly what the
+right side promised.
+
+240
+00:16:59,760 --> 00:17:02,141
+The equality survived every step.
+
+241
+00:17:04,020 --> 00:17:06,750
+At the start the two sides are identical.
+
+242
+00:17:06,750 --> 00:17:11,450
+Each trip around the loop does
+precisely one of those recursive steps.
+
+243
+00:17:11,450 --> 00:17:16,290
+So the equality keeps holding. At the
+end, the left side has no bytes left.
+
+244
+00:17:16,290 --> 00:17:17,654
+We know its answer.
+
+245
+00:17:19,500 --> 00:17:23,870
+See that little Greek letter before
+now? Lambda introduces a function.
+
+246
+00:17:23,870 --> 00:17:28,360
+Give it a snapshot of the loop,
+and it tells us what must still be true.
+
+247
+00:17:28,360 --> 00:17:32,230
+The dots pick out the mode,
+the output, and the remaining
+
+248
+00:17:32,230 --> 00:17:33,603
+input from that snapshot.
+
+249
+00:17:36,320 --> 00:17:40,650
+Back in main, we take the last
+token out. If anything is left,
+
+250
+00:17:40,650 --> 00:17:44,580
+we reject the input. Even with
+exactly one token, it has to
+
+251
+00:17:44,580 --> 00:17:46,946
+be a Boolean or a quoted string.
+
+252
+00:17:48,780 --> 00:17:52,350
+Let's open the matching rule.
+The four dots are back.
+
+253
+00:17:52,350 --> 00:17:57,260
+A quoted token followed by the empty
+list means exactly one quoted token.
+
+254
+00:17:57,260 --> 00:18:02,286
+If there's a second one, the tail isn't
+empty, so we fall through to None.
+
+255
+00:18:03,900 --> 00:18:08,220
+Let's give it two perfectly good
+strings. The scanner can read both.
+
+256
+00:18:08,220 --> 00:18:12,606
+But taking one away leaves one behind.
+That's why this says invalid.
+
+257
+00:18:13,740 --> 00:18:16,600
+Here the closing quote
+arrives a little early.
+
+258
+00:18:16,600 --> 00:18:20,800
+We've only read three digits.
+The fourth hex mode needs another digit,
+
+259
+00:18:20,800 --> 00:18:22,190
+and a quote won't do.
+
+260
+00:18:23,340 --> 00:18:27,200
+Now I've put the byte escapes
+directly in the format string.
+
+261
+00:18:27,200 --> 00:18:30,520
+Bash writes three raw
+bytes between the quotes.
+
+262
+00:18:30,520 --> 00:18:34,510
+They'd represent a surrogate,
+right in that forbidden gap.
+
+263
+00:18:34,510 --> 00:18:36,014
+The UTF-8 check fails.
+
+264
+00:18:37,140 --> 00:18:41,910
+Compare that with a literal backslash
+U followed by D eight zero zero.
+
+265
+00:18:41,910 --> 00:18:46,360
+These are all ASCII bytes.
+JSON permits that escape spelling.
+
+266
+00:18:46,360 --> 00:18:49,200
+We leave it undecoded, so this succeeds.
+
+267
+00:18:49,200 --> 00:18:53,633
+Valid syntax alone doesn't promise
+a usable Unicode character.
+
+268
+00:18:54,780 --> 00:18:59,080
+One last loose end. Remember the
+newline that broke true last time?
+
+269
+00:18:59,080 --> 00:19:02,870
+Now we're back in Idle after the E,
+so the newline is fine.
+
+270
+00:19:02,870 --> 00:19:06,793
+Next time we'll put those tokens
+together to read an object.
+

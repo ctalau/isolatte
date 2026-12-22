@@ -1,0 +1,13 @@
+from RattleGenerated.Prelude use ThisTarget
+mod Stack ⦃this_target : ThisTarget⦄ where
+
+from RattleGenerated.Prelude use [], ◌∷◌, ◌≡◌
+from Rattle.rattle_json.crate.given use matches_object-given
+from Rattle.rattle_json.types use Object
+from Rattle.rattle_json.specs use run
+from std.List use reverse
+
+abbrev pub matches_object {𝓁} : matches_object-given {𝓁, _}
+matches_object = record {
+  loop-t = λ now. run (reverse now.stack) now.t-iterator ≡ run [ Object ] now.ts.now;
+}

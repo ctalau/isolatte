@@ -15,6 +15,10 @@ Security and sandboxing experiments for running untrusted code with granular iso
 - **jenkins-container** — Jenkins CI environment inside a udocker container with isolated git repos and restricted authentication
 - **claude-agent-openrouter-ro** — Claude Agent SDK routed through OpenRouter to DeepSeek V4 Flash, testing a Romanian codeblock translation skill
 
+## Formal verification
+
+- [**rattle-json**](rattle-json/) — a [five-lesson tutorial](rattle-json/tutorial/README.md) on building a JSON parser in Anthropic’s Rattle and proving it correct in AnTT
+
 ## Security research
 
 - **jgit-vuln-research** — two unauthenticated path-traversal vulnerabilities in JGit's Protocol V2 parser, full I/O usage analysis, and the responsible-disclosure email

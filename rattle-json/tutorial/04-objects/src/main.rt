@@ -1,0 +1,81 @@
+#![targets("x86_64-linux")]
+mod scanner;
+use scanner::Token;
+use scanner::Token::*;
+ghost { from std.List use reverse };
+
+#[derive(Copy, Clone)]
+enum Symbol { Object, First, Key, Separator, Value, Tail }
+use Symbol::*;
+
+#[total]
+fn pop(stack: &mut Vec<Symbol>) -> Option<Symbol>
+    ensures { reverse stack.old ≡ elim result [ None ↦ [] | Some s ↦ s ∷ reverse stack.new ] }
+{
+    stack.pop()
+}
+
+// Consume one token. Push the right hand side in reverse order.
+#[total]
+fn advance(stack: &mut Vec<Symbol>, t: Token) -> bool
+    ensures {
+        specs.advance (reverse stack.old) t ≡ cond result (Some (reverse stack.new)) None
+    }
+{
+    let top = match pop(stack) {
+        Some(s) => s,
+        None => return false,
+    };
+    match (top, t) {
+        (Object, Open) => stack.push(First),
+        (First, Close) | (Tail, Close) => {}
+        (First, Quoted) | (Key, Quoted) => {
+            stack.push(Tail);
+            stack.push(Value);
+            stack.push(Separator);
+        }
+        (Separator, Colon) | (Value, Quoted) => {}
+        (Tail, Comma) => stack.push(Key),
+        _ => return false,
+    }
+    true
+}
+
+#[total]
+fn matches_object(ts: &[Token]) -> bool
+    ensures { result ≡ specs.run [ types.Object ] ts.now }
+{
+    let mut stack = Vec::new();
+    stack.push(Object);
+    for &t in ts {
+        if !advance(&mut stack, t) {
+            return false;
+        }
+    }
+    match pop(&mut stack) {
+        None => true,
+        Some(_) => false,
+    }
+}
+
+#[total]
+fn parse(input: &[u8]) -> bool
+    ensures { result ≡ specs.object input.now }
+{
+    match scanner::tokens(input) {
+        Some(ts) => matches_object(&ts),
+        None => false,
+    }
+}
+
+#[unconfined]
+fn main() {
+    use std::io::{self, Read};
+    let mut bytes = Vec::new();
+    io::stdin().read_to_end(&mut bytes).unwrap();
+    if parse(&bytes) {
+        println!("object");
+    } else {
+        println!("invalid");
+    }
+}

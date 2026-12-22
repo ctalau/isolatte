@@ -1,0 +1,49 @@
+from RattleGenerated.Prelude use
+    List, ℕ, [], cond, ltb, ◌∷◌, ◌++◌, ◌+◌, ◌/◌, ◌%◌, ◌≡◌, ◌<◌, ◌≤◌, ◌⊎◌, refl
+from Rattle.core.specs.Text.Utf8 use IsUtf8, AreScalars, encode_all
+from std.Path use ap, sym, ◌∙◌
+
+-- A scalar excludes the surrogate range D800..DFFF and stops at 10FFFF.
+abbrev pub Scalar : ℕ → Type 0
+Scalar c = c < 0xd800 ⊎ (0xe000 ≤ c × c < 0x110000)
+
+-- A continuation byte has prefix 10 and six payload bits.
+abbrev tail : ℕ → ℕ
+tail n = 128 + n % 64
+
+abbrev pub bytes : ℕ → List ℕ
+bytes c = cond (ltb c 128) [ c ] (
+    cond (ltb c 2048) [ 192 + c / 64, tail c ] (
+    cond (ltb c 65536) [ 224 + c / 4096, tail (c / 64), tail c ]
+        [ 240 + c / 262144, tail (c / 4096), tail (c / 64), tail c ]))
+
+-- Build a witness one scalar at a time.
+abbrev pub Text : List ℕ → Type 0
+Text [] = Unit {0}
+Text (c ∷ cs) = Scalar c × Text cs
+
+abbrev pub encode : List ℕ → List ℕ
+encode [] = []
+encode (c ∷ cs) = bytes c ++ encode cs
+
+abbrev pub UTF8 : List ℕ → Type 0
+UTF8 bs = (cs : List ℕ) × Text cs × (bs ≡ encode cs)
+
+-- Connect the model to the contract of std::str::from_utf8.
+same : (cs : List ℕ) → encode cs ≡ encode_all cs
+same [] = refl
+same (c ∷ cs) = ap (λ rest. bytes c ++ rest) (same cs)
+
+to-core : (cs : List ℕ) → Text cs → AreScalars cs
+to-core [] _ = tt
+to-core (c ∷ cs) h = (h.0, to-core cs h.1)
+
+from-core : (cs : List ℕ) → AreScalars cs → Text cs
+from-core [] _ = tt
+from-core (c ∷ cs) h = (h.0, from-core cs h.1)
+
+pub valid : (bs : List ℕ) → UTF8 bs → IsUtf8 bs
+valid bs (cs, h, eq) = (cs, to-core cs h, eq ∙ same cs)
+
+pub witness : (bs : List ℕ) → IsUtf8 bs → UTF8 bs
+witness bs (cs, h, eq) = (cs, from-core cs h, eq ∙ sym (same cs))

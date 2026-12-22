@@ -1,0 +1,16 @@
+#![targets("x86_64-linux")]
+
+#[total]
+fn space(b: u8) -> bool
+    ensures { result ≡ specs.space b }
+{
+    match b {
+        b' ' | b'\n' | b'\r' | b'\t' => true,
+        _ => false,
+    }
+}
+
+#[unconfined]
+fn main() {
+    println!("space={} comma={}", space(b' '), space(b','));
+}

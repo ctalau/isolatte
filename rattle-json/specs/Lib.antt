@@ -1,0 +1,98 @@
+pub mod Dfa
+pub mod Words
+pub mod Lex
+
+from RattleGenerated.Prelude use List, [], ℕ, Option, Some, None, cond, ◌<◌, ◌≤◌, ◌++◌, ◌∷◌, ◌≡◌
+from Rattle.rattle_json.types use
+    Token, Null, True, False, Number, StringLit, LBracket, RBracket, LBrace, RBrace, Colon, Comma,
+    Event, NullValue, TrueValue, FalseValue, NumberValue, StringValue, Key, StartArray, EndArray,
+    StartObject, EndObject, Symbol, Value, ArrayHead, ArrayTail, ObjectHead, ObjectTail, Member, Separator,
+    Rule, Reject, Finish, One, Two, Idle
+from Rattle.core.specs.Text.Str use is_utf8
+from Rattle.core.specs.Text.Utf8 use IsUtf8
+from Rattle.rattle_json.specs.Lex use lex
+pub from Rattle.rattle_json.specs.Words use Lexes, Lexeme
+
+abbrev pub Spanned : Type 0
+Spanned = Event × ℕ × ℕ
+
+-- A terminal-leading grammar. Each production consumes its indicated terminal,
+-- leaves a word of nonterminals, and optionally labels the consumed token.
+abbrev pub Production : Type 0
+Production = Option (List Symbol × Option Event)
+
+abbrev pub production : Symbol → Token → Production
+production Value Null = Some ([], Some NullValue)
+production Value True = Some ([], Some TrueValue)
+production Value False = Some ([], Some FalseValue)
+production Value Number = Some ([], Some NumberValue)
+production Value StringLit = Some ([], Some StringValue)
+production Value LBracket = Some ([ ArrayHead ], Some StartArray)
+production Value LBrace = Some ([ ObjectHead ], Some StartObject)
+production ArrayHead RBracket = Some ([], Some EndArray)
+production ArrayHead Null = Some ([ ArrayTail ], Some NullValue)
+production ArrayHead True = Some ([ ArrayTail ], Some TrueValue)
+production ArrayHead False = Some ([ ArrayTail ], Some FalseValue)
+production ArrayHead Number = Some ([ ArrayTail ], Some NumberValue)
+production ArrayHead StringLit = Some ([ ArrayTail ], Some StringValue)
+production ArrayHead LBracket = Some ([ ArrayHead, ArrayTail ], Some StartArray)
+production ArrayHead LBrace = Some ([ ObjectHead, ArrayTail ], Some StartObject)
+production ArrayTail Comma = Some ([ Value, ArrayTail ], None)
+production ArrayTail RBracket = Some ([], Some EndArray)
+production ObjectHead RBrace = Some ([], Some EndObject)
+production ObjectHead StringLit = Some ([ Separator ], Some Key)
+production Member StringLit = Some ([ Separator ], Some Key)
+production Separator Colon = Some ([ Value, ObjectTail ], None)
+production ObjectTail Comma = Some ([ Member ], None)
+production ObjectTail RBrace = Some ([], Some EndObject)
+production _ _ = None
+
+abbrev pub label : Option Event → Lexeme → List Spanned
+label None _ = []
+label (Some e) t = [ (e, t.1, t.2) ]
+
+-- A leftmost derivation, independent of the stack representation and the
+-- output accumulator. The empty word derives only the empty sentence.
+pub data Derives : List Symbol → List Lexeme → List Spanned → Type 0 where
+  empty : Derives [] [] []
+  expand : {s : Symbol} {rest rhs : List Symbol} {e : Option Event}
+      {t : Lexeme} {ts : List Lexeme} {es : List Spanned}
+      → production s t.0 ≡ Some (rhs, e)
+      → Derives (rhs ++ rest) ts es
+      → Derives (s ∷ rest) (t ∷ ts) (label e t ++ es)
+
+abbrev pub JSON : List ℕ → List Spanned → Type 0
+JSON input es = IsUtf8 input × ((ts : List Lexeme) × Lexes Idle 0 0 input ts × Derives [ Value ] ts es)
+
+-- An ordered list of non-empty, non-overlapping half-open ranges within [lo, hi).
+-- Gaps are allowed, for whitespace and for syntax omitted from the event stream.
+abbrev pub Spans : {A : Type 0} → ℕ → ℕ → List (A × ℕ × ℕ) → Type 0
+Spans lo hi [] = lo ≤ hi
+Spans lo hi (x ∷ xs) = (lo ≤ x.1) × (x.1 < x.2) × Spans x.2 hi xs
+
+-- Functional model used for the refinement proof of the imperative code.
+abbrev pub expansion : Rule → Production
+expansion Reject = None
+expansion (Finish e) = Some ([], Some e)
+expansion (One a e) = Some ([ a ], e)
+expansion (Two a b e) = Some ([ a, b ], e)
+
+abbrev pub advance : List Symbol → List Spanned → Lexeme → Option (List Symbol × List Spanned)
+advance [] _ _ = None
+advance (s ∷ rest) out t = elim (production s t.0) [
+  | None ↦ None
+  | Some rhs ↦ Some (rhs.0 ++ rest, out ++ label rhs.1 t)
+]
+
+-- Consume the whole sentence. Neither leftover symbols nor trailing tokens are legal.
+abbrev pub run : List Symbol → List Spanned → List Lexeme → Option (List Spanned)
+run pending out [] = elim pending [ [] ↦ Some out | _ ∷ _ ↦ None ]
+run pending out (t ∷ ts) = elim (advance pending out t) [
+  | None ↦ None
+  | Some next ↦ run next.0 next.1 ts
+]
+
+abbrev pub parse : List ℕ → Option (List Spanned)
+parse input = cond (is_utf8 input)
+    (elim (lex input) [ None ↦ None | Some ts ↦ run [ Value ] [] ts ])
+    None

@@ -1,0 +1,12 @@
+from RattleGenerated.Prelude use ThisTarget
+mod Scan ⦃this_target : ThisTarget⦄ where
+
+from Rattle.rattle_json.crate.given use scanner-scan-given
+from Rattle.rattle_json.specs.Scan use scan
+from Rattle.rattle_json.types use Idle
+from RattleGenerated.Prelude use [], ◌≡◌
+
+abbrev pub scanner-scan {𝓁} : scanner-scan-given {𝓁, _}
+scanner-scan = record {
+  loop-b = λ now. scan now.mode now.out now.b-iterator ≡ scan Idle [] now.text.now;
+}

@@ -1,0 +1,37 @@
+#![targets("x86_64-linux")]
+mod scanner;
+use scanner::Token;
+use scanner::Token::*;
+
+#[total]
+fn parse(input: &[u8]) -> Option<Token>
+    ensures { result ≡ specs.literal input.now }
+{
+    let mut ts = match scanner::tokens(input) {
+        Some(ts) => ts,
+        None => return None,
+    };
+    let last = ts.pop();
+    if !ts.is_empty() {
+        return None;
+    }
+    match last {
+        Some(Yes) => Some(Yes),
+        Some(No) => Some(No),
+        Some(Quoted) => Some(Quoted),
+        _ => None,
+    }
+}
+
+#[unconfined]
+fn main() {
+    use std::io::{self, Read};
+    let mut bytes = Vec::new();
+    io::stdin().read_to_end(&mut bytes).unwrap();
+    match parse(&bytes) {
+        Some(Yes) => println!("true"),
+        Some(No) => println!("false"),
+        Some(Quoted) => println!("string"),
+        _ => println!("invalid"),
+    }
+}
