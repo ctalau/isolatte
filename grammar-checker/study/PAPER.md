@@ -10,7 +10,7 @@ A grammar checker can score well on learner essays while interrupting writers on
 
 ## Main finding
 
-**Choose Editor for a private pilot.** It corrected 195 of 803 agreed website errors and changed 204 of 4,335 accepted sentences. Standard LanguageTool corrected 183 and changed 697. With the same client safeguards, LanguageTool intervened slightly less often but recovered only 134. On two commercial study replays, spelling and academic word choice remained weak (§11.3–11.4).
+**Choose Editor for a private pilot.** It corrected 195 of 803 agreed website errors and changed 204 of 4,335 accepted sentences. Standard LanguageTool corrected 183 and changed 697. With the same client safeguards, LanguageTool intervened slightly less often but recovered only 134. DeepSeek with a second review is stronger for explicit proofreading but intervenes frequently (§11.6–11.7).
 
 ![Figure 1. Agreed CWEB repairs and interventions on unchanged inputs](results/overview.svg)
 
@@ -478,6 +478,58 @@ Existing weights supply the linguistic knowledge. Our implementation adds alignm
 
 ---
 
+## 11.6 What does spelling recover?
+
+We merged Ensemble with Hunspell, a contextual BERT check and a hybrid of both. We also tested DeepSeek V4.1 Flash 1214 followed by an optional second pass with the original text, first draft and Hunspell hints. We kept each policy and prompt fixed across tests. The earlier Ensemble results were known. We supplied no answer keys, solved examples or test identifiers to the systems.
+
+*Table 11 · spelling · Sahu first accepted edit and Deckert target outcomes*
+
+| System | Sahu / 500 | Spelling / 100 | Deckert / 300 | Detected | Extra |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Ensemble | 176 | 39 | 86 | 108 | 4 |
+| + Hunspell | 214 | 79 | 86 | 114 | 22 |
+| + Context | 211 | 71 | 92 | 114 | 11 |
+| + Hybrid | 225 | 85 | 92 | 114 | 12 |
+| Flash | 306 | 96 | 197 | 210 | 13 |
+| Flash + Review | 306 | 95 | 222 | 251 | 24 |
+
+**Hunspell** prioritizes its first suggestion over overlapping grammar edits. **Context** masks a suspect word, reranks similar candidates using BERT probabilities and a bonus for the Hunspell choice, and can abstain. **Hybrid** falls back to a single word dictionary suggestion for lowercase words of four or more letters. It gained 51 correct sentences over Ensemble and lost two. [Methods and reproducible scoring](Spelling.md)
+
+### Did we beat the published systems?
+
+On Sahu, Hybrid’s 225 versus Grammarly’s 222 is inconclusive. The difference is +0.6 percentage points with a paired 95% interval of −3.6 to +4.8. Both DeepSeek stages scored **306/500 (61.2%)**, a lead of 16.8 points over the 2020 Grammarly result, with pointwise intervals of approximately +12.4 to +21.2. Applying every suggestion gives 303 and 302. These results concern this historical test only.
+
+On Deckert, Review matched **222/300 (74%)** keys and reached 0.90 detection F₀.₅. Flash scored 65.7% and 0.88. DeepL Write achieved 76% human suitability including deletions, and GPT-5 achieved 69% with 0.91 detection F₀.₅. We cannot establish a win. The second pass added 25 net matches and 11 additional changes outside targets. DeepSeek processed whole paragraphs while Ensemble saw individual sentences. The gap includes that context advantage.
+
+---
+
+## 11.7 The cost of an extra suggestion
+
+*Table 12 · transfer · Changed CWEB controls and 263 separate CTSEG pairs*
+
+| System | Web / 500 | Web / 4,335 | CT repaired | CT changed clean | CT both |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Ensemble | 94 | 768 | 165 | 38 | 160 |
+| + Hunspell | 189 | 1622 | 162 | 39 | 157 |
+| + Context | 109 | 914 | 165 | 39 | 160 |
+| + Hybrid | 120 | 984 | 164 | 39 | 159 |
+| Flash | 200 | — | 217 | 38 | 195 |
+| Flash + Review | 183 | — | 218 | 30 | 205 |
+
+Each CTSEG item contributes its first pair. “Both” requires an exact repair and an unchanged control. The prompts transferred to this separate check. On the random web sample both DeepSeek variants frequently edited text left intact by two annotators. Changes include useful fixes, stylistic preferences and damaging suggestions. Here we compare visible edits reconstructed by the client. This excludes 12 whitespace differences counted by the earlier raw Ensemble comparison.
+
+### Inspecting the new spelling suggestions
+
+In the 500 web controls, Hunspell introduced 95 changes to previously untouched sentences. One AI reviewer judged 86 clearly damaging, including changes to proper names. Context reduced these counts to 15 and 13. Hybrid produced 26 and 24. A high benchmark score can conceal a costly error such as replacing a technical term with a more common unrelated word. [Audit scope and limitations](Spelling.md)
+
+### Measured cost and time
+
+The 28 academic paragraphs averaged 97 words. Flash cost **USD 0.051 per 1,000 paragraphs**. Two calls with hints cost USD 0.113 per 1,000. These are API charges at the observed routes and lengths. Across all new trials including controls and repeat timing we spent about USD 0.060.
+
+In a separate sequential replay of 28 paragraphs, Flash took 687 ms median and 1,812 ms p95. The two-stage system took 1,569 and 3,277 ms end to end including hints. On 30 web sentences these numbers fell to 384 and 698 ms for Flash, 828 and 1,273 ms with Review. The sample is small. Neither includes editor debounce. Across 7,453 local inputs the extra CPU work alone took 52 ms p95 for Hunspell and 193 ms for Context. [Timing data](results/spell-trial.json)
+
+---
+
 ## 12. One choice for the editor
 
 ### 12.1 How often would the checker be wrong?
@@ -499,7 +551,7 @@ We simulated a pause at every character of the 1,020 technical inputs. Of 114,92
 
 ### 12.3 Decision
 
-**Pilot Isolatte Editor in inline mode, backed by the private Web service.** Compared with standard LanguageTool it interrupts less on accepted web prose. Against protected LanguageTool it recovers more real web corrections at a similar interruption rate. We still miss 608 of 803. For full review, Ensemble is stronger but trails historical Grammarly overall. We cannot claim parity with current Word, Docs or Grammarly.
+**Pilot Isolatte Editor in inline mode, backed by the private Web service.** Compared with standard LanguageTool it interrupts less on accepted web prose. Against protected LanguageTool it recovers more real web corrections at a similar interruption rate. We still miss 608 of 803. Offer DeepSeek with Review on request for users who permit remote processing. Keep spelling experiments out of automatic suggestions. Current commercial parity remains unproven.
 
 On a Community RTX A4500 over HTTPS, all 102 live Tk results matched the offline run. From the final period to a visible result including debounce took **567 ms median and 773 ms p95**. The round trip alone took 483 ms p95. Client peak RSS was 84.7 MiB with the test harness. [UI trace](EditorAudit.md#measuring-time-to-visible-feedback)
 

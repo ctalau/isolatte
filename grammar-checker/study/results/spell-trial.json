@@ -1,0 +1,468 @@
+{
+  "base": {
+    "sahu": 176,
+    "categories": {
+      "Sentence Structure Error": 8,
+      "all": 168,
+      "changed": 314,
+      "Punctuation Error": 36,
+      "Spelling Error": 39,
+      "Syntax Error": 74,
+      "Semantic Error": 19
+    },
+    "vs_base": {
+      "first_only": 0,
+      "second_only": 0,
+      "both": 176,
+      "delta_pp": 0.0,
+      "ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "p": 1.0
+    },
+    "vs_grammarly": {
+      "first_only": 57,
+      "second_only": 103,
+      "both": 119,
+      "delta_pp": -9.2,
+      "ci95_pp": [
+        -14.2,
+        -4.208
+      ],
+      "p": 0.00034385757310835937
+    },
+    "deckert": {
+      "hits": 108,
+      "matched": 86,
+      "extra": 4,
+      "mean_f05": 0.722573,
+      "by_category": {
+        "PR": 48,
+        "CO": 0,
+        "CW": 0,
+        "GR": 34,
+        "RE": 4
+      }
+    },
+    "sample": {
+      "changed": 94,
+      "added": 0,
+      "removed": 0
+    },
+    "full": {
+      "changed": 768,
+      "added": 0,
+      "removed": 0
+    },
+    "addon": null,
+    "ctseg": {
+      "pairs": 263,
+      "source_changed": 232,
+      "exact": 165,
+      "control_changed": 38,
+      "exact_and_control_preserved": 160
+    }
+  },
+  "raw": {
+    "sahu": 214,
+    "categories": {
+      "Sentence Structure Error": 8,
+      "all": 203,
+      "changed": 378,
+      "Punctuation Error": 35,
+      "Spelling Error": 79,
+      "Syntax Error": 73,
+      "Semantic Error": 19
+    },
+    "vs_base": {
+      "first_only": 48,
+      "second_only": 10,
+      "both": 166,
+      "delta_pp": 7.6,
+      "ci95_pp": [
+        4.79,
+        10.579
+      ],
+      "p": 4.5166191631196284e-07
+    },
+    "vs_grammarly": {
+      "first_only": 57,
+      "second_only": 65,
+      "both": 157,
+      "delta_pp": -1.6,
+      "ci95_pp": [
+        -5.988,
+        2.8
+      ],
+      "p": 0.5264163099662331
+    },
+    "deckert": {
+      "hits": 114,
+      "matched": 86,
+      "extra": 22,
+      "mean_f05": 0.680804,
+      "by_category": {
+        "PR": 48,
+        "CO": 0,
+        "CW": 0,
+        "GR": 34,
+        "RE": 4
+      }
+    },
+    "sample": {
+      "changed": 189,
+      "added": 95,
+      "removed": 0
+    },
+    "full": {
+      "changed": 1622,
+      "added": 854,
+      "removed": 0
+    },
+    "addon": {
+      "p50": 0.06,
+      "p95": 52.25
+    },
+    "ctseg": {
+      "pairs": 263,
+      "source_changed": 233,
+      "exact": 162,
+      "control_changed": 39,
+      "exact_and_control_preserved": 157
+    }
+  },
+  "ctx": {
+    "sahu": 211,
+    "categories": {
+      "Sentence Structure Error": 8,
+      "all": 201,
+      "changed": 357,
+      "Punctuation Error": 36,
+      "Spelling Error": 71,
+      "Syntax Error": 77,
+      "Semantic Error": 19
+    },
+    "vs_base": {
+      "first_only": 36,
+      "second_only": 1,
+      "both": 175,
+      "delta_pp": 7.0,
+      "ci95_pp": [
+        4.8,
+        9.4
+      ],
+      "p": 5.529727786779404e-10
+    },
+    "vs_grammarly": {
+      "first_only": 59,
+      "second_only": 70,
+      "both": 152,
+      "delta_pp": -2.2,
+      "ci95_pp": [
+        -6.773,
+        2.386
+      ],
+      "p": 0.378687662693119
+    },
+    "deckert": {
+      "hits": 114,
+      "matched": 92,
+      "extra": 11,
+      "mean_f05": 0.714458,
+      "by_category": {
+        "PR": 48,
+        "CO": 0,
+        "CW": 6,
+        "GR": 34,
+        "RE": 4
+      }
+    },
+    "sample": {
+      "changed": 109,
+      "added": 15,
+      "removed": 0
+    },
+    "full": {
+      "changed": 914,
+      "added": 146,
+      "removed": 0
+    },
+    "addon": {
+      "p50": 0.07,
+      "p95": 192.66
+    },
+    "ctseg": {
+      "pairs": 263,
+      "source_changed": 233,
+      "exact": 165,
+      "control_changed": 39,
+      "exact_and_control_preserved": 160
+    }
+  },
+  "hybrid": {
+    "sahu": 225,
+    "categories": {
+      "Sentence Structure Error": 8,
+      "all": 214,
+      "changed": 373,
+      "Punctuation Error": 36,
+      "Spelling Error": 85,
+      "Syntax Error": 77,
+      "Semantic Error": 19
+    },
+    "vs_base": {
+      "first_only": 51,
+      "second_only": 2,
+      "both": 174,
+      "delta_pp": 9.8,
+      "ci95_pp": [
+        7.2,
+        12.6
+      ],
+      "p": 3.1796787425264483e-13
+    },
+    "vs_grammarly": {
+      "first_only": 60,
+      "second_only": 57,
+      "both": 165,
+      "delta_pp": 0.6,
+      "ci95_pp": [
+        -3.607,
+        4.81
+      ],
+      "p": 0.853408445895563
+    },
+    "deckert": {
+      "hits": 114,
+      "matched": 92,
+      "extra": 12,
+      "mean_f05": 0.711566,
+      "by_category": {
+        "PR": 48,
+        "CO": 0,
+        "CW": 6,
+        "GR": 34,
+        "RE": 4
+      }
+    },
+    "sample": {
+      "changed": 120,
+      "added": 26,
+      "removed": 0
+    },
+    "full": {
+      "changed": 984,
+      "added": 216,
+      "removed": 0
+    },
+    "addon": {
+      "p50": 0.07,
+      "p95": 192.66
+    },
+    "ctseg": {
+      "pairs": 263,
+      "source_changed": 233,
+      "exact": 164,
+      "control_changed": 39,
+      "exact_and_control_preserved": 159
+    }
+  },
+  "flash": {
+    "sahu": 306,
+    "categories": {
+      "Sentence Structure Error": 10,
+      "all": 303,
+      "changed": 429,
+      "Punctuation Error": 63,
+      "Spelling Error": 96,
+      "Syntax Error": 80,
+      "Semantic Error": 57
+    },
+    "vs_base": {
+      "first_only": 140,
+      "second_only": 10,
+      "both": 166,
+      "delta_pp": 26.0,
+      "ci95_pp": [
+        21.756,
+        30.339
+      ],
+      "p": 1.7629282549387198e-30
+    },
+    "vs_grammarly": {
+      "first_only": 112,
+      "second_only": 28,
+      "both": 194,
+      "delta_pp": 16.8,
+      "ci95_pp": [
+        12.4,
+        21.2
+      ],
+      "p": 4.246281288380078e-13
+    },
+    "deckert": {
+      "hits": 210,
+      "matched": 197,
+      "extra": 13,
+      "mean_f05": 0.879404,
+      "by_category": {
+        "PR": 48,
+        "CO": 25,
+        "CW": 32,
+        "GR": 56,
+        "RE": 36
+      }
+    },
+    "sample": {
+      "changed": 200,
+      "added": 140,
+      "removed": 34
+    },
+    "sentence": {
+      "p50": 375.59,
+      "p95": 1147.29,
+      "usd": 0.0076043,
+      "per1000": 0.015209,
+      "words": 8.2
+    },
+    "paragraph": {
+      "p50": 591.16,
+      "p95": 1111.59,
+      "usd": 0.001438382,
+      "per1000": 0.051371,
+      "words": 96.7
+    },
+    "control": {
+      "p50": 439.73,
+      "p95": 1159.62,
+      "usd": 0.009422962,
+      "per1000": 0.018846,
+      "words": 17.1
+    },
+    "total": {
+      "p50": 420.72,
+      "p95": 1155.2,
+      "usd": 0.018465644,
+      "per1000": 0.017963,
+      "words": 14.9
+    },
+    "ctseg": {
+      "pairs": 263,
+      "source_changed": 255,
+      "exact": 217,
+      "control_changed": 38,
+      "exact_and_control_preserved": 195
+    }
+  },
+  "critic": {
+    "sahu": 306,
+    "categories": {
+      "Sentence Structure Error": 11,
+      "all": 302,
+      "changed": 431,
+      "Punctuation Error": 64,
+      "Spelling Error": 95,
+      "Syntax Error": 78,
+      "Semantic Error": 58
+    },
+    "vs_base": {
+      "first_only": 142,
+      "second_only": 12,
+      "both": 164,
+      "delta_pp": 26.0,
+      "ci95_pp": [
+        21.642,
+        30.4
+      ],
+      "p": 2.286264010158805e-29
+    },
+    "vs_grammarly": {
+      "first_only": 113,
+      "second_only": 29,
+      "both": 193,
+      "delta_pp": 16.8,
+      "ci95_pp": [
+        12.4,
+        21.242
+      ],
+      "p": 6.542224944064406e-13
+    },
+    "deckert": {
+      "hits": 251,
+      "matched": 222,
+      "extra": 24,
+      "mean_f05": 0.897865,
+      "by_category": {
+        "PR": 52,
+        "CO": 32,
+        "CW": 37,
+        "GR": 55,
+        "RE": 46
+      }
+    },
+    "sample": {
+      "changed": 183,
+      "added": 126,
+      "removed": 37
+    },
+    "sentence": {
+      "p50": 818.92,
+      "p95": 1785.29,
+      "usd": 0.016031147,
+      "per1000": 0.032062,
+      "words": 8.2
+    },
+    "paragraph": {
+      "p50": 1238.46,
+      "p95": 2168.71,
+      "usd": 0.003168908,
+      "per1000": 0.113175,
+      "words": 96.7
+    },
+    "control": {
+      "p50": 889.95,
+      "p95": 1628.76,
+      "usd": 0.020287396,
+      "per1000": 0.040575,
+      "words": 17.1
+    },
+    "total": {
+      "p50": 867.39,
+      "p95": 1730.68,
+      "usd": 0.039487452,
+      "per1000": 0.038412,
+      "words": 14.9
+    },
+    "ctseg": {
+      "pairs": 263,
+      "source_changed": 256,
+      "exact": 218,
+      "control_changed": 30,
+      "exact_and_control_preserved": 205
+    }
+  },
+  "live": {
+    "paragraph": {
+      "first_ms": {
+        "p50": 687.45,
+        "p95": 1812.24
+      },
+      "total_ms": {
+        "p50": 1568.66,
+        "p95": 3277.37
+      }
+    },
+    "sentence": {
+      "first_ms": {
+        "p50": 384.48,
+        "p95": 697.78
+      },
+      "total_ms": {
+        "p50": 828.29,
+        "p95": 1273.14
+      }
+    }
+  },
+  "usd": 0.05951016
+}

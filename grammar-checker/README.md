@@ -18,6 +18,8 @@ We evaluated ten new CPU and GPU configurations on 12,160 inputs each, including
 
 We also ran our strongest CoNLL configuration, Ensemble, and the more conservative Editor on two studies’ original inputs. On [500 single-error questions](study/Sahu.md), Ensemble matched 176 keys and Editor 115. The authors recorded 222 for Grammarly in 2020. A [2026 article on academic prose](study/Deckert.md) exposed gaps in word choice and collocations. See [how the models and client turn a sentence into a suggestion](study/PAPER.md#115-how-a-sentence-becomes-a-suggestion).
 
+For explicit review, [DeepSeek V4.1 Flash 1214 with a second pass](study/Spelling.md) scored 306/500 and 222/300 on these tests. It interrupted 183/500 accepted web sentences. The hybrid spelling layer helped Ensemble reach 225/500, but introduced 216 additional interventions across 4,335 controls. Both remain research options outside the default editor.
+
 ## Earlier editor benchmark
 
 [Results and engine descriptions](RESULTS.md) · [All measured scores](TABLES.md) · [100 technical examples with each engine’s outputs](EXAMPLES.md) · [2026 research and commercial products](CURRENT.md)

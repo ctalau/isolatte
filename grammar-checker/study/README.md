@@ -190,3 +190,31 @@ The two reports and the paper can be regenerated from committed aggregates with 
 On the Community RTX 3090, the [GPU trace](results/sahu-trace.json) records p95 of 51.8 ms for Web and 134.5 ms for Ensemble across 608 single-sentence requests each, batch size one. This includes tokenization and model decoding on a warm service. Transport, client rules, typing delays and rendering are excluded. [Editor timing](EditorAudit.md#measuring-time-to-visible-feedback) covers the longer path. A separate CPU BF16 check of Web produced identical revised sentences for all 608 inputs. We did not complete a CPU timing run of the ensemble.
 
 The three allocated Community instances took approximately 178 seconds at USD 0.22/hour (CUDA startup failure), 317 seconds at USD 0.19/hour (startup delay), and 243 seconds at USD 0.22/hour (successful run). All were terminated and verified absent. Estimated additional GPU cost is USD 0.043, bringing cumulative study spending to about USD 0.39 including the earlier API comparisons. These are prorated estimates, not a billing statement.
+
+### Spelling and DeepSeek follow-up
+
+Recreate the joint source files, Web controls and Ensemble predictions above first. The spell experiment reuses frozen predictions for Sahu, Deckert, full CWEB and CTSEG. Use the export environment with Torch, Transformers and the shared Hunspell library. For BERT, download the original uncased weights separately.
+
+```sh
+mkdir -p .cache/mlm
+for f in config.json tokenizer.json vocab.txt model.safetensors; do
+    curl -fLsS "https://huggingface.co/google-bert/bert-base-uncased/resolve/86b5e0934494bd15c9632b12f734a8a67f723594/$f" -o ".cache/mlm/$f"
+done
+python -c "from study.ctseg import pairs,inputs;open('.cache/ct-selected.jsonl','w').write(inputs([p for p in pairs() if p.index==0]))"
+.cache/export/bin/python -m study.context_spell
+.cache/export/bin/python -m study.context_spell --ct
+```
+
+The next commands send public benchmark text to OpenRouter and incur usage charges. They require OPENROUTER_API_KEY. Only run on permitted research inputs. The first four commands resume by ID. Start with empty caches when changing a model or prompt. Check the first stage has 1,028 or 526 unique replies before running its second stage. The timing probe makes a fresh pair of calls per input and excludes those outputs from quality scoring.
+
+```sh
+python -m study.deep_review 1028
+python -m study.deep_review 1028 --critic
+python -m study.deep_review 526 --ct
+python -m study.deep_review 526 --ct --critic
+python -m study.deep_probe
+python -m study.spell_trial
+python -m study.spell_audit
+```
+
+The prompts and spelling policies were held fixed across all three tests. We knew the earlier Ensemble results and the tasks in the two papers. We did not fit thresholds on the new predictions, provide model answers, include dataset names in prompts, or choose among outputs using the key. We ran CTSEG after examining aggregate results on the two studies. As with all public benchmarks, prior exposure in training is unknown. Results from hosted models can vary even at temperature zero. Retain the local files to reproduce the same audit.

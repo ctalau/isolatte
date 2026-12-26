@@ -238,6 +238,48 @@ def deckert_scores():
     return table("System|Source|Repair %|Deletion %|Target %|Partial %|Det F₀.₅", rows)
 
 
+def follow_up():
+    trial = get("spell-trial")
+    scores, controls = [], []
+    for name, label in zip(
+        ("base", "raw", "ctx", "hybrid", "flash", "critic"),
+        ("Ensemble", "+ Hunspell", "+ Context", "+ Hybrid", "Flash", "Flash + Review"),
+        strict=True,
+    ):
+        v = trial[name]
+        d = v["deckert"]
+        scores.append(
+            [
+                label,
+                v["sahu"],
+                v["categories"]["Spelling Error"],
+                d["matched"],
+                d["hits"],
+                d["extra"],
+            ]
+        )
+        c = v["ctseg"]
+        controls.append(
+            [
+                label,
+                v["sample"]["changed"],
+                v.get("full", {}).get("changed", "—"),
+                c["exact"],
+                c["control_changed"],
+                c["exact_and_control_preserved"],
+            ]
+        )
+    return {
+        "spelling": table(
+            "System|Sahu / 500|Spelling / 100|Deckert / 300|Detected|Extra", scores
+        ),
+        "transfer": table(
+            "System|Web / 500|Web / 4,335|CT repaired|CT changed clean|CT both",
+            controls,
+        ),
+    }
+
+
 def generate():
     data = {n: record(n) for n in ALL}
     totals = get("conll-counts")
@@ -245,6 +287,7 @@ def generate():
         assert abs(r["conll14"]["f05"] - totals[n]["f05"]) < 0.00011
     expanded = {**data, "lt-inline": record("lt-inline"), "editor": record("editor")}
     return {
+        **follow_up(),
         "sahu": sahu_scores(get("sahu")["systems"]),
         "deckert": deckert_scores(),
         "interventions": table(
