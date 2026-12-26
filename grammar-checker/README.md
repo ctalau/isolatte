@@ -16,6 +16,8 @@ The main limits are missed errors, time to reach a remote GPU and unresolved tra
 
 We evaluated ten new CPU and GPU configurations on 12,160 inputs each, including full CWEB and a separate CTSEG paired challenge. We also rescored six published CoNLL prediction sets. The paper covers detection, accepted repairs, interventions, latency, memory and the traffic needed to make a dedicated GPU economical. The follow-up integrated the chosen profile into the editor and tested 1,020 further inputs from Python documentation against seven alternatives.
 
+We also ran our strongest CoNLL configuration, Ensemble, and the more conservative Editor on two studies’ original inputs. On [500 single-error questions](study/Sahu.md), Ensemble matched 176 keys and Editor 115. The authors recorded 222 for Grammarly in 2020. A [2026 article on academic prose](study/Deckert.md) exposed gaps in word choice and collocations. See [how the models and client turn a sentence into a suggestion](study/PAPER.md#115-how-a-sentence-becomes-a-suggestion).
+
 ## Earlier editor benchmark
 
 [Results and engine descriptions](RESULTS.md) · [All measured scores](TABLES.md) · [100 technical examples with each engine’s outputs](EXAMPLES.md) · [2026 research and commercial products](CURRENT.md)

@@ -38,7 +38,8 @@ def quantiles(data):
 
 
 class Hosted:
-    def __init__(self):
+    def __init__(self, device="cuda"):
+        self.device = device
         self.members = []
         self.skips = 0
 
@@ -67,14 +68,16 @@ class Hosted:
             )
         ):
             raise RuntimeError(load)
-        model.eval().to(device="cuda", dtype=torch.bfloat16)
+        model.eval().to(device=self.device, dtype=torch.bfloat16)
         vocab = model.config.id2label
         if not self.members:
             self.labels = [vocab[i] for i in range(len(vocab) - 1)]
             assert self.labels[:2] == ["<OOV>", "$KEEP"]
         lookup = [model.config.label2id[label] for label in self.labels]
         assert sorted(lookup) == list(range(len(self.labels)))
-        self.members.append((model, tokenizer, torch.tensor(lookup, device="cuda")))
+        self.members.append(
+            (model, tokenizer, torch.tensor(lookup, device=self.device))
+        )
         print("Loaded", name, flush=True)
 
     def predict(self, batch):
@@ -109,11 +112,13 @@ class Hosted:
                     first = [0] * len(words)
                 offsets.extend(i * len(ids) + j for j in first)
             h = model.bert(
-                input_ids=x["input_ids"].cuda(),
-                attention_mask=x["attention_mask"].cuda(),
+                input_ids=x["input_ids"].to(self.device),
+                attention_mask=x["attention_mask"].to(self.device),
             ).last_hidden_state
             # Project only word starts. The full sequence x 5002 head is wasteful for long BPE splits.
-            h = h.flatten(0, 1).index_select(0, torch.tensor(offsets, device="cuda"))
+            h = h.flatten(0, 1).index_select(
+                0, torch.tensor(offsets, device=self.device)
+            )
             probs = model.label_proj_layer(h).float().softmax(-1).index_select(1, remap)
             votes = probs if votes is None else votes.add_(probs)
         self.skips += len(skipped)

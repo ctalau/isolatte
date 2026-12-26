@@ -8,6 +8,13 @@ This targeted review searched for named products alongside *grammatical error co
 
 Each comparison below keeps the original denominator and selection procedure. A product version can predate the paper by years. No source reviewed here reports quality, end-to-end p95 latency and peak resident memory together for December 2026 builds of Word, Docs or Grammarly.
 
+## Which studies could we repeat on the original inputs?
+
+* [Sahu et al. (2020)](Sahu.md) released a workbook with 500 questions, acceptable answers and individual product outcomes. Using one suggestion per question, Ensemble matched 176 answers and Editor matched 115. The authors recorded 222 for Grammarly. Spelling accounted for most of our shortfall. This is the closest direct comparison we found. The same appendix explains why we cannot establish the exact CoNLL sample in Wu et al. (2023).
+* [Deckert (2026)](Deckert.md) published six annotated academic texts. Ensemble matched 86 of 300 listed targets, including 48 of 60 prepositions. Editor matched 52 targets. Neither matched any of the 120 word choice and collocation targets. The article credits adequate paraphrases under human review, so we keep those results separate from automatic key matches.
+
+Both studies concentrate on errors. [Real web sentences left unchanged by two annotators](PairedWeb.md) are more informative about unwanted edits during typing.
+
 ## How many actual errors did the products catch?
 
 ### A matched comparison with four language models

@@ -112,7 +112,7 @@ curl -sS -d '["The tools is ready.", "We use an LLM."]' http://127.0.0.1:8902/pr
 
 For the optional network trace restart the service without terms and run `python -m study.serve web --probe http://127.0.0.1:8902/probe` on the client with the original inputs. Use the actual authenticated tunnel URL to investigate network effects. Two initial calls warm the path. The probe samples every fifth paragraph deterministically. Keep the matching output and request logs for the cost script on the same machine. Reproducing against loopback measures a different network path. The GPU measurements were made on two separate pods supporting the same hardware class. Inference uses synchronized clocks and warmed requests, plus offline batches sorted by length. Requests longer than the encoder limit or with invalid word alignment abstain. BF16 can change a marginal action when padding or batch shape changes.
 
-The first Community instance ran for 459 s including startup and teardown, the second for 207 s, both at USD 0.16/hour. Both were terminated and verified absent. The prorated GPU estimate for those two runs is USD 0.0296. The documentation run on one Community RTX 3090 took 153 seconds including teardown at USD 0.22/hour, about USD 0.0094. The end-to-end UI trace took 211 seconds on one Community RTX A4500 at USD 0.19/hour, about USD 0.0111. Both follow-up pods were terminated and verified absent. A prior benchmark cost approximately USD 0.295 including other APIs, bringing the cumulative estimate to about USD 0.345. No additional commercial grammar product or LLM calls were made here.
+The first Community instance ran for 459 s including startup and teardown, the second for 207 s, both at USD 0.16/hour. Both were terminated and verified absent. The prorated GPU estimate for those two runs is USD 0.0296. The documentation run on one Community RTX 3090 took 153 seconds including teardown at USD 0.22/hour, about USD 0.0094. The end-to-end UI trace took 211 seconds on one Community RTX A4500 at USD 0.19/hour, about USD 0.0111. Both follow-up pods were terminated and verified absent. A prior benchmark cost approximately USD 0.295 including other APIs, bringing the estimate before the commercial study replays to about USD 0.345. No additional commercial grammar product or LLM calls were made here.
 
 ### Scoring and reporting
 
@@ -155,3 +155,38 @@ python -m study.publish
 ```
 
 The audits verify the exact original predictions before using the frozen judgments. New BF16 or tokenizer outputs can invalidate that comparison. For a new audit, use `python -m study.audit_editor --blind` and review the numbered source and proposal pairs in isolation before mapping labels. The timing probe needs a running private service. By default it measures loopback. The measured hosted run used the same probe with a persistent authenticated HTTPS transport. [Measurement details](EditorAudit.md#measuring-time-to-visible-feedback)
+
+### Commercial study replays
+
+[Sahu 2020, all 500 questions](Sahu.md) · [Deckert 2026, six academic passages](Deckert.md) · [Implementation walkthrough](PAPER.md#115-how-a-sentence-becomes-a-suggestion)
+
+These are research-only evaluations. The paper authors supplied all commercial outcomes. Neither the loader nor scorer connects to a commercial checker. Obtain the data and run the [pinned LanguageTool version](../baselines/README.md) in the main environment. The Deckert OCR step needs the specified [Poppler and Tesseract versions](deckert_input.py). If an existing verified transcription is available, use `python -m study.deckert_input --verify-only`.
+
+```sh
+python -m study.sahu_data export
+curl -fLsS https://ai-ling.publia.org/ai_ling/article/download/68/60/963 -o .cache/deck.pdf
+python -m study.deckert_input
+python -m study.deckert export
+python -m study.sahu_score local
+```
+
+For inference, copy only the resulting `.cache/paper-input.jsonl` as `inputs.jsonl` alongside the upstream code, the study package, the bench modules and the pre-existing Web gate. Run `python -m study.sahu_gpu` in the CUDA environment. This checks 500 individual questions followed by 108 sentences in separate requests, once each with Web and Ensemble. The service-time statistics in the trace therefore cover 608 requests per system, excluding five warmups. The script also has a `--cpu` option for research machines that support BF16. Hardware and library versions can change predictions close to a threshold. Copy the output directory back as `.cache/proof-gpu`. No test answer keys or commercial grades are supplied to the model.
+
+```sh
+python -m study.deckert split --folder .cache/proof-gpu
+python -m study.deckert score
+python -m study.sahu_score compose
+python -m study.sahu_score score
+python -m study.sahu_report
+python -m study.deckert_report
+python -m study.tables
+python -m study.publish
+```
+
+The two reports and the paper can be regenerated from committed aggregates with just the last four commands. A separate `python -m study.wu_sensitivity` step uses full archived Editor and Ensemble prediction files and the CoNLL alternative references. It is an exploratory check for a different paper with unreleased sample IDs.
+
+### Replay timing and spend
+
+On the Community RTX 3090, the [GPU trace](results/sahu-trace.json) records p95 of 51.8 ms for Web and 134.5 ms for Ensemble across 608 single-sentence requests each, batch size one. This includes tokenization and model decoding on a warm service. Transport, client rules, typing delays and rendering are excluded. [Editor timing](EditorAudit.md#measuring-time-to-visible-feedback) covers the longer path. A separate CPU BF16 check of Web produced identical revised sentences for all 608 inputs. We did not complete a CPU timing run of the ensemble.
+
+The three allocated Community instances took approximately 178 seconds at USD 0.22/hour (CUDA startup failure), 317 seconds at USD 0.19/hour (startup delay), and 243 seconds at USD 0.22/hour (successful run). All were terminated and verified absent. Estimated additional GPU cost is USD 0.043, bringing cumulative study spending to about USD 0.39 including the earlier API comparisons. These are prorated estimates, not a billing statement.

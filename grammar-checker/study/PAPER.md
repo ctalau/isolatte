@@ -10,7 +10,7 @@ A grammar checker can score well on learner essays while interrupting writers on
 
 ## Main finding
 
-**Choose Editor for a private pilot.** It corrected 195 of 803 agreed website errors and changed 204 of 4,335 accepted sentences. Standard LanguageTool corrected 183 and changed 697. With the same client safeguards, LanguageTool intervened slightly less often but recovered only 134. Sections 10–12 explain the choice, costs and remaining failures.
+**Choose Editor for a private pilot.** It corrected 195 of 803 agreed website errors and changed 204 of 4,335 accepted sentences. Standard LanguageTool corrected 183 and changed 697. With the same client safeguards, LanguageTool intervened slightly less often but recovered only 134. On two commercial study replays, spelling and academic word choice remained weak (§11.3–11.4).
 
 ![Figure 1. Agreed CWEB repairs and interventions on unchanged inputs](results/overview.svg)
 
@@ -57,7 +57,7 @@ Prompt choice changes the comparison. Karpo and Chernodub report 48.30 on CoNLL 
 
 ## 2. Commercial products in academic studies
 
-Product results in this study come exclusively from academic papers. We retain the product names, data vintage and grading protocols they report. The API tariff in Section 9 is only a cost assumption. No vendor blog, internal product trial or unrelated research checkpoint contributes to the product scores.
+Sections 11.3–11.4 add our models to two published tests. All commercial results come from papers and their supplements. We retain the product names, data vintage and grading protocols they report. The API tariff in Section 9 is only a cost assumption. No vendor blog, internal product trial or unrelated research checkpoint contributes to the product scores.
 
 ### 2.1 Direct comparison against language models
 
@@ -385,6 +385,99 @@ Editor gained 76 exact recoveries over raw Web, 40 in spelling and 36 in repetit
 
 ---
 
+## 11.3 One suggestion on the same 500 sentences
+
+[Sahu et al. 2020, §3.4 and Figure 5](https://www.warse.org/IJATCSE/static/pdf/file/ijatcse201922020.pdf#page=5) published the sentences, acceptable answers and individual outcomes for five products. This lets us keep the actual test questions fixed. We ran our previously frozen systems in December 2026. **The historical rows remain measurements of the products tested in 2020.**
+
+The authors chose the highest-priority suggestion, then compared the result to every accepted answer. We apply the first visible edit in reading order once. For the two models without an interface we take the first contiguous difference. We collapse whitespace, preserve case and punctuation, and require an actual change. The data include 565 answers, with multiple alternatives for 49 items.
+
+*Table 9 · sahu · Whole-sentence success, 100 opportunities per category*
+
+| System | Year | Syntax | Spelling | Punct. | Structure | Meaning | Total | % |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Grammarly | 2020 | 69 | 99 | 26 | 5 | 23 | 222 | 44.4 |
+| ProWritingAid | 2020 | 36 | 90 | 42 | 7 | 18 | 193 | 38.6 |
+| LanguageTool | 2020 | 44 | 95 | 11 | 11 | 19 | 180 | 36.0 |
+| Ginger | 2020 | 47 | 93 | 8 | 0 | 25 | 173 | 34.6 |
+| After the Deadline | 2020 | 25 | 90 | 8 | 0 | 21 | 144 | 28.8 |
+| Editor | 2026 | 54 | 35 | 13 | 1 | 12 | 115 | 23.0 |
+| Ensemble | 2026 | 74 | 39 | 36 | 8 | 19 | 176 | 35.2 |
+| Web | 2026 | 54 | 27 | 13 | 1 | 12 | 107 | 21.4 |
+| LT Dec 25 | 2026 | 37 | 85 | 16 | 0 | 6 | 144 | 28.8 |
+
+The first five rows reproduce the authors’ YES counts. Ginger used the full API. The other four were free web editions. LT Dec 25 is a new local run with open-source LanguageTool. After the Deadline scored 28.74% in print. The workbook divides its 144 successes by 501, including a column heading. We use 500 for every row.
+
+### What changes the result?
+
+**Ensemble matched 176 of 500 answers against Grammarly’s 222.** The gap was −9.2 percentage points [−14.2, −4.2] in a paired source bootstrap. Ensemble recovered 57 items Grammarly missed but missed 103 that Grammarly recovered. Editor, which we configured to avoid interruptions, recovered 115. Accepting every suggestion instead of just the first gives 168 for Ensemble and 115 for Editor.
+
+Spelling accounts for 60 more successful repairs for Grammarly. On the other 400 items, Ensemble scored 137 to Grammarly’s 123. This exploratory breakdown helps explain the gap. It gives no reason to exclude spelling from an editor’s evaluation.
+
+The benchmark assigns a fifth of its weight to spelling and another fifth to meaning. Some fragments require inventing missing content. One input is duplicated and one already matches its only reference. We retain all 500 for comparison. [Paired uncertainty and sensitivity checks](Sahu.md)
+
+There are no independent clean controls. Even a high score here cannot establish that a writer gets fewer unwanted underlines. Exposure of old public examples during training is unknown.
+
+---
+
+## 11.4 Academic writing in a 2026 study
+
+[Deckert 2026, Table 2](https://ai-ling.publia.org/ai_ling/article/download/68/60/963#page=18) studied the free services available in October 2025. The appendix marks 50 problems in each of three academic texts. Each has US and UK versions. We reconstructed both, giving 300 opportunities across six documents. The repeated versions share most words and the same underlying problems.
+
+*Table 10 · deckert · Published judgments and a separate replay on the appendix texts*
+
+| System | Source | Repair % | Deletion % | Target % | Partial % | Det F₀.₅ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| DeepL Write default | Paper | 64.3 | 11.7 | 76 | 0 | 0.61 |
+| GPT-5 | Paper | 69.4 | 0 | 69 | 0 | 0.91 |
+| GPT-4o mini | Paper | 60.0 | 0 | 60 | 0 | 0.89 |
+| Wortliga | Paper | 57.0 | 0 | 57 | 0 | 0.90 |
+| Paperpal | Paper | 51.0 | 0.3 | 51 | 0 | 0.78 |
+| Grammarly Free | Paper | 46.3 | 0 | 46 | 28 | 0.79 |
+| Trinka Lite | Paper | 45.3 | 0 | 45 | 2 | 0.78 |
+| DeepL corrections only | Paper | 37.0 | 0.7 | 38 | 0 | 0.76 |
+| ProWritingAid | Paper | 25.3 | 0 | 25 | 25 | 0.72 |
+| Editor | Replay | 17.3 | — | 17.3 | — | 0.62 |
+| Ensemble | Replay | 28.7 | — | 28.7 | — | 0.72 |
+| Web | Replay | 17.3 | — | 17.3 | — | 0.62 |
+
+**Paper.** The author credited suitable corrections and adequate paraphrases that removed the problem. Partial includes premium-only or incomplete suggestions. Even an inadequate fix or a paywalled warning counts for detection. An additional change counts against detection precision. Dedicated tools saw each variety once. Each GPT was sampled 50 times per variety and text.
+
+**Replay.** We count changes reproducing a listed answer at the annotated span. We give no extra credit for unlisted paraphrases or deletions. Detection credits changes overlapping a target and penalizes edits elsewhere. We average detection F₀.₅ over the six texts. Differences in grading prevent a precise product ranking. Isolatte processes sentences independently with a US dictionary and no academic style prompt. [Reconstruction and per-text outcomes](Deckert.md)
+
+### What the editor misses
+
+Ensemble reproduced **86 of 300** listed corrections. It matched 48 of 60 prepositions, 34 of 60 grammatical structures and four academic register choices. It matched none of 120 word choice and collocation targets. Editor matched 52, all in prepositions and grammar. Both systems struggle with the contextual decisions advanced writers need.
+
+The score gap is large enough to matter when choosing a tool for academic review. These results rule out claiming general parity with the leading commercial systems. They say little about interruptions during ordinary typing.
+
+---
+
+## 11.5 How a sentence becomes a suggestion
+
+### Three models propose edits
+
+A word can stay unchanged, be deleted, take a different verb form, receive a following word or undergo another learned edit. The service uses the same three pretrained models for Editor and Ensemble. ELECTRA, RoBERTa and DeBERTa split words differently, so we take the first subword for each original word and align the action names across models. We average the three probability distributions. Each position gets one winning action. If keeping the word wins, the checker leaves it alone.
+
+### Two ways to use the same predictions
+
+**Ensemble** takes winning edits with a mean score of at least 0.40 and rechecks the revised sentence up to two more times. It stops early on an unchanged result or a cycle. This version achieved our best CoNLL score and frequently intervenes on accepted text.
+
+**Editor** takes one Web pass. An additional logistic model asks whether an edit of this kind and strength usually matches an annotated repair. It uses the proposed action, model confidence, punctuation flags, capitalization, sentence length and position. We fitted it to 1,309 proposed edits in development data. On another 811 unchanged development sentences we set a cutoff that allowed interventions on 32. The 4% calibration goal is a design choice. It does not guarantee a 4% false alarm rate.
+
+### A measured example
+
+For “She go to school every day.” the winning action changes “go” to third-person singular. Its mean model probability was 0.9965. The filter score was 0.316, above the fitted cutoff of −0.504. The client offers **go → goes**. These two scores are on different scales.
+
+For “The LLMs is ready.” the model proposed **is → are** with 0.8169, but scored −0.511 on the filter. Web abstained. The local acronym rule still proposed the correct verb. The same guard can also let a bad edit through. For “We need to discusses the results.” the upstream singular rule stripped the last letter to produce “discusse”. A high score cannot guarantee a valid inflection.
+
+### The client decides what to display
+
+The client compares the proposed sentence with the original, reconstructs exact spans and checks them against protected words, code and identifiers. It also adds three narrow local checks for acronym agreement, repeated function words and swapped letters. For instance, learning “LLM” protects the acronym while leaving the verb next to it eligible for correction. A local repair takes priority over an overlapping model edit.
+
+Existing weights supply the linguistic knowledge. Our implementation adds alignment, decoding, the fitted acceptance rule, client protections and UI behavior. [Inference](hosted.py) · [Filter](calibration.py) · [Client](../checker/inline.py) · [Example traces](results/sahu-trace.json)
+
+---
+
 ## 12. One choice for the editor
 
 ### 12.1 How often would the checker be wrong?
@@ -406,7 +499,7 @@ We simulated a pause at every character of the 1,020 technical inputs. Of 114,92
 
 ### 12.3 Decision
 
-**Pilot Isolatte Editor in inline mode, backed by the private Web service.** Compared with standard LanguageTool it interrupts less on accepted web prose. Against protected LanguageTool it recovers more real web corrections at a similar interruption rate. The offline prototype misses too many of those edits. We still miss 608 of 803. Current Word, Docs and Grammarly have no matched results here.
+**Pilot Isolatte Editor in inline mode, backed by the private Web service.** Compared with standard LanguageTool it interrupts less on accepted web prose. Against protected LanguageTool it recovers more real web corrections at a similar interruption rate. We still miss 608 of 803. For full review, Ensemble is stronger but trails historical Grammarly overall. We cannot claim parity with current Word, Docs or Grammarly.
 
 On a Community RTX A4500 over HTTPS, all 102 live Tk results matched the offline run. From the final period to a visible result including debounce took **567 ms median and 773 ms p95**. The round trip alone took 483 ms p95. Client peak RSS was 84.7 MiB with the test harness. [UI trace](EditorAudit.md#measuring-time-to-visible-feedback)
 

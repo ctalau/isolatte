@@ -180,6 +180,64 @@ def documentation_rows():
         ]
 
 
+def sahu_scores(systems):
+    labels = {
+        "editor": "Editor",
+        "ensemble": "Ensemble",
+        "web": "Web",
+        "lt-dec": "LT Dec 25",
+    }
+    rows = []
+    for k in (
+        "Grammarly",
+        "ProWritingAid",
+        "LanguageTool",
+        "Ginger",
+        "After the Deadline",
+        "editor",
+        "ensemble",
+        "web",
+        "lt-dec",
+    ):
+        v = systems[k]
+        cat = v["by_category"]
+        rows.append(
+            [
+                labels.get(k, k),
+                "2020" if k not in labels else "2026",
+                cat["Syntax Error"],
+                cat["Spelling Error"],
+                cat["Punctuation Error"],
+                cat["Sentence Structure Error"],
+                cat["Semantic Error"],
+                v["correct"],
+                f"{v['accuracy_pct']:.1f}",
+            ]
+        )
+    return table("System|Year|Syntax|Spelling|Punct.|Structure|Meaning|Total|%", rows)
+
+
+def deckert_scores():
+    # Table 2, p. 18. Dedicated products n=2 variants, GPTs n=100 runs per text.
+    rows = [
+        ["DeepL Write default", "Paper", "64.3", "11.7", "76", "0", "0.61"],
+        ["GPT-5", "Paper", "69.4", "0", "69", "0", "0.91"],
+        ["GPT-4o mini", "Paper", "60.0", "0", "60", "0", "0.89"],
+        ["Wortliga", "Paper", "57.0", "0", "57", "0", "0.90"],
+        ["Paperpal", "Paper", "51.0", "0.3", "51", "0", "0.78"],
+        ["Grammarly Free", "Paper", "46.3", "0", "46", "28", "0.79"],
+        ["Trinka Lite", "Paper", "45.3", "0", "45", "2", "0.78"],
+        ["DeepL corrections only", "Paper", "37.0", "0.7", "38", "0", "0.76"],
+        ["ProWritingAid", "Paper", "25.3", "0", "25", "25", "0.72"],
+    ]
+    for n, item in get("deckert")["systems"].items():
+        value = f"{item['matched'] / 3:.1f}"
+        rows.append(
+            [display(n), "Replay", value, "—", value, "—", f"{item['mean_f05']:.2f}"]
+        )
+    return table("System|Source|Repair %|Deletion %|Target %|Partial %|Det F₀.₅", rows)
+
+
 def generate():
     data = {n: record(n) for n in ALL}
     totals = get("conll-counts")
@@ -187,6 +245,8 @@ def generate():
         assert abs(r["conll14"]["f05"] - totals[n]["f05"]) < 0.00011
     expanded = {**data, "lt-inline": record("lt-inline"), "editor": record("editor")}
     return {
+        "sahu": sahu_scores(get("sahu")["systems"]),
+        "deckert": deckert_scores(),
         "interventions": table(
             "System|Det R|Fix P|Fix R|F₀.₅|Agreed|Changed|Per 1k", intervention_rows()
         ),

@@ -1,0 +1,152 @@
+{
+  "input_sha256": "93fef8bc472112ba368c326ad7c5fe41dde7c74fa0a39c5813edfe2283e0c7bc",
+  "n": 608,
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "torch": "2.6.0+cu124",
+  "threshold": -0.5038376714736587,
+  "web": {
+    "service_ms": {
+      "p50": 44.25,
+      "p95": 51.774,
+      "p99": 57.787
+    },
+    "abstained_passes": 0
+  },
+  "ensemble": {
+    "service_ms": {
+      "p50": 86.064,
+      "p95": 134.458,
+      "p99": 152.595
+    },
+    "abstained_passes": 0
+  },
+  "examples": [
+    {
+      "text": "She go to school every day.",
+      "candidates": [
+        {
+          "token": "go",
+          "index": 2,
+          "action": "$TRANSFORM_VERB_VB_VBZ",
+          "mean_p": 0.9964747428894043,
+          "score": 0.31602423231789545,
+          "passes": true
+        }
+      ],
+      "output": "She goes to school every day."
+    },
+    {
+      "text": "The results is ready.",
+      "candidates": [
+        {
+          "token": "is",
+          "index": 3,
+          "action": "$REPLACE_are",
+          "mean_p": 0.9937151670455933,
+          "score": 0.9176494960286795,
+          "passes": true
+        }
+      ],
+      "output": "The results are ready."
+    },
+    {
+      "text": "I have lived here since five years.",
+      "candidates": [
+        {
+          "token": "since",
+          "index": 5,
+          "action": "$REPLACE_for",
+          "mean_p": 0.9948153495788574,
+          "score": 0.6378219340640535,
+          "passes": true
+        }
+      ],
+      "output": "I have lived here for five years."
+    },
+    {
+      "text": "The LLMs is ready.",
+      "candidates": [
+        {
+          "token": "is",
+          "index": 3,
+          "action": "$REPLACE_are",
+          "mean_p": 0.8168796300888062,
+          "score": -0.5111087950626508,
+          "passes": false
+        }
+      ],
+      "output": "The LLMs is ready."
+    },
+    {
+      "text": "We need to discusses the results.",
+      "candidates": [
+        {
+          "token": "discusses",
+          "index": 4,
+          "action": "$TRANSFORM_AGREEMENT_SINGULAR",
+          "mean_p": 0.9602705836296082,
+          "score": 0.38297159742540654,
+          "passes": true
+        }
+      ],
+      "output": "We need to discusse the results."
+    },
+    {
+      "text": "I think it works well.",
+      "candidates": [],
+      "output": "I think it works well."
+    },
+    {
+      "text": "He explained me the problem.",
+      "candidates": [
+        {
+          "token": "explained",
+          "index": 2,
+          "action": "$APPEND_to",
+          "mean_p": 0.9984044432640076,
+          "score": 1.6277091913945547,
+          "passes": true
+        }
+      ],
+      "output": "He explained to me the problem."
+    },
+    {
+      "text": "She has many book.",
+      "candidates": [
+        {
+          "token": "book",
+          "index": 4,
+          "action": "$TRANSFORM_AGREEMENT_PLURAL",
+          "mean_p": 0.9992340803146362,
+          "score": 2.7494983704502953,
+          "passes": true
+        }
+      ],
+      "output": "She has many books."
+    },
+    {
+      "text": "Yesterday I go to the store.",
+      "candidates": [
+        {
+          "token": "go",
+          "index": 3,
+          "action": "$TRANSFORM_VERB_VB_VBD",
+          "mean_p": 0.9906486868858337,
+          "score": -0.08658844252927114,
+          "passes": true
+        }
+      ],
+      "output": "Yesterday I went to the store."
+    },
+    {
+      "text": "I like this feature but it takes time.",
+      "candidates": [],
+      "output": "I like this feature but it takes time."
+    },
+    {
+      "text": "We shipped the update on Friday.",
+      "candidates": [],
+      "output": "We shipped the update on Friday."
+    }
+  ]
+}
