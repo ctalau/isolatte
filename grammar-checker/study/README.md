@@ -2,7 +2,32 @@
 
 [Paper](PAPER.md) · [PDF](Grammar-checking-2026.pdf) · [Published frontier and rescoring](Frontier.md) · [Product studies](Products.md) · [Dataset assessment](Datasets.md) · [Paired uncertainty](Inference.md)
 
-This directory contains experimental inference workers and their evaluation. The packaged editor in the parent directory is unchanged. The new workers run independently and do not send text elsewhere unless the operator chooses remote hosting. The CPU and GPU workers are intended for research. The five pinned checkpoints declare MIT licenses and were trained on cLang-8. Review [the training-data restrictions](Datasets.md#overlap-and-leakage-audit) and all relevant terms before shipping a model. Downloaded weights, third-party corpora and individual hypotheses stay outside Git.
+This directory contains experimental inference workers and their evaluation. The offline package remains unchanged. The source editor now also supports the selected private GPU service through an explicit inline mode. The CPU and GPU workers are intended for research. The five pinned checkpoints declare MIT licenses and were trained on cLang-8. Review [the training-data restrictions](Datasets.md#overlap-and-leakage-audit) and all relevant terms before shipping a model. Downloaded weights, third-party corpora and individual hypotheses stay outside Git.
+
+## Editor pilot
+
+[Final recommendation](PAPER.md#123-decision) · [Paired web results](PairedWeb.md) · [Python documentation test](EditorResults.md) · [Judgments and interaction latency](EditorAudit.md)
+
+Use the source installation with the main Python requirements, Tk for the demo and the [Hunspell 1.7 shared library](../baselines/OFFICE.md#reproduction). Inline does not need the legacy ONNX weights. Download the pinned en-US dictionary on the client with `python -m baselines.office`. On the private CUDA machine, follow the upstream checkout and dependency steps in [setup](#data-and-setup) and [CUDA and HTTP](#cuda-and-http). The Web gate is already included. No model fitting or benchmark data is required for serving.
+
+```sh
+# GPU host, from grammar-checker with the pinned gec-tagger checkout
+export PYTHONPATH="$PWD/.cache/gt"
+python -m study.serve web
+```
+
+The client only connects to `http://127.0.0.1:8902/probe`. Use a trusted local server or a private authenticated tunnel forwarding that port to the GPU host’s loopback. Keep the unauthenticated inference server off public interfaces. Sentences are sent in full, including any identifiers or inline code in them. Skipping edits to these tokens does not redact them. Triple-backtick blocks are excluded. There is no automatic cloud fallback or provisioning. The app displays failures if the selected service is unavailable.
+
+```sh
+# Client, with the service available
+python -m checker.desktop --mode inline
+# Alternatively, one long-lived worker per editing session
+python -m checker --mode inline --jsonl --dictionary project.txt
+```
+
+While typing, send an object such as `{"text":"The LLMs is ready. More","typing":true,"cursor":23}`. The cursor and suggestion spans are Unicode code point offsets. A check without `typing` includes the unfinished tail. Use `{"learn":"slop"}` to persist a term, or send `{"ignore":"<id>"}` using an individual edit’s returned ID for a session dismissal. The JSON worker returns suggestions and a corrected preview. Apply only the edit the writer approves to an unchanged buffer. Drop obsolete responses and hold a worker open so unchanged sentences can be reused.
+
+The Tk demo waits 250 ms, keeps inference off the UI thread, and offers **Check now** for unfinished fragments. Use **Ignore** for one occurrence, **Add word** to protect a word across sessions, **Accept** or Ctrl+Enter for one change and Ctrl+Z to undo. A 512-entry sentence cache limits reuse on long documents. Sentence boundaries are heuristic and may misread abbreviations or a pause after a period in code.
 
 ## Experiment map
 
@@ -16,6 +41,7 @@ This directory contains experimental inference workers and their evaluation. The
 | Fast | BF16 ELECTRA-large | One pass, posterior at least 0.40. |
 | Guard | Same | One pass, fitted 2% interruption target. |
 | Web | BF16 ELECTRA-large, RoBERTa-large, DeBERTa-v3-large | Arithmetic mean of aligned tag probabilities. One pass, fitted 4% interruption target. |
+| Editor (inline) | Web plus local client | Protect terms, code and identifiers. Add narrow transposition, repeated function word and acronym agreement checks. |
 | Selective | Same three | One pass, at least 0.72, case and punctuation rules as in Live. |
 | Ensemble | Same three | Up to three passes, at least 0.40. |
 
@@ -55,7 +81,7 @@ done
 python -m study.timing live compact base quiet assist mixed
 ```
 
-The recommended two-mode worker starts with `python -m study.desktop quiet ChatGPT LLM slop`. A request such as `{"id":"a","text":"She go to the park.","review":true}` uses Compact decoding for that call only. The next request defaults back to Quiet. The [mixed replay](results/mixed-worker.json) uses Quiet on 100 technical sentences and 499 prefixes, followed by Compact on the 1,305 sentences of 245 paragraphs within one worker.
+The CPU-only two-mode experiment starts with `python -m study.desktop quiet ChatGPT LLM slop`. A request such as `{"id":"a","text":"She go to the park.","review":true}` uses Compact decoding for that call only. The next request defaults back to Quiet. The [mixed replay](results/mixed-worker.json) uses Quiet on 100 technical sentences and 499 prefixes, followed by Compact on the 1,305 sentences of 245 paragraphs within one worker.
 
 The personal terms are optional trailing arguments, case folded and matched against individual tokens. They protect the token from direct replacement. Adjacent insertions can still occur. The host editor can store and reload its list. No personalized terms were provided to any scored engine. Send one completed sentence per JSON line, and keep the worker alive between requests. The `model_int8.onnx` file is a build intermediate. The worker loads `model.onnx`, `weights.bin`, `config.json` and `tokenizer.json`. RAM and total distribution size also include runtime dependencies.
 
@@ -86,7 +112,7 @@ curl -sS -d '["The tools is ready.", "We use an LLM."]' http://127.0.0.1:8902/pr
 
 For the optional network trace restart the service without terms and run `python -m study.serve web --probe http://127.0.0.1:8902/probe` on the client with the original inputs. Use the actual authenticated tunnel URL to investigate network effects. Two initial calls warm the path. The probe samples every fifth paragraph deterministically. Keep the matching output and request logs for the cost script on the same machine. Reproducing against loopback measures a different network path. The GPU measurements were made on two separate pods supporting the same hardware class. Inference uses synchronized clocks and warmed requests, plus offline batches sorted by length. Requests longer than the encoder limit or with invalid word alignment abstain. BF16 can change a marginal action when padding or batch shape changes.
 
-The first Community instance ran for 459 s including startup and teardown, the second for 207 s, both at USD 0.16/hour. Both were terminated and verified absent. The prorated GPU estimate for this study is USD 0.0296. A prior benchmark cost approximately USD 0.295 including other APIs. No additional commercial grammar product or LLM calls were made here.
+The first Community instance ran for 459 s including startup and teardown, the second for 207 s, both at USD 0.16/hour. Both were terminated and verified absent. The prorated GPU estimate for those two runs is USD 0.0296. The documentation run on one Community RTX 3090 took 153 seconds including teardown at USD 0.22/hour, about USD 0.0094. The end-to-end UI trace took 211 seconds on one Community RTX A4500 at USD 0.19/hour, about USD 0.0111. Both follow-up pods were terminated and verified absent. A prior benchmark cost approximately USD 0.295 including other APIs, bringing the cumulative estimate to about USD 0.345. No additional commercial grammar product or LLM calls were made here.
 
 ### Scoring and reporting
 
@@ -110,3 +136,22 @@ To regenerate the tables and PDF from aggregate JSON only, install ReportLab 5.2
 python -m study.tables
 python -m study.publish
 ```
+
+### Reproducing the editor decision
+
+From the same environment, regenerate the paired data as in [Technical evaluation](EditorResults.md#reproduce). The CUDA worker uses a blind export and the frozen Web gate. For the main tests, supply the existing Web results and the full local baselines from [the earlier comparison](../bench/EXPERIMENTS.md). Use one Java version per process.
+
+```sh
+python -m study.compose
+python -m study.editor_eval lt-inline-full
+.cache/scoring/bin/python -m study.scores editor lt-inline
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 .cache/scoring/bin/python -m study.paired_web
+python -m study.audit_web --score
+python -m study.audit_editor
+python -m study.typing_replay
+xvfb-run -a python -m study.visible
+python -m study.tables
+python -m study.publish
+```
+
+The audits verify the exact original predictions before using the frozen judgments. New BF16 or tokenizer outputs can invalidate that comparison. For a new audit, use `python -m study.audit_editor --blind` and review the numbered source and proposal pairs in isolation before mapping labels. The timing probe needs a running private service. By default it measures loopback. The measured hosted run used the same probe with a persistent authenticated HTTPS transport. [Measurement details](EditorAudit.md#measuring-time-to-visible-feedback)

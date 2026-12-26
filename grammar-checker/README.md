@@ -1,12 +1,20 @@
 # Isolatte English grammar checker
 
-An offline editor and a local checking API for English. The editor underlines an issue and offers an exact replacement. You can accept it, keep writing or teach the checker a term. The software runs on CPU. After setup, typing sends no text to a service.
+An English editor and a checking API. The default installation runs offline on CPU. The source checkout also includes a private GPU option for research.
+
+## Editor recommendation
+
+**Pilot [Editor in inline mode](study/README.md#editor-pilot)** for an English editor where writers can opt in to a private inference service. It checks completed sentences, preserves technical terms, offers one suggestion at a time and supports dismiss, undo and a personal dictionary. The standalone build stays offline.
+
+On [real web text](study/PairedWeb.md) Editor repaired 195 of 803 agreed edits and changed 204 of 4,335 sentences left intact by both annotators. LanguageTool’s local December snapshot recovered 183 and changed 697. With the same safeguards and its general dictionary rule disabled it recovered 134 and changed 188. This comparison supports the balance of corrections and interruptions. It does not show lower harm than carefully configured LanguageTool or parity with commercial tools.
+
+The main limits are missed errors, time to reach a remote GPU and unresolved training-data rights. Verify user tolerance and licensing before product rollout. [Final decision](study/PAPER.md#123-decision) · [Held-out technical writing](study/EditorResults.md) · [Suggestion audit and typing replay](study/EditorAudit.md)
 
 ## December 2026 study
 
 [Research paper](study/PAPER.md) · [PDF](study/Grammar-checking-2026.pdf) · [Reproduction and inference workers](study/README.md) · [Academic evidence on commercial products](study/Products.md)
 
-We evaluated ten new CPU and GPU configurations on 12,160 inputs each, including full CWEB and a separate CTSEG paired challenge. We also rescored six published CoNLL prediction sets. The paper covers detection, accepted repairs, interventions, latency, memory and the traffic needed to make a dedicated GPU economical. These research workers run independently of the packaged editor described below.
+We evaluated ten new CPU and GPU configurations on 12,160 inputs each, including full CWEB and a separate CTSEG paired challenge. We also rescored six published CoNLL prediction sets. The paper covers detection, accepted repairs, interventions, latency, memory and the traffic needed to make a dedicated GPU economical. The follow-up integrated the chosen profile into the editor and tested 1,020 further inputs from Python documentation against seven alternatives.
 
 ## Earlier editor benchmark
 

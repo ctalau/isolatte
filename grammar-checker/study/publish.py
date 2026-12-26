@@ -79,7 +79,8 @@ def chart(c):
         ("review", MUTED, 7, -4),
         ("guard", GREEN, 6, 2),
         ("quiet", COPPER, 6, 8),
-        ("web", GREEN, 5, 11),
+        ("editor", GREEN, -7, 2),
+        ("lt-inline", MUTED, 7, 5),
         ("selective", GREEN, -5, -9),
         ("live", COPPER, 6, 10),
         ("fast", GREEN, 7, 2),
@@ -99,7 +100,7 @@ def chart(c):
     for x, s, color in [
         (255, "CPU", COPPER),
         (303, "GPU", GREEN),
-        (350, "Earlier baselines", MUTED),
+        (350, "Baselines", MUTED),
     ]:
         label(x, 11, s, color, 8, True)
     (DOC / "results/overview.svg").write_text("\n".join(svg + ["</svg>"]) + "\n")
@@ -149,7 +150,7 @@ def build_table(c, lines, top, scale):
                     WHITE
                     if not i
                     else GREEN
-                    if j == 0 and s in ("Web", "Ensemble")
+                    if j == 0 and s in ("Editor", "Ensemble")
                     else TEXT
                 )
             )

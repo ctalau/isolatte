@@ -4,17 +4,17 @@ Isolatte research study · 26 December 2026 · English (US) · Reproducible expe
 
 ## Abstract
 
-A grammar checker can score well on learner essays while interrupting writers on ordinary prose. We test this trade-off in ten configurations built from five December 2026 edit taggers. Each processes the same 12,160 inputs. We score complete CoNLL-2014, JFLEG and CWEB test sets, 263 controlled grammar items with paired controls, and a technical diagnostic. We also rescore six published systems from their released predictions.
+A grammar checker can score well on learner essays while interrupting writers on ordinary prose. We test this trade-off in ten configurations built from five December 2026 edit taggers. Each processes the same 12,160 inputs. We score complete CoNLL-2014, JFLEG and CWEB test sets, 263 controlled grammar items with paired controls, and a technical diagnostic. We rescore six published systems, integrate one candidate into an editor and test it against seven alternatives on 1,020 further technical inputs.
 
 **No tested configuration establishes a new overall state of the art.** Our three-encoder ensemble reaches 66.78 M² on CoNLL against a reproduced 72.76. A one-pass version calibrated for web prose reaches 43.47 ERRANT F₀.₅ on full CWEB against a published 45.57. The ensemble recovers almost twice as many agreed web edits but intervenes on nearly four times as many sentences left intact by both annotators.
 
 ## Main finding
 
-For desktop use we tested one resident quantized DistilBERT with Quiet while typing and Compact for review. For hosted prose we would use Web and reserve the iterative Ensemble for explicit review. Both choices require additional validation of user harm and training-data rights.
+**Choose Editor for a private pilot.** It corrected 195 of 803 agreed website errors and changed 204 of 4,335 accepted sentences. Standard LanguageTool corrected 183 and changed 697. With the same client safeguards, LanguageTool intervened slightly less often but recovered only 134. Sections 10–12 explain the choice, costs and remaining failures.
 
 ![Figure 1. Agreed CWEB repairs and interventions on unchanged inputs](results/overview.svg)
 
-*Figure 1 · Both axes use percentages. Each point is one configuration. Higher recovery and fewer interventions are preferable. A valid alternative phrasing can count as an intervention.*
+*Figure 1 · Both axes use percentages. Selected configurations are shown. Higher recovery and fewer interventions are preferable. A valid alternative phrasing can count as an intervention.*
 
 ## Research materials
 
@@ -50,6 +50,8 @@ CoNLL below uses M² on the full test with two original references. BEA uses ERR
 Prompt choice changes the comparison. Karpo and Chernodub report 48.30 on CoNLL and 56.45 on BEA for unoptimized single-sentence Gemini 3.1 Pro. Instructions limiting the scope of edits, examples and a 15-sentence context raise those results to 67.08 and 78.32. A single active sentence rarely has that context available.
 
 [Goto et al. 2026, Table 2](https://aclanthology.org/2026.bea-1.60.pdf#page=6) report 46.9 for DeBERTa GECToR on generic websites, versus 38.5 for greedy Qwen3 8B and 42.9 with eight-way edit voting. This motivates testing small parallel taggers alongside larger generative systems. We found no matched English GEC paper result for GPT-6 Luna or DeepSeek V4.1 Flash 1214 in this search.
+
+**Typed decisions.** A Jev-style [decision model](https://arxiv.org/abs/2610.17205) can score a supplied choice. In our earlier [open Kev 4B experiment](../bench/KEV.md), the binary filter retained 54 of 279 unanimously edited sentences and flagged 13 of 1,249 untouched sentences in a CWEB sample. At threshold 0.5 it would discard most opportunities before correction. Candidate ranking remains an open question.
 
 ---
 
@@ -110,13 +112,13 @@ We use the original two-annotator CoNLL noalt test, JFLEG’s GLEU script with 5
 
 ### 3.3 Intervention targets
 
-We set engineering goals of ≤200 MB worker peak RSS, ≤50 ms warm short-sentence p95 on CPU and ≤100 ms server processing p95 per paragraph. For background proofreading we target at most 5% changes on accepted web inputs. We selected these design targets for this experiment. User preferences remain unmeasured. Full UI latency, concurrent load and user tolerance require separate studies.
+We set engineering goals of ≤200 MB worker peak RSS, ≤50 ms warm short-sentence p95 on CPU and ≤100 ms server processing p95 per paragraph. For background proofreading we target at most 5% changes on accepted web inputs. We selected these design targets for this experiment. User preferences remain unmeasured. Section 12 adds a single-user UI trace. Concurrent load and user tolerance remain open.
 
 ---
 
 ## 4. Implementations and comparable scores
 
-We implemented a common editor around [Ścianek’s December checkpoints](Datasets.md#overlap-and-leakage-audit). The models predict actions on tokens. We preserve unchanged whitespace, protect dictionary terms from direct replacement, skip edits to numbers and stop cycles. Incoming strings are split into words and clitics. For each token we decode its first subword. Terms can be provided locally, for example ChatGPT, LLM and slop. The main tests use an empty personal dictionary.
+We implemented a common editor around [Ścianek’s December checkpoints](Datasets.md#overlap-and-leakage-audit). The models predict actions on tokens. We preserve unchanged whitespace, protect dictionary terms from direct replacement, skip edits to numbers and stop cycles. Incoming strings are split into words and clitics. For each token we decode its first subword. Terms can be provided locally, for example ChatGPT, LLM and slop. The main tests use an empty personal dictionary. Section 10 details Editor and LT + safeguards.
 
 **CPU.** Live takes one guarded DistilBERT pass. Compact permits three passes. Base substitutes BERT. Quiet learns an acceptance filter on web development data. Assist uses that filter with a fixed cutoff and falls back to existing rules for acronyms, repeated function words and spacing. Both encoders use per-channel INT8 with floating-point output heads and external tensors.
 
@@ -139,6 +141,8 @@ We implemented a common editor around [Ścianek’s December checkpoints](Datase
 | Web | 82.32 | 28.60 | 59.84 | 50.02 | 59.49 | 43.47 | 25.76 | 45.56 |
 | Selective | 80.83 | 36.01 | 64.72 | 52.12 | 70.55 | 41.71 | 24.96 | 45.67 |
 | Ensemble | 71.73 | 52.32 | 66.78 | 60.00 | 75.03 | 36.22 | 23.76 | 39.09 |
+| LT + safeguards | 57.83 | 6.74 | 23.00 | 43.90 | 27.51 | 29.02 | 17.50 | 33.81 |
+| Editor | 82.33 | 28.75 | 59.97 | 50.24 | 59.49 | 43.32 | 25.81 | 45.33 |
 
 P, R and M² refer to CoNLL correction. CTSEG is macro item M². Web uses combined CWEB references. Mean averages separate annotator F₀.₅ scores. Web G restricts combined scoring to generic websites. LT Dec is the local LanguageTool snapshot of 25 December. Desktop v1 and Review v1 are the existing Isolatte systems. We reuse their frozen standard-test reports and run CTSEG separately.
 
@@ -165,6 +169,8 @@ P, R and M² refer to CoNLL correction. CTSEG is macro item M². Web uses combin
 | Web | 471 | 396 | 1173 | 28.65 | 50.87 | 27.48 | 191 | 198 |
 | Selective | 585 | 612 | 1157 | 33.58 | 45.11 | 32.05 | 204 | 301 |
 | Ensemble | 1178 | 1895 | 1004 | 53.99 | 33.81 | 50.71 | 367 | 780 |
+| LT + safeguards | 267 | 403 | 1190 | 18.33 | 35.67 | 16.62 | 134 | 188 |
+| Editor | 477 | 411 | 1169 | 28.98 | 50.34 | 27.82 | 195 | 204 |
 
 Hit, Extra and Miss count exact **spans** detected, unmatched and missed. Det R is detection recall. Fix P and Fix R require the proposed replacement too. ERRANT selects the best reference for each sentence using cumulative counts, so the selected number of edits can vary across engines. Extra counts disagreements with the selected reference.
 
@@ -203,6 +209,8 @@ Web finds 471 exact error spans and repairs 441 edits under combined scoring. Th
 | Web | 38.54 | 793 | 586 | 67 | 575 | 28 | 0 |
 | Selective | 54.26 | 1080 | 817 | 124 | 776 | 34 | 0 |
 | Ensemble | 71.51 | 1399 | 1006 | 190 | 984 | 37 | 1 |
+| LT + safeguards | 15.31 | 356 | 224 | 15 | 223 | 27 | 0 |
+| Editor | 38.54 | 793 | 586 | 67 | 575 | 30 | 0 |
 
 Macro R is mean item recall in points. Touched counts any change to an erroneous source, Exact counts a full accepted correction, Control counts interventions on the 1,578 paired controls, and Joint requires both an exact fix and an unchanged control. Tech and Clean count exact fixes and changed controls on the two 50-sentence technical subsets.
 
@@ -267,7 +275,7 @@ Our strongest CoNLL run reaches 66.78, 5.98 points behind the reproduced best. I
 | Compact | 82.2 | 181.0 | 356 | 24.7 | 18.1 | 34.4 | 298.8 |
 | Base | 125.3 | 229.3 | 557 | 48.5 | 32.8 | 58.6 | 521.2 |
 
-Files cover the model, tokenizer, config and optional gate. RAM is Linux process high-water RSS including Python and the runtime during this replay. Start measures process launch through first reply. Type 95 is p95 over 499 growing sentence prefixes. Short uses 100 complete technical sentences. Para 95 measures 245 paragraphs as serial calls over their known sentence boundaries. We measured worker pipes on an AMD EPYC 9V74, two inference threads and a four-CPU quota. Real GUI rendering, debounce and sustained use on laptops remain unmeasured.
+Files cover the model, tokenizer, config and optional gate. RAM is Linux process high-water RSS including Python and the runtime during this replay. Start measures process launch through first reply. Type 95 is p95 over 499 growing sentence prefixes. Short uses 100 complete technical sentences. Para 95 measures 245 paragraphs as serial calls over their known sentence boundaries. We measured worker pipes on an AMD EPYC 9V74, two inference threads and a four-CPU quota. These CPU timings exclude GUI rendering, debounce and sustained laptop use.
 
 [Ge et al. 2022, Table 5](https://aclanthology.org/2022.emnlp-main.741.pdf#page=8) report EdgeFormer at 50.8 CoNLL, 42 MB peak and 51 ms **mean** on a two-core Xeon configuration. Model memory and worker RSS differ. The measurements do not support claiming a hardware speedup or identifying the shipping Word model.
 
@@ -304,10 +312,102 @@ We tokenized 245 real paragraphs averaging 112 words with the [V4.1 Flash 1214 t
 
 For an always-on GPU, cost per thousand equals 1,000 × hourly rent / (3,600 × average completed requests per second). At 0.1 requests/s this is USD 0.4444, at one it is USD 0.0444 and at five it is USD 0.00889. This includes idle GPU time. Extra replicas, storage, ingress infrastructure, operations and redundancy raise the threshold. Message wrappers, actual output length and cache hits affect API cost. No quality equivalence or measured DeepSeek latency is assumed. [Cost assumptions](results/cost.json)
 
-### 9.2 Recommendations and open questions
+### 9.2 What each platform permits
 
 **Desktop.** Quiet is the only new CPU mode meeting our three targets for RAM, short requests and low intervention. It repairs just 71 of 803 agreed edits. Compact recovers 294 but changes 27.75% of untouched inputs. We tested the two modes in one resident worker. The [mixed replay](results/mixed-worker.json) peaked at 189.1 MB. Warm p95 was 14.2 ms per short sentence in Quiet and 312 ms per paragraph in Compact. All 1,405 completed sentence responses matched the separate runs. Full application RSS on laptops and user tolerance still need testing.
 
-**Hosted.** Use Web for ordinary paragraphs and Ensemble on explicit review. At two requests/s, compute costs USD 0.0222 per thousand, below the off-peak short edit scenario. Web took 60.1 ms p95 on the server and 449 ms end to end. Require a closer serving region and an end-to-end load test before promising interactive latencies. At low traffic the dedicated GPU can cost more than an API.
+**Hosted.** One Web pass fits our service target. The iterative Ensemble exceeds it. At two requests/s, compute costs USD 0.0222 per thousand, below the off-peak short edit scenario. Web took 60.1 ms p95 on the server and 449 ms end to end. Require a closer serving region and an end-to-end load test before promising interactive latencies. At low traffic the dedicated GPU can cost more than an API.
 
-**Limits.** The pinned models declare MIT licensing but cite cLang-8 training data with research and non-commercial conditions. [Verify downstream rights](Datasets.md#overlap-and-leakage-audit) before distributing weights or selling inference. Next, freeze thresholds and measure fresh licensed documents, adjudicated false alarms per 1,000 words and time saved by human writers. These are working research prototypes. Product parity and global leadership remain open questions.
+**Limits.** The pinned models declare MIT licensing but cite cLang-8 training data with research and non-commercial conditions. [Verify downstream rights](Datasets.md#overlap-and-leakage-audit) before distributing weights or selling inference. Human judgments of harm and time saved remain missing. We next freeze one editor policy, compare it with working open-source configurations and assess transfer to new technical prose.
+
+---
+
+## 10. Choosing what to underline
+
+### 10.1 The same client over two different engines
+
+**Editor** runs one Web pass, then reconstructs suggestions as separate edits. Local checks cover acronym agreement, repeated function words and swapped adjacent letters. Only a lowercase word of 5–24 letters with that precise first Hunspell suggestion qualifies for the spelling rule. The client protects personal terms, identifiers, URLs and inline code. We fixed these rules after earlier benchmarks and before testing the new Python inputs.
+
+**LT + safeguards** applies this same client to the December LanguageTool snapshot with its general spelling rule disabled. We added this comparison after seeing how often default dictionaries flag technical text. LibreOffice here uses its English Hunspell and Lightproof services. Its optional LanguageTool integration is separate. All runs score actionable first choices with empty personal dictionaries. [Baseline settings](../RESULTS.md#what-ran)
+
+*Table 7 · interventions · Full CWEB, paired by input*
+
+| System | Det R | Fix P | Fix R | F₀.₅ | Agreed | Changed | Per 1k |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Editor | 28.98 | 50.34 | 27.82 | 43.32 | 195 | 204 | 2.73 |
+| Web | 28.65 | 50.87 | 27.48 | 43.47 | 191 | 198 | 2.65 |
+| LT Dec | 25.80 | 15.65 | 21.74 | 16.58 | 183 | 697 | 9.33 |
+| LT + safeguards | 18.33 | 35.67 | 16.62 | 29.02 | 134 | 188 | 2.52 |
+| LibreOffice 26.8 | 13.82 | 3.01 | 6.91 | 3.40 | 57 | 1137 | 15.21 |
+| Hunspell + LT 6.8 | 27.00 | 8.91 | 21.34 | 10.08 | 180 | 1209 | 16.18 |
+| Desktop v1 | 13.09 | 36.23 | 10.97 | 24.81 | 86 | 99 | 1.32 |
+
+Detection recall, correction precision, recall and F₀.₅ use ERRANT. Agreed counts exact repairs out of 803. Changed counts modified sentences among 4,335 untouched by both annotators. The last column normalizes those counts per 1,000 words of accepted prose.
+
+### 10.2 Where the evidence is strongest
+
+Against standard LanguageTool, Editor changed **493 fewer accepted sentences**, a 71% reduction. The paired difference per 1,000 words was −6.60 [−7.32, −5.89]. Its 12 extra agreed repairs give a recall difference of +1.49 points [−2.60, +5.45]. Either system could have higher recall. The two recovered just 69 identical repairs and both missed 494.
+
+Against protected LanguageTool, Editor recovered **61 more agreed edits**, +7.60 points [3.82, 11.30]. Its intervention rate was slightly higher, +0.21 per 1,000 words [−0.27, +0.71]. The two strongest differences above survive Holm adjustment at p below 0.001. Intervals use 20,000 paired bootstrap draws over normalized source clusters. [Paired analysis and tests](PairedWeb.md)
+
+On CTSEG, Editor restored 575 of 1,578 erroneous inputs while also preserving the corresponding control, compared with 225 for standard LanguageTool. It changed 67 controls versus 18. Even a strong grammar score can come with more needless edits.
+
+---
+
+## 11. Transfer to technical writing
+
+### 11.1 A separate test on recent documentation
+
+We drew short passages from the 8 December release of Python 3.15.3 documentation. A separate process constructed six equal groups of 60 errors, one per source sentence, on 108 pages. We kept each original and sampled another 300 unmodified passages from 73 other pages. Systems received all 1,020 inputs individually with opaque IDs. No normalized input duplicated the earlier evaluations. Previous versions may be in training data. [Sampling, mutations and license](EditorData.md)
+
+*Table 8 · python · One planted error per pair, counts across 360 pairs and 300 separate controls*
+
+| System | Hit | Fix | Other | Exact | Joint | Paired | Separate |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Editor | 257 | 252 | 26 | 240 | 234 | 27 | 12 |
+| Web | 176 | 173 | 22 | 164 | 159 | 27 | 12 |
+| LT Dec | 255 | 227 | 240 | 143 | 142 | 153 | 143 |
+| LT + safeguards | 248 | 238 | 28 | 230 | 229 | 19 | 14 |
+| Hunspell + LT 6.8 | 252 | 222 | 415 | 93 | 92 | 230 | 198 |
+| LibreOffice 26.8 | 138 | 128 | 372 | 54 | 54 | 224 | 195 |
+| Harper 2.13 | 205 | 179 | 331 | 93 | 93 | 182 | 167 |
+| Desktop v1 | 282 | 266 | 43 | 248 | 248 | 27 | 25 |
+
+**Hit** counts an overlapping token change. **Fix** requires the intended token repair, allowing unrelated edits. **Other** counts additional or incorrect token changes. **Exact** requires recovering the entire original string. **Joint** also requires leaving its paired original alone. **Paired** and **Separate** count changes on the 360 originals and 300 independent controls. Some published sentences have genuine defects.
+
+### 11.2 What the extra spelling checks buy
+
+Editor and standard LanguageTool touched similar numbers of error locations. Editor repaired 252 against 227, with 26 other token edits against 240. The gap in exact restoration therefore overstates the difference in targeted correction. Joint success improved by 25.6 percentage points [18.5, 32.6] against standard LanguageTool and by an inconclusive 1.4 points [−3.9, 7.0] against protected LanguageTool.
+
+Editor gained 76 exact recoveries over raw Web, 40 in spelling and 36 in repetition. It restored 55 of 60 agreement errors and 36 infinitive errors against 41 and 12 for protected LanguageTool. It lost on articles, 44 versus 55, and repetition, 37 versus 57. Both restored only 24 modal errors.
+
+**Desktop v1 won on exact recoveries**, 248 to 240. Editor changed fewer independent controls, 12 to 25, a difference of −4.3 points [−8.1, −0.7]. These are exploratory page bootstrap intervals. The test stresses local mistakes in short passages. It says little about an author's natural error mix, tone, discourse or time saved. [Results by error type, timing and uncertainty](EditorResults.md)
+
+---
+
+## 12. One choice for the editor
+
+### 12.1 How often would the checker be wrong?
+
+Both CWEB annotators accepted 74,735 words. We inspected every intervention there from Editor and protected LanguageTool. Two blinded AI reviewers independently classified 384 distinct original–proposal pairs, including eight shared by both systems. They agreed on 341 of 384 labels, with Cohen’s κ of 0.83. Their judgments may be correlated. No human panel reviewed the proposed changes.
+
+| Configuration | Changed | Both helpful | Both harmful | Either harmful | Both harmful / 1k words |
+|---|---:|---:|---:|---:|---:|
+| Editor | 204 | 57 | 36 | 41 | 0.48 |
+| LT + safeguards | 188 | 51 | 33 | 36 | 0.44 |
+
+The audit gives **no evidence of a harm advantage over protected LanguageTool**. It also shows why counting every change as a false alarm would mislead. Optional changes can still distract. For the unmodified systems, a separate blinded sample found both reviewers judged 13 of 60 Web proposals and 38 of 60 LanguageTool proposals harmful. [Full audit](EditorAudit.md) · [Earlier sample](WebAudit.md)
+
+### 12.2 What a writer sees
+
+After a 250 ms pause, the client checks finished sentences in the background. It skips fenced code and defers the sentence being edited under the caret. Writers can check a fragment on demand, accept an individual change, undo it, dismiss that occurrence or teach a term such as slop. The editor discards stale results and never applies changes automatically.
+
+We simulated a pause at every character of the 1,020 technical inputs. Of 114,924 unfinished prefixes, 198 triggered early requests, often at internal periods. Repeating the final check added zero requests. On 1,019 single-unit inputs the client reproduced every stored result. One quotation split differently. All 304 tested dismissals stayed dismissed on immediate recheck. This replay used recorded GPU replies. It measures client behavior only. [Replay protocol](EditorAudit.md)
+
+### 12.3 Decision
+
+**Pilot Isolatte Editor in inline mode, backed by the private Web service.** Compared with standard LanguageTool it interrupts less on accepted web prose. Against protected LanguageTool it recovers more real web corrections at a similar interruption rate. The offline prototype misses too many of those edits. We still miss 608 of 803. Current Word, Docs and Grammarly have no matched results here.
+
+On a Community RTX A4500 over HTTPS, all 102 live Tk results matched the offline run. From the final period to a visible result including debounce took **567 ms median and 773 ms p95**. The round trip alone took 483 ms p95. Client peak RSS was 84.7 MiB with the test harness. [UI trace](EditorAudit.md#measuring-time-to-visible-feedback)
+
+Use a nearby server. Measure dismissals, harm and time saved with consenting writers before rollout. Keep hosting opt-in and resolve training-data rights first. [Run the prototype](README.md#editor-pilot)

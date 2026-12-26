@@ -1,0 +1,80 @@
+{
+  "all": {
+    "n": 384,
+    "agree": 341,
+    "kappa": 0.834,
+    "both_harmful": 69,
+    "either_harmful": 77,
+    "both_helpful": 107,
+    "by_label": {
+      "H": [
+        76,
+        70
+      ],
+      "F": [
+        119,
+        126
+      ],
+      "O": [
+        164,
+        164
+      ],
+      "U": [
+        25,
+        24
+      ]
+    }
+  },
+  "editor": {
+    "n": 204,
+    "agree": 180,
+    "kappa": 0.825,
+    "both_harmful": 36,
+    "either_harmful": 41,
+    "both_helpful": 57,
+    "by_label": {
+      "H": [
+        40,
+        37
+      ],
+      "F": [
+        61,
+        68
+      ],
+      "O": [
+        90,
+        87
+      ],
+      "U": [
+        13,
+        12
+      ]
+    }
+  },
+  "lt-inline": {
+    "n": 188,
+    "agree": 169,
+    "kappa": 0.849,
+    "both_harmful": 33,
+    "either_harmful": 36,
+    "both_helpful": 51,
+    "by_label": {
+      "H": [
+        36,
+        33
+      ],
+      "F": [
+        59,
+        59
+      ],
+      "O": [
+        81,
+        84
+      ],
+      "U": [
+        12,
+        12
+      ]
+    }
+  }
+}

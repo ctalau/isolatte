@@ -11,9 +11,12 @@ ALL = BASES + CPU + GPU
 
 
 def display(n):
-    return {"lt-dec": "LT Dec", "desktop": "Desktop v1", "review": "Review v1"}.get(
-        n, n.title()
-    )
+    return {
+        "lt-inline": "LT + safeguards",
+        "lt-dec": "LT Dec",
+        "desktop": "Desktop v1",
+        "review": "Review v1",
+    }.get(n, n.title())
 
 
 def get(name, folder=ROOT):
@@ -132,23 +135,75 @@ def service(n):
     ]
 
 
+def intervention_rows():
+    for k, item in get("paired-web")["systems"].items():
+        name = {
+            "lightproof": "LibreOffice 26.8",
+            "hunspell-lt": "Hunspell + LT 6.8",
+        }.get(k, display(k))
+        path = Path("results") / f"standard-{k}-full.json"
+        report = (
+            json.loads(path.read_text())
+            if k in {"lightproof", "hunspell-lt"}
+            else record(k)
+        )
+        stats = report["cweb_full"]
+        yield [
+            name,
+            pct(stats["detection"]["recall"]),
+            *[pct(stats["correction"][q]) for q in ("precision", "recall", "f05")],
+            item["matched"],
+            item["changed"],
+            f"{item['changes_per_1000_words']['value']:.2f}",
+        ]
+
+
+def documentation_rows():
+    edits = get("target-edits")
+    for k, item in get("editor-holdout")["systems"].items():
+        name = {
+            "inline": "Editor",
+            "heldout": "Web",
+            "lightproof": "LibreOffice 26.8",
+            "hunspell-lt": "Hunspell + LT 6.8",
+            "harper": "Harper 2.13",
+        }.get(k, display(k))
+        yield [
+            name,
+            edits[k]["overlapping_token_change"],
+            edits[k]["target_repaired"],
+            edits[k]["other_token_changes"],
+            *[
+                item[x]
+                for x in ("exact", "joint", "paired_changed", "untouched_changed")
+            ],
+        ]
+
+
 def generate():
     data = {n: record(n) for n in ALL}
     totals = get("conll-counts")
     for n, r in data.items():
         assert abs(r["conll14"]["f05"] - totals[n]["f05"]) < 0.00011
+    expanded = {**data, "lt-inline": record("lt-inline"), "editor": record("editor")}
     return {
+        "interventions": table(
+            "System|Det R|Fix P|Fix R|F₀.₅|Agreed|Changed|Per 1k", intervention_rows()
+        ),
+        "python": table(
+            "System|Hit|Fix|Other|Exact|Joint|Paired|Separate", documentation_rows()
+        ),
         "scores": table(
             "Profile|P|R|M²|GLEU|CTSEG|Web|Mean|Web G",
-            [scores(n, r) for n, r in data.items()],
+            [scores(n, r) for n, r in expanded.items()],
         ),
         "alarms": table(
             "Profile|Hit|Extra|Miss|Det R|Fix P|Fix R|Agreed|Changed",
-            [alarms(n, r) for n, r in data.items()],
+            [alarms(n, r) for n, r in expanded.items()],
         ),
         "controlled": table(
             "Profile|Macro R|Touched|Exact|Control|Joint|Tech|Clean",
-            [controlled(n, r) for n, r in data.items()],
+            [controlled(n, r) for n, r in expanded.items()],
         ),
         "cpu": table(
             "Profile|Files|RAM|Start|Type 95|Short 50|Short 95|Para 95",

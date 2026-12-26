@@ -1,4 +1,4 @@
-"""Small offline editor. Run with python -m checker.desktop after model setup."""
+"""Small English editor, offline by default. Run with python -m checker.desktop after model setup."""
 
 import re
 import tkinter as tk
@@ -10,7 +10,12 @@ from tkinter import font, ttk
 def make_checker(mode="desktop"):
     from . import Checker
 
-    return Checker(dictionary=Path.home() / ".isolatte-words.txt", mode=mode)
+    path = Path.home() / ".isolatte-words.txt"
+    if mode == "inline":
+        from .inline import Inline
+
+        return Inline(dictionary=path)
+    return Checker(dictionary=path, mode=mode)
 
 
 def word_at(text, cursor):
@@ -30,7 +35,12 @@ class Editor:
     settle_ms = 525  # 600 ms total idle before checking an unfinished final word.
     hint = "Select a word or place the caret in it to add it to your dictionary."
 
-    def __init__(self, root, factory=make_checker):
+    def __init__(self, root, factory=make_checker, *, inline=False):
+        self.inline = inline
+        self.service = "Self-hosted" if inline else "Offline"
+        if inline:
+            self.debounce_ms = 250
+            self.hint = "Self-hosted  ·  Checks finished sentences. Choose Check now for a fragment."
         self.root = root
         self.checker = self.timer = self.job = None
         self.issues = []
@@ -52,6 +62,9 @@ class Editor:
         self.status.pack(side="left", padx=14)
         self.add = ttk.Button(bar, text="Add word", command=self.learn, state="disabled")
         self.add.pack(side="right")
+        if inline:
+            self.now = ttk.Button(bar, text="Check now", command=self.manual, state="disabled")
+            self.now.pack(side="right", padx=8)
 
         page = tk.Frame(root, bg="white")
         page.pack(fill="both", expand=True)
@@ -90,6 +103,9 @@ class Editor:
         self.accept_button.pack(side="right", padx=(8, 0))
         self.next = ttk.Button(panel, text="Next", command=lambda: self.show(1))
         self.next.pack(side="right")
+        if inline:
+            self.dismiss = ttk.Button(panel, text="Ignore", command=self.ignore)
+            self.dismiss.pack(side="right", padx=8)
         self.suggestion = tk.Label(
             panel, anchor="w", bg=panel["bg"], fg="#173d39", font=(family, 11, "bold")
         )
@@ -128,18 +144,35 @@ class Editor:
     def ready(self, checker):
         self.checker = checker
         self.add.config(state="normal")
+        if self.inline:
+            self.now.config(state="normal")
+        self.request(typing=self.inline)
+
+    def manual(self):
+        self.clear()
         self.request()
+
+    def ignore(self):
+        if not self.issues or self.content() != self.checked:
+            return
+        issue = self.issues[self.current]
+        self.pool.submit(self.checker.ignore, issue["id"])
+        # The single worker serializes this dismissal before subsequent checks.
+        self.display([item for item in self.issues if item["id"] != issue["id"]])
+        self.text.focus_set()
 
     def content(self):
         return self.text.get("1.0", "end-1c")
 
-    def clear(self):
+    def clear(self, *, retain=False):
         if self.timer:
             self.root.after_cancel(self.timer)
             self.timer = None
         if self.job:
             self.job.cancel()
             self.job = None
+        if retain:
+            return
         self.clear_marks()
         empty = self.text.compare("1.0", "==", "end-1c")
         self.suggestion.config(text="Write or paste English text above." if empty else "")
@@ -151,12 +184,23 @@ class Editor:
             self.text.tag_remove(tag, "1.0", "end")
         self.accept_button.config(state="disabled")
         self.next.config(state="disabled")
+        if self.inline:
+            self.dismiss.config(state="disabled")
 
     def changed(self, _event=None):
         if not self.text.edit_modified():
             return
         self.text.edit_modified(False)
-        self.clear()
+        # Keep valid marks visible when writing the following sentence.
+        retain = False
+        if self.inline and self.issues:
+            prefix = self.checked[: self.issues[-1]["end"]]
+            match = re.search(r'[.!?]["”]*\s+|\n', self.checked[len(prefix):] + " ")
+            if match:
+                end = len(prefix) + match.end() - 1
+                current = self.content()
+                retain = current.startswith(self.checked[:end]) and current[end:end+1].isspace()
+        self.clear(retain=retain)
         if self.checker:
             self.notice.config(text=self.hint, fg="#465e5a")
             self.status.config(text="Editing...")
@@ -166,16 +210,21 @@ class Editor:
         self.timer = None
         self.checked = self.content()
         if not self.checked:
-            self.status.config(text="Ready   |   Offline")
+            self.status.config(text=f"Ready   |   {self.service}")
             return
         # Avoid flashing spelling errors on a word that is still being typed.
-        typing = (
-            typing and self.checked[-1].isalnum() and self.text.compare("insert", "==", "end-1c")
-        )
-        if typing:
-            self.timer = self.root.after(self.settle_ms, self.request)
+        if not self.inline:
+            typing = (
+                typing and self.checked[-1].isalnum() and self.text.compare("insert", "==", "end-1c")
+            )
+            if typing:
+                self.timer = self.root.after(self.settle_ms, self.request)
+        self.pending_fragment = typing and self.inline
         self.status.config(text="Checking...")
-        self.job = self.pool.submit(self.checker.check, self.checked, typing=typing)
+        options = {"typing": typing}
+        if self.inline and typing:
+            options["cursor"] = len(self.text.get("1.0", "insert"))
+        self.job = self.pool.submit(self.checker.check, self.checked, **options)
         self.watch(self.job, self.display, check=True)
 
     @staticmethod
@@ -194,8 +243,9 @@ class Editor:
             self.clear_marks()
         self.issues = issues
         if not issues:
-            self.status.config(text="Checked   |   Offline")
-            self.suggestion.config(text="No suggestions")
+            self.status.config(text="Ready   |   Self-hosted" if self.inline else "Checked   |   Offline")
+            label = "No suggestions for completed sentences" if self.pending_fragment else "No suggestions"
+            self.suggestion.config(text=label)
             self.detail.config(text="")
             return
         self.status.config(text=f"{len(issues)} suggestion" + ("s" if len(issues) != 1 else ""))
@@ -203,6 +253,8 @@ class Editor:
             return
         for issue in issues:
             self.text.tag_add("issue", *self.span(issue))
+        if self.inline:
+            self.dismiss.config(state="normal")
         self.accept_button.config(state="normal")
         self.next.config(state="normal" if len(issues) > 1 else "disabled")
         self.current = 0
@@ -264,8 +316,10 @@ class Editor:
 
 def main(mode="desktop"):
     root = tk.Tk()
-    Editor(root, lambda: make_checker(mode))
-    if mode != "desktop":
+    Editor(root, lambda: make_checker(mode), inline=mode == "inline")
+    if mode == "inline":
+        root.title("Isolatte   |   Inline   |   Self-hosted research preview")
+    elif mode != "desktop":
         root.title(f"Isolatte   |   {mode.title()}   |   Non-commercial")
     root.mainloop()
 
@@ -274,5 +328,5 @@ if __name__ == "__main__":
     import argparse
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--mode", choices=["desktop", "research", "review"], default="desktop")
+    parser.add_argument("--mode", choices=["desktop", "research", "review", "inline"], default="desktop")
     main(parser.parse_args().mode)

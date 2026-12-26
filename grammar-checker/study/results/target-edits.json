@@ -1,0 +1,114 @@
+{
+  "inline": {
+    "pairs": 360,
+    "overlapping_token_change": 257,
+    "target_repaired": 252,
+    "other_token_changes": 26,
+    "repairs_by_type": {
+      "agreement": 59,
+      "modal": 26,
+      "infinitive": 38,
+      "article": 44,
+      "spelling": 47,
+      "repetition": 38
+    }
+  },
+  "heldout": {
+    "pairs": 360,
+    "overlapping_token_change": 176,
+    "target_repaired": 173,
+    "other_token_changes": 22,
+    "repairs_by_type": {
+      "agreement": 59,
+      "modal": 26,
+      "infinitive": 38,
+      "article": 44,
+      "spelling": 5,
+      "repetition": 1
+    }
+  },
+  "lt-dec": {
+    "pairs": 360,
+    "overlapping_token_change": 255,
+    "target_repaired": 227,
+    "other_token_changes": 240,
+    "repairs_by_type": {
+      "agreement": 41,
+      "modal": 24,
+      "infinitive": 12,
+      "article": 57,
+      "spelling": 44,
+      "repetition": 49
+    }
+  },
+  "lt-inline": {
+    "pairs": 360,
+    "overlapping_token_change": 248,
+    "target_repaired": 238,
+    "other_token_changes": 28,
+    "repairs_by_type": {
+      "agreement": 42,
+      "modal": 25,
+      "infinitive": 12,
+      "article": 58,
+      "spelling": 43,
+      "repetition": 58
+    }
+  },
+  "hunspell-lt": {
+    "pairs": 360,
+    "overlapping_token_change": 252,
+    "target_repaired": 222,
+    "other_token_changes": 415,
+    "repairs_by_type": {
+      "agreement": 41,
+      "modal": 23,
+      "infinitive": 12,
+      "article": 54,
+      "spelling": 50,
+      "repetition": 42
+    }
+  },
+  "lightproof": {
+    "pairs": 360,
+    "overlapping_token_change": 138,
+    "target_repaired": 128,
+    "other_token_changes": 372,
+    "repairs_by_type": {
+      "agreement": 0,
+      "modal": 0,
+      "infinitive": 0,
+      "article": 56,
+      "spelling": 51,
+      "repetition": 21
+    }
+  },
+  "harper": {
+    "pairs": 360,
+    "overlapping_token_change": 205,
+    "target_repaired": 179,
+    "other_token_changes": 331,
+    "repairs_by_type": {
+      "agreement": 24,
+      "modal": 0,
+      "infinitive": 10,
+      "article": 55,
+      "spelling": 43,
+      "repetition": 47
+    }
+  },
+  "desktop": {
+    "pairs": 360,
+    "overlapping_token_change": 282,
+    "target_repaired": 266,
+    "other_token_changes": 43,
+    "repairs_by_type": {
+      "agreement": 58,
+      "modal": 28,
+      "infinitive": 34,
+      "article": 59,
+      "spelling": 44,
+      "repetition": 43
+    }
+  }
+}

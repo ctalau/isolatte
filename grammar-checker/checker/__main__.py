@@ -12,13 +12,21 @@ from .edits import apply
 def request(checker, data):
     if not isinstance(data, dict):
         raise TypeError("Expected a JSON object")
+    if "ignore" in data:
+        if not hasattr(checker, "ignore"):
+            raise ValueError("Ignore requires inline mode")
+        checker.ignore(data["ignore"])
+        return {"ignored": data["ignore"]}
     if "learn" in data:
         if not isinstance(data["learn"], str):
             raise TypeError("Expected a word")
         checker.learn(data["learn"])
         return {"learned": data["learn"]}
     text = data["text"]
-    edits = checker.check(text, typing=data.get("typing", False))
+    options = {"typing": data.get("typing", False)}
+    if "cursor" in data and hasattr(checker, "ignore"):
+        options["cursor"] = data["cursor"]
+    edits = checker.check(text, **options)
     return {"edits": edits, "corrected": apply(text, edits)}
 
 
@@ -43,12 +51,18 @@ def main():
     if not getattr(sys, "frozen", False):
         parser.add_argument(
             "--mode",
-            choices=["desktop", "research", "review"],
+            choices=["desktop", "research", "review", "inline"],
             default="desktop",
-            help="Research and review use separate non-commercial weights.",
+            help="Inline needs a private Web service. Research and review use non-commercial weights.",
         )
     args = parser.parse_args()
-    checker = Checker(dictionary=args.dictionary, mode=getattr(args, "mode", "desktop"))
+    mode = getattr(args, "mode", "desktop")
+    if mode == "inline":
+        from .inline import Inline
+
+        checker = Inline(dictionary=args.dictionary)
+    else:
+        checker = Checker(dictionary=args.dictionary, mode=mode)
     for word in args.learn:
         checker.learn(word)
     if args.jsonl:

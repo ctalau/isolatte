@@ -30,8 +30,10 @@
 <text x="72.67812" y="138.388" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="8" font-weight="700" fill="#006B60">Guard</text>
 <circle cx="75.11466" cy="146.474" r="3.8" fill="#AF5029"/>
 <text x="81.11466" y="154.474" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="8" font-weight="700" fill="#AF5029">Quiet</text>
-<circle cx="102.62325" cy="101.64200000000001" r="3.8" fill="#006B60"/>
-<text x="107.62325" y="112.64200000000001" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="8" font-weight="700" fill="#006B60">Web</text>
+<circle cx="104.82381" cy="100.148" r="3.8" fill="#006B60"/>
+<text x="97.82381" y="102.148" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="8" font-weight="700" fill="#006B60">Editor</text>
+<circle cx="98.95512" cy="122.939" r="3.8" fill="#4C6270"/>
+<text x="105.95512" y="127.939" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="8" font-weight="700" fill="#4C6270">LT + safeguards</text>
 <circle cx="140.40165" cy="96.785" r="3.8" fill="#006B60"/>
 <text x="135.40165" y="87.785" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="8" font-weight="700" fill="#006B60">Selective</text>
 <circle cx="209.72247" cy="110.60900000000001" r="3.8" fill="#AF5029"/>
@@ -44,5 +46,5 @@
 <text x="464.23931" y="57.161" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="8" font-weight="700" fill="#AF5029">Compact</text>
 <text x="255" y="11" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="8" font-weight="700" fill="#AF5029">CPU</text>
 <text x="303" y="11" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="8" font-weight="700" fill="#006B60">GPU</text>
-<text x="350" y="11" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="8" font-weight="700" fill="#4C6270">Earlier baselines</text>
+<text x="350" y="11" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="8" font-weight="700" fill="#4C6270">Baselines</text>
 </svg>

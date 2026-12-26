@@ -119,3 +119,47 @@ class DesktopTests(unittest.TestCase):
         self.assertEqual(len(self.fake.threads), 1)
         self.assertNotIn(get_ident(), self.fake.threads)
         self.assertEqual(app.content(), "bad readonly")
+
+
+class InlineDesktopTests(unittest.TestCase):
+    wait = DesktopTests.wait
+
+    def test_idle_ignore_manual_undo_and_self_hosted_label(self):
+        from unittest.mock import patch
+
+        from checker.inline import Inline
+
+        try:
+            self.root = tk.Tk()
+        except tk.TclError as exc:
+            self.skipTest(str(exc))
+        self.root.withdraw()
+        spell = patch("checker.inline.Hunspell")
+        spell.start().return_value._suggest.return_value = None
+        self.addCleanup(spell.stop)
+        sent = []
+
+        def predict(batch):
+            sent.extend(batch)
+            return [s.replace("She have", "She has") for s in batch]
+
+        app = self.app = Editor(self.root, lambda: Inline(predict=predict), inline=True)
+        self.addCleanup(app.close)
+        app.debounce_ms = 25
+        self.wait(lambda: app.checker is not None)
+        self.assertIn("Self-hosted", app.status["text"])
+        app.text.insert("1.0", "She have a key. She have")
+        self.wait(lambda: len(app.issues) == 1)
+        self.assertEqual(sent, ["She have a key."])
+        app.dismiss.invoke()
+        self.assertFalse(app.issues)
+        app.text.insert("end", " a pen")
+        self.wait(lambda: app.job is not None and app.job.done() and app.checked == app.content())
+        self.assertEqual(sent, ["She have a key."])
+        app.now.invoke()
+        self.wait(lambda: len(app.issues) == 1)
+        self.assertEqual(sent[-1], "She have a pen")
+        app.accept_button.invoke()
+        self.assertEqual(app.content(), "She have a key. She has a pen")
+        app.text.edit_undo()
+        self.assertEqual(app.content(), "She have a key. She have a pen")

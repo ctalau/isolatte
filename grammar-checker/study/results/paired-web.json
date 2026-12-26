@@ -1,0 +1,460 @@
+{
+  "sentences": 6845,
+  "clusters": 6797,
+  "agreed": 803,
+  "controls": 4335,
+  "control_words": 74735,
+  "systems": {
+    "editor": {
+      "matched": 195,
+      "changed": 204,
+      "repair_pct": {
+        "value": 24.28394,
+        "ci95": [
+          21.1764,
+          27.45803
+        ]
+      },
+      "changes_per_1000_words": {
+        "value": 2.72964,
+        "ci95": [
+          2.36764,
+          3.10065
+        ]
+      }
+    },
+    "web": {
+      "matched": 191,
+      "changed": 198,
+      "repair_pct": {
+        "value": 23.7858,
+        "ci95": [
+          20.70706,
+          26.93683
+        ]
+      },
+      "changes_per_1000_words": {
+        "value": 2.64936,
+        "ci95": [
+          2.29198,
+          3.01548
+        ]
+      }
+    },
+    "lt-dec": {
+      "matched": 183,
+      "changed": 697,
+      "repair_pct": {
+        "value": 22.78954,
+        "ci95": [
+          19.73203,
+          25.96945
+        ]
+      },
+      "changes_per_1000_words": {
+        "value": 9.32629,
+        "ci95": [
+          8.70598,
+          9.95604
+        ]
+      }
+    },
+    "lt-inline": {
+      "matched": 134,
+      "changed": 188,
+      "repair_pct": {
+        "value": 16.68742,
+        "ci95": [
+          14.01028,
+          19.46227
+        ]
+      },
+      "changes_per_1000_words": {
+        "value": 2.51555,
+        "ci95": [
+          2.17309,
+          2.86988
+        ]
+      }
+    },
+    "lightproof": {
+      "matched": 57,
+      "changed": 1137,
+      "repair_pct": {
+        "value": 7.09838,
+        "ci95": [
+          5.38671,
+          8.93782
+        ]
+      },
+      "changes_per_1000_words": {
+        "value": 15.21376,
+        "ci95": [
+          14.47471,
+          15.95234
+        ]
+      }
+    },
+    "hunspell-lt": {
+      "matched": 180,
+      "changed": 1209,
+      "repair_pct": {
+        "value": 22.41594,
+        "ci95": [
+          19.46472,
+          25.48017
+        ]
+      },
+      "changes_per_1000_words": {
+        "value": 16.17716,
+        "ci95": [
+          15.42316,
+          16.93934
+        ]
+      }
+    },
+    "desktop": {
+      "matched": 86,
+      "changed": 99,
+      "repair_pct": {
+        "value": 10.70984,
+        "ci95": [
+          8.52898,
+          12.98077
+        ]
+      },
+      "changes_per_1000_words": {
+        "value": 1.32468,
+        "ci95": [
+          1.07468,
+          1.59034
+        ]
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "first": "editor",
+      "second": "web",
+      "repair_pct": {
+        "value": 0.49813,
+        "ci95": [
+          0.1182,
+          1.04049
+        ],
+        "p": 0.125,
+        "first_only": 4,
+        "second_only": 0,
+        "both": 191,
+        "holm_p": 0.875
+      },
+      "changes_per_1000_words": {
+        "value": 0.08028,
+        "ci95": [
+          0.0133,
+          0.15994
+        ],
+        "p": 0.0703125,
+        "first_only": 7,
+        "second_only": 1,
+        "both": 197,
+        "holm_p": 0.5625
+      }
+    },
+    {
+      "first": "editor",
+      "second": "lt-dec",
+      "repair_pct": {
+        "value": 1.4944,
+        "ci95": [
+          -2.5974,
+          5.44999
+        ],
+        "p": 0.5036711131751447,
+        "first_only": 126,
+        "second_only": 114,
+        "both": 69,
+        "holm_p": 1.0
+      },
+      "changes_per_1000_words": {
+        "value": -6.59664,
+        "ci95": [
+          -7.32111,
+          -5.89148
+        ],
+        "p": 2.9751497250552516e-71,
+        "first_only": 160,
+        "second_only": 653,
+        "both": 44,
+        "holm_p": 5.0577545325939274e-70
+      }
+    },
+    {
+      "first": "editor",
+      "second": "lt-inline",
+      "repair_pct": {
+        "value": 7.59651,
+        "ci95": [
+          3.81857,
+          11.29668
+        ],
+        "p": 7.680198640488796e-05,
+        "first_only": 136,
+        "second_only": 75,
+        "both": 59,
+        "holm_p": 0.0007680198640488795
+      },
+      "changes_per_1000_words": {
+        "value": 0.21409,
+        "ci95": [
+          -0.26678,
+          0.7057
+        ],
+        "p": 0.42139712226863213,
+        "first_only": 181,
+        "second_only": 165,
+        "both": 23,
+        "holm_p": 1.0
+      }
+    },
+    {
+      "first": "editor",
+      "second": "lightproof",
+      "repair_pct": {
+        "value": 17.18555,
+        "ci95": [
+          13.83106,
+          20.49289
+        ],
+        "p": 9.875557600962575e-23,
+        "first_only": 168,
+        "second_only": 30,
+        "both": 27,
+        "holm_p": 1.580089216154012e-21
+      },
+      "changes_per_1000_words": {
+        "value": -12.48411,
+        "ci95": [
+          -13.30996,
+          -11.65081
+        ],
+        "p": 1.236268783558626e-174,
+        "first_only": 147,
+        "second_only": 1080,
+        "both": 57,
+        "holm_p": 2.3489106887613894e-173
+      }
+    },
+    {
+      "first": "editor",
+      "second": "hunspell-lt",
+      "repair_pct": {
+        "value": 1.868,
+        "ci95": [
+          -2.08091,
+          5.70021
+        ],
+        "p": 0.38097898717994616,
+        "first_only": 124,
+        "second_only": 109,
+        "both": 71,
+        "holm_p": 1.0
+      },
+      "changes_per_1000_words": {
+        "value": -13.44751,
+        "ci95": [
+          -14.28141,
+          -12.61456
+        ],
+        "p": 1.2858014778887958e-195,
+        "first_only": 139,
+        "second_only": 1144,
+        "both": 65,
+        "holm_p": 2.7001831035664713e-194
+      }
+    },
+    {
+      "first": "editor",
+      "second": "desktop",
+      "repair_pct": {
+        "value": 13.5741,
+        "ci95": [
+          10.03669,
+          17.04967
+        ],
+        "p": 5.738884878465167e-14,
+        "first_only": 154,
+        "second_only": 45,
+        "both": 41,
+        "holm_p": 8.034438829851234e-13
+      },
+      "changes_per_1000_words": {
+        "value": 1.40496,
+        "ci95": [
+          0.97957,
+          1.83865
+        ],
+        "p": 2.496511838838131e-10,
+        "first_only": 190,
+        "second_only": 85,
+        "both": 14,
+        "holm_p": 2.995814206605757e-09
+      }
+    },
+    {
+      "first": "web",
+      "second": "lt-dec",
+      "repair_pct": {
+        "value": 0.99626,
+        "ci95": [
+          -3.09897,
+          4.96284
+        ],
+        "p": 0.671626896911488,
+        "first_only": 125,
+        "second_only": 117,
+        "both": 66,
+        "holm_p": 1.0
+      },
+      "changes_per_1000_words": {
+        "value": -6.67693,
+        "ci95": [
+          -7.39801,
+          -5.96322
+        ],
+        "p": 2.7246654576688565e-72,
+        "first_only": 161,
+        "second_only": 660,
+        "both": 37,
+        "holm_p": 4.904397823803942e-71
+      }
+    },
+    {
+      "first": "web",
+      "second": "lt-inline",
+      "repair_pct": {
+        "value": 7.09838,
+        "ci95": [
+          3.27044,
+          10.86388
+        ],
+        "p": 0.00025964587600111076,
+        "first_only": 136,
+        "second_only": 79,
+        "both": 55,
+        "holm_p": 0.002336812884009997
+      },
+      "changes_per_1000_words": {
+        "value": 0.13381,
+        "ci95": [
+          -0.35227,
+          0.62811
+        ],
+        "p": 0.633432071016564,
+        "first_only": 182,
+        "second_only": 172,
+        "both": 16,
+        "holm_p": 1.0
+      }
+    },
+    {
+      "first": "web",
+      "second": "lightproof",
+      "repair_pct": {
+        "value": 16.68742,
+        "ci95": [
+          13.28017,
+          20.02413
+        ],
+        "p": 7.238256586584254e-21,
+        "first_only": 168,
+        "second_only": 34,
+        "both": 23,
+        "holm_p": 1.085738487987638e-19
+      },
+      "changes_per_1000_words": {
+        "value": -12.56439,
+        "ci95": [
+          -13.39619,
+          -11.73552
+        ],
+        "p": 4.1675924542378944e-176,
+        "first_only": 147,
+        "second_only": 1086,
+        "both": 51,
+        "holm_p": 8.335184908475789e-175
+      }
+    },
+    {
+      "first": "web",
+      "second": "hunspell-lt",
+      "repair_pct": {
+        "value": 1.36986,
+        "ci95": [
+          -2.59744,
+          5.25687
+        ],
+        "p": 0.5347306869950459,
+        "first_only": 124,
+        "second_only": 113,
+        "both": 67,
+        "holm_p": 1.0
+      },
+      "changes_per_1000_words": {
+        "value": -13.5278,
+        "ci95": [
+          -14.36371,
+          -12.68942
+        ],
+        "p": 4.009256571632065e-197,
+        "first_only": 139,
+        "second_only": 1150,
+        "both": 59,
+        "holm_p": 8.820364457590543e-196
+      }
+    },
+    {
+      "first": "web",
+      "second": "desktop",
+      "repair_pct": {
+        "value": 13.07597,
+        "ci95": [
+          9.52381,
+          16.55802
+        ],
+        "p": 5.447487316709208e-13,
+        "first_only": 152,
+        "second_only": 47,
+        "both": 39,
+        "holm_p": 7.08173351172197e-12
+      },
+      "changes_per_1000_words": {
+        "value": 1.32468,
+        "ci95": [
+          0.89089,
+          1.76528
+        ],
+        "p": 4.483776674256269e-09,
+        "first_only": 191,
+        "second_only": 92,
+        "both": 7,
+        "holm_p": 4.932154341681896e-08
+      }
+    }
+  ],
+  "seed": 20261226,
+  "replicates": 20000,
+  "numpy": "2.3.5",
+  "rng": "PCG64",
+  "interval": "normalized source cluster bootstrap, paired percentile, unadjusted",
+  "test": "exact two-sided cluster swap, Holm across all reported endpoint contrasts",
+  "predictions_sha256": {
+    "editor": "3ea8e076b9653960616bec5b120941e50ba29cdbd12795eae50d1653e42b99c8",
+    "web": "b876d8eac2d87b9ed026c45a0aee4b372dafaafad8b57f815e76727b15110ce4",
+    "lt-dec": "a31b476fc18fa3b62f028269dad9c22ce645f3728bec71a459891fd4c3d7e731",
+    "lt-inline": "6ca0c2cc6d57cbd7089d222fe3b143ab45e87cfe74aa1f8971fb3789511a301a",
+    "lightproof": "5314819b18d7974969b5ed44048ee3e8d5b6558e6d6c71f6af688436bf98288f",
+    "hunspell-lt": "640689faf5b240151451ada38e04cdca84447d7cff9f6e35aae22b5aa5392a19",
+    "desktop": "ce4287166ea291463a1519a8b89fe0c2e2b49080d69d7a9bb51c64185fe3cf65"
+  }
+}
