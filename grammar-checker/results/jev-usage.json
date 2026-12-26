@@ -1,0 +1,37 @@
+{
+  "model": [
+    "typesafe/jev-1.16-20261216"
+  ],
+  "provider": "TypeSafe via OpenRouter",
+  "endpoint": "https://openrouter.ai/api/v1/decisions",
+  "question": {
+    "type": "noul",
+    "instructions": "Does the English sentence contain a clear grammar, spelling or punctuation error?",
+    "criteria": {
+      "true": "The sentence needs a correction.",
+      "false": "The sentence can be left unchanged. Ignore stylistic preferences."
+    }
+  },
+  "usd_per_million_input": 0.021,
+  "usd_per_million_output": 0,
+  "attempts": 4279,
+  "reserved_usd": 0.143453415,
+  "n": 4279,
+  "recorded_usd": 0.030884217,
+  "input_tokens": 1470677,
+  "output_tokens": 85580,
+  "by_concurrency": {
+    "1": {
+      "n": 1,
+      "p50_ms": 326.101,
+      "p95_ms": 326.101,
+      "p99_ms": 326.101
+    },
+    "10": {
+      "n": 4278,
+      "p50_ms": 149.098,
+      "p95_ms": 228.933,
+      "p99_ms": 310.818
+    }
+  }
+}

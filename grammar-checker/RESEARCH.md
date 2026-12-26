@@ -2,19 +2,7 @@
 
 Evidence reviewed on 26 December 2026. Scores below are from the cited papers and model cards. For this experiment’s measurements, see the [benchmark report](RESULTS.md).
 
-## What would establish parity?
-
-Jakub Náplava ran five products on the **same 400 randomly sampled English CoNLL-2014 sentences** on 21 November 2021. He accepted each first suggestion until the product stopped, using only Correctness in Grammarly. The procedure used Moses detokenization and UDPipe retokenization. These figures are historical context. The sample, preprocessing and product versions all limit comparison with a new run. [Thesis, §2.4 and Table 2.2](https://dspace.cuni.cz/bitstream/handle/20.500.11956/174730/140102103.pdf?isAllowed=y&sequence=1#page=23)
-
-| 2021 product | Precision | Recall | F0.5 |
-|---|---:|---:|---:|
-| Google Docs | 66.12 | 40.25 | 58.59 |
-| Grammarly Education | 56.51 | 39.20 | 51.92 |
-| Writefull Premium 2021.18.1 | 48.27 | 30.13 | 43.08 |
-| LanguageTool 5.5.1 Basic | 37.99 | 15.08 | 29.13 |
-| Office 365 Word 16.0.14709.41008 | 33.98 | 12.03 | 24.90 |
-
-I found no corresponding public comparison with December 2026 builds. To test parity, freeze a fresh sample of clean and erroneous sentences, keep the same language variant and custom dictionary in every product, disable style rewrites, and save both the flagged spans and first fixes per sentence. Record product, plan, settings and date. Score detections separately from correct repairs. Blindly adjudicate disputed suggestions, including meaning changes. Compare paired differences in edit F0.5 and clean-sentence false alarms, with confidence intervals and an agreed tolerance for each. A high score on learner essays alone leaves a large gap in the evidence.
+For the [current evidence review](CURRENT.md), see the 2026 product measurements, the Microsoft Editor client architecture, decision models and recent paper scores. The November 2021 product study appears at the end for historical reference.
 
 ## Which approaches merit a benchmark?
 
@@ -41,6 +29,16 @@ The [CoEdIT dataset](https://huggingface.co/datasets/grammarly/coedit) carries a
 
 For the optional non-commercial control, run `python -m baselines.roberta` once after installing the checker dependencies. The [adapter](baselines/roberta.py) verifies the four pinned downloads, uses two CPU threads, reads the first subword’s top label, and stops on a repeat or after five passes. It uses no confidence floor, preserves gaps around unchanged words and skips inputs over 512 encoded tokens. Its raw-text splitting and spacing heuristics differ from a pretokenized research run.
 
-## Next experiment
+## Historical product results
 
-Collect licensed examples of missing articles, prepositions and verb complements alongside correct look-alikes. Include real names and acronyms in both groups. Split by document before creating training variants. Test whether a small classifier that scores proposed edits improves precision at matched recall, following [elementary edit ranking](https://aclanthology.org/2022.emnlp-main.785/). Run it only when the first pass proposes a change. Check the effect on clean prose and p95 CPU latency before adding it to the typing path.
+Jakub Náplava ran five products on the **same 400 randomly sampled English CoNLL-2014 sentences** on 21 November 2021. He accepted each first suggestion until the product stopped, using only Correctness in Grammarly. The procedure used Moses detokenization and UDPipe retokenization. These figures are historical context. The sample, preprocessing and product versions all limit comparison with a new run. [Thesis, §2.4 and Table 2.2](https://dspace.cuni.cz/bitstream/handle/20.500.11956/174730/140102103.pdf?isAllowed=y&sequence=1#page=23)
+
+| 2021 product | Precision | Recall | F0.5 |
+|---|---:|---:|---:|
+| Google Docs | 66.12 | 40.25 | 58.59 |
+| Grammarly Education | 56.51 | 39.20 | 51.92 |
+| Writefull Premium 2021.18.1 | 48.27 | 30.13 | 43.08 |
+| LanguageTool 5.5.1 Basic | 37.99 | 15.08 | 29.13 |
+| Office 365 Word 16.0.14709.41008 | 33.98 | 12.03 | 24.90 |
+
+The [December 2026 product study](CURRENT.md) uses other inputs and different grading. To test parity, freeze a fresh sample of clean and erroneous sentences, keep the same language variant and custom dictionary in every product, disable style rewrites, and save both the flagged spans and first fixes per sentence. Record product, plan, settings and date. Score detections separately from correct repairs. Blindly adjudicate disputed suggestions, including meaning changes. Compare paired differences in edit F0.5 and clean-sentence false alarms, with confidence intervals and an agreed tolerance for each. A high score on learner essays alone leaves a large gap in the evidence.

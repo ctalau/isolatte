@@ -1,0 +1,170 @@
+{
+  "engine": "luna",
+  "predictions_sha256": "2858ca660924bf87a5d705729154d708fb0321a35b9f4de4ee4c0e39b9d27b3a",
+  "cweb_full": {
+    "n": 6845,
+    "correction": {
+      "tp": 1484,
+      "fp": 3684,
+      "fn": 848,
+      "precision": 0.2872,
+      "recall": 0.6364,
+      "f05": 0.3226
+    },
+    "detection": {
+      "tp": 1715,
+      "fp": 3453,
+      "fn": 780,
+      "precision": 0.3318,
+      "recall": 0.6874,
+      "f05": 0.3701
+    },
+    "consensus": {
+      "gold": 803,
+      "matched": 522,
+      "recall": 0.65006,
+      "categories": {
+        "ADJ": {
+          "gold": 3,
+          "matched": 2,
+          "recall": 0.66667
+        },
+        "ADJ:FORM": {
+          "gold": 3,
+          "matched": 2,
+          "recall": 0.66667
+        },
+        "ADV": {
+          "gold": 9,
+          "matched": 6,
+          "recall": 0.66667
+        },
+        "CONJ": {
+          "gold": 3,
+          "matched": 2,
+          "recall": 0.66667
+        },
+        "CONTR": {
+          "gold": 10,
+          "matched": 10,
+          "recall": 1.0
+        },
+        "DET": {
+          "gold": 62,
+          "matched": 50,
+          "recall": 0.80645
+        },
+        "MORPH": {
+          "gold": 9,
+          "matched": 6,
+          "recall": 0.66667
+        },
+        "NOUN": {
+          "gold": 19,
+          "matched": 10,
+          "recall": 0.52632
+        },
+        "NOUN:NUM": {
+          "gold": 18,
+          "matched": 16,
+          "recall": 0.88889
+        },
+        "NOUN:POSS": {
+          "gold": 40,
+          "matched": 25,
+          "recall": 0.625
+        },
+        "ORTH": {
+          "gold": 112,
+          "matched": 88,
+          "recall": 0.78571
+        },
+        "OTHER": {
+          "gold": 88,
+          "matched": 42,
+          "recall": 0.47727
+        },
+        "PREP": {
+          "gold": 28,
+          "matched": 22,
+          "recall": 0.78571
+        },
+        "PRON": {
+          "gold": 4,
+          "matched": 2,
+          "recall": 0.5
+        },
+        "PUNCT": {
+          "gold": 297,
+          "matched": 170,
+          "recall": 0.57239
+        },
+        "SPELL": {
+          "gold": 39,
+          "matched": 31,
+          "recall": 0.79487
+        },
+        "VERB": {
+          "gold": 14,
+          "matched": 8,
+          "recall": 0.57143
+        },
+        "VERB:FORM": {
+          "gold": 15,
+          "matched": 7,
+          "recall": 0.46667
+        },
+        "VERB:SVA": {
+          "gold": 15,
+          "matched": 12,
+          "recall": 0.8
+        },
+        "VERB:TENSE": {
+          "gold": 13,
+          "matched": 9,
+          "recall": 0.69231
+        },
+        "WO": {
+          "gold": 2,
+          "matched": 2,
+          "recall": 1.0
+        }
+      }
+    },
+    "individual": [
+      {
+        "tp": 1122,
+        "fp": 4046,
+        "fn": 1909,
+        "precision": 0.2171,
+        "recall": 0.3702,
+        "f05": 0.2367
+      },
+      {
+        "tp": 922,
+        "fp": 4246,
+        "fn": 1431,
+        "precision": 0.1784,
+        "recall": 0.3918,
+        "f05": 0.2002
+      }
+    ],
+    "mean_individual_f05": 0.21845,
+    "generic": {
+      "tp": 1031,
+      "fp": 2431,
+      "fn": 548,
+      "precision": 0.2978,
+      "recall": 0.6529,
+      "f05": 0.3342
+    },
+    "sponsored": {
+      "tp": 453,
+      "fp": 1253,
+      "fn": 300,
+      "precision": 0.2655,
+      "recall": 0.6016,
+      "f05": 0.2989
+    }
+  }
+}

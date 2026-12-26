@@ -10,8 +10,6 @@ from math import ceil
 from pathlib import Path
 from time import perf_counter
 
-from checker.edits import apply, select
-
 DATA = Path(__file__).parent / "data"
 CORPORA = ["writer", "cweb", "conll14", "jfleg"]
 TOKEN = re.compile(r"\w+(?:['’]\w+)*|[^\w\s]")
@@ -78,6 +76,8 @@ def latency(times):
 
 
 def engine(name):
+    from checker.edits import apply, select
+
     if name == "noop":
         return lambda text: text
     if name == "kotoshu":
@@ -88,14 +88,18 @@ def engine(name):
         from baselines.roberta import Roberta
 
         return Roberta().correct
-    if name == "harper":
+    if name in {"hunspell", "hunspell-lt", "lightproof"}:
+        from baselines.office import engine as office_engine
+
+        model = office_engine(name)
+    elif name == "harper":
         from baselines.harper import Harper
 
         model = Harper()
-    elif name == "languagetool":
+    elif name in {"languagetool", "lt-dec"}:
         from baselines.languagetool import LanguageTool
 
-        model = LanguageTool()
+        model = LanguageTool(snapshot=name == "lt-dec")
     elif name in {"pb", "og", "pb-fp32"}:
         from checker.tagger import Tagger
 

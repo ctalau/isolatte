@@ -1,0 +1,41 @@
+{
+  "paragraph": {
+    "n": 245,
+    "tp": 153,
+    "fp": 138,
+    "fn": 2104,
+    "exact": 12,
+    "changed": 131,
+    "errors": 234,
+    "fixed": 1,
+    "flagged": 131,
+    "mixed": 8,
+    "clean": 3,
+    "clean_changed": 0,
+    "precision": 0.52577,
+    "recall": 0.06779,
+    "f05": 0.22362,
+    "false_alarm": 0.0,
+    "fixed_rate": 0.00427
+  },
+  "sentences": {
+    "n": 245,
+    "tp": 153,
+    "fp": 140,
+    "fn": 2104,
+    "exact": 12,
+    "changed": 131,
+    "errors": 234,
+    "fixed": 1,
+    "flagged": 131,
+    "mixed": 8,
+    "clean": 3,
+    "clean_changed": 0,
+    "precision": 0.52218,
+    "recall": 0.06779,
+    "f05": 0.2231,
+    "false_alarm": 0.0,
+    "fixed_rate": 0.00427
+  },
+  "different_outputs": 1
+}

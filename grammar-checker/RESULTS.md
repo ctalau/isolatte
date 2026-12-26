@@ -1,55 +1,108 @@
-# What the checker catches
+# How well do English grammar checkers work?
 
-Measured 26 December 2026 on Linux x86-64, AMD EPYC 9V74, a four-CPU quota and 16 GiB RAM. Python 3.12.14, ONNX Runtime 1.32.0, batch size one and two inference threads for the local neural engines. The only GPU job was the CoEdIT comparison.
+Measured on 26 December 2026. **We can compare several engines directly. Parity with the current Word, Google Docs and Grammarly editors remains an open question.** Those products have published evaluations, but we have no output from those builds on these same inputs. The [2026 research review](CURRENT.md) keeps those results separate.
 
-**Recommendation.** Keep Desktop as the default. It produced 22 changes on 1,249 clean web sentences and handled ordinary agreement, spelling and number errors well in short examples. For personal, non-commercial review of technical writing, the two-model Review mode found nine more exact fixes in the 50-error holdout. It also changed 115 clean web sentences. A product that offers both behaviors should make deeper proofreading an explicit action.
+[All scores and intervals](TABLES.md) · [100 examples with actual suggestions](EXAMPLES.md) · [Reproduction](bench/README.md) · [Versions, papers and licenses](RESEARCH.md)
 
-## Evidence
+The shared website sample shows why coverage and interruption rate need separate columns. Green counts exact repairs where the two annotators agree. Orange counts changes to sentences they both left alone. Some changes are helpful. Both bars use the same percentage scale.
 
-The first four datasets total 4,179 inputs. An additional [technical holdout](results/technical.json) adds 100 and was run locally. Writer was used during development. Treat it as a diagnostic, particularly for repetition and spelling. Both short tests are original, deliberately balanced examples. CWEB is sampled natural web writing, CoNLL-2014 is learner essays and JFLEG contains fluency rewrites. The three public benchmark sets were used for evaluation, with separate development data for selecting the RoBERTa gate. Upstream models may have seen benchmark-related data. [Dataset documentation](bench/data/README.md)
+![Paired comparison of agreed repairs and interventions in the common 2,000-sentence CWEB sample](results/cweb.svg)
 
-Each pair below shows **errors fixed exactly / clean sentences changed**. Lower is better for the second count and for the CWEB alarm rate. Writer has 60 errors and 60 controls. Technical has 50 of each. CWEB alarms use only the 1,249 unanimously unchanged rows. The CWEB and JFLEG F0.5 columns use the local exact token-edit measure. The last three columns use the original CoNLL noalt annotations and a pinned port of the M² scorer. Precision, recall and F0.5 are on a 0–100 scale.
+## Which benchmarks are standard?
 
-| System | Writer | Technical | CWEB alarms | CWEB F0.5 | JFLEG F0.5 | CoNLL P | CoNLL R | CoNLL F0.5 |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| [Desktop](results/desktop.json) | 48 / 0 | 31 / 1 | 1.76% | 25.4 | 46.9 | 61.6 | 9.5 | [29.35](results/desktop-m2.json) |
-| [Research¹](results/research.json) | 42 / 0 | 34 / 1 | 8.81% | 33.5 | 60.0 | 72.7 | 32.6 | [58.35](results/research-m2.json) |
-| [Review¹](results/review.json) | 53 / 0 | 40 / 1 | 9.21% | 35.3 | 59.3 | 69.4 | 33.4 | [57.07](results/review-m2.json) |
-| [Proofbird INT8](results/pb.json) | 40 / 1 | 24 / 0 | 0.40% | 26.5 | 35.9 | 69.7 | 5.6 | [21.26](results/pb-m2.json) |
-| [OGrammar INT8](results/og.json) | 28 / 2 | 25 / 0 | 0.48% | 22.8 | 26.8 | 67.0 | 3.4 | [14.13](results/og-m2.json) |
-| [Kotoshu CC](results/kotoshu.json) | 20 / 4 | 11 / 11 | 27.70% | 11.9 | 45.1 | 50.6 | 19.5 | [38.37](results/kotoshu-m2.json) |
-| [Harper](results/harper.json) | 27 / 4 | 18 / 15 | 27.94% | 6.5 | 41.7 | 45.6 | 8.0 | [23.43](results/harper-m2.json) |
-| [LanguageTool 6.8](results/languagetool.json) | 37 / 1 | 29 / 7 | 15.85% | 15.6 | 50.0 | 52.0 | 11.6 | [30.68](results/languagetool-m2.json) |
-| [RoBERTa INT8¹](results/roberta.json) | 44 / 3 | 37 / 3 | 20.74% | 27.1 | 55.2 | 60.7 | 52.3 | [58.80](results/roberta-m2.json) |
-| [CoEdIT-large¹](results/coedit.json) | 52 / 5 | – / – | 29.54% | 24.1 | 60.1 | 58.7 | 46.2 | [55.70](results/coedit-m2.json) |
-| [Unchanged](results/noop.json) | 0 / 0 | – / – | 0.00% | 0.0 | 0.0 | 100.0 | 0.0 | [0.00](results/noop-m2.json) |
+| Test | What another team could compare | Limits |
+|---|---|---|
+| CoNLL-2014 test, 1,312 sentences | Minimal essay corrections with M² F0.5. [Grammarly’s research code](https://github.com/grammarly/pillars-of-gec#evaluation) uses this dataset and scorer. | We use both original **noalt** annotations, a pinned Python 3 port and recovered token boundaries. Published scores on subsets or alternate references answer a different question. |
+| JFLEG test, 747 sentences | Fluency with the authors’ GLEU script, 500 iterations and four references. [BEA 2026](https://aclanthology.org/2026.bea-1.60/) also reports GLEU. | A minimal repair can miss rewrites. The original source scores 40.47 here. The historical 40.54 reflects a different random sampler. |
+| CWEB test, 6,845 sentences | ERRANT span detection and span correction on real websites. The full table gives combined F0.5, the [original paper’s](https://aclanthology.org/2020.emnlp-main.680/) mean across separate annotators, and generic and sponsored breakdowns. | All correction engines share a fixed 2,000-sentence sample. Nine configurations also cover the entire test. Compare like splits and scorer versions. |
+| BEA-2019 test | A common W&I+LOCNESS benchmark with ERRANT. | Blind gold. We did not submit to [Codabench](https://www.codabench.org/competitions/10960/). No BEA test result is claimed here. |
+| Technical, 100 original sentences | 50 exact corrections, 50 correct controls, each case visible in [the examples](EXAMPLES.md). | The checker was frozen before evaluation. These short authored examples intentionally oversample mistakes. |
+| Writer, 120 original sentences | Narrow checks including agreement, spelling, repetition and acronyms. | Used during development. Treat this as a diagnostic only. |
 
-¹ Includes non-commercial weights. The ZIP only contains Desktop. The CoEdIT GPU job finished before the technical holdout was evaluated. Its row is a model comparison and does not measure the Grammarly product. M² assigns precision 100 to the empty prediction set by convention.
+We feed ordinary prose to each engine. For actionable suggestions we apply the top replacement at each non-overlapping location once. Full-text models supply their output directly. This tests the proposed repair a user could accept. It misses underlines without a replacement. **Detection** in the ERRANT tables means an exact source span recovered from that output. **Correction** also needs the right replacement. F0.5 favors precision over recall. A valid edit outside the references can lower precision. [Scoring details and independent CLI checks](bench/SCORING.md)
 
-### Where quality comes from
+## What ran
 
-* **Proofbird and rules.** We quantized the December 2026 Proofbird 2.5.2 weights locally. With a one-pass decoder the tagger alone corrected 24 of 50 technical errors. The Desktop combination reached 31, with one additional false alarm. Filtering Harper proved important. Its unrestricted top suggestions changed 15 of 50 clean technical sentences. On 1,000 CWEB-G development rows, only 8 of 311 Harper SpellCheck proposals matched annotated edits with our strict tokenizer. We restricted candidate shape, case and edit distance, and excluded many style rules. The guards cost recall on proper names and uncommon misspellings.
-* **Broader coverage.** The 5,001-label RoBERTa control uses up to five passes and no confidence threshold. The one-pass Research version adds rule filtering and a 0.75 edit threshold. We evaluated eight cutoffs on 1,000 CWEB-G development sentences and all 754 JFLEG development sentences. At 0.75 the single-pass model alone reached local F0.5 of 41.1 and 57.3 respectively. A stricter 0.90 reduced clean web changes from 6.8% to 2.0% on development data, while JFLEG F0.5 fell to 49.9. [Threshold sweep](results/calibration.json)
-* **Combining models.** Review keeps nearby changes from competing. It had the best technical results and CWEB edit F0.5 in this run. The raw RoBERTa control retained the best M² score and highest essay recall. There is no single winner across writing types.
-* **Misses.** Desktop fixed only two of five examples in each of prepositions, verb form and tense in the technical holdout. On all CoNLL essays it recalled just 9.5% of annotated edits under M². Even Review only reached 33.4% recall. Both versions can flag quoted examples and propose alternate valid phrasings. For example, an intentional typo inside quotation marks can still be underlined. Review changes individually. Five cases per error class cannot establish reliable population rates.
+| Engine | What the name means in this experiment |
+|---|---|
+| LibreOffice 26.8.4.1 | The Document Foundation's Linux build, fresh en-US profile. We invoked the real Hunspell and Lightproof services through UNO. Token boundaries and suggestion application belong to the harness. **LanguageTool was disabled by default.** LibreOffice can [connect to a LanguageTool server](https://help.libreoffice.org/latest/en-US/text/shared/optionen/languagetools.html). [Verified settings](baselines/OFFICE.md) |
+| Hunspell 1.7.2 | Native spelling API with LibreOffice’s byte-identical US dictionary. It sees individual words and misses grammatical errors involving correctly spelled words. |
+| Hunspell + LT 6.8 | Controlled combination. Hunspell replaces the Morfologik dictionary rule while LanguageTool retains its contextual checks. This measures a switch of dictionaries. |
+| LanguageTool 6.8 and Dec 25 | Local open-source Java checker with its own dictionary. Both builds use default US rules without external n-grams or Premium. Dec 25 is the official [6.9-SNAPSHOT](bench/EXPERIMENTS.md) dated 25 December 2026. |
+| Harper 2.13 | [Automattic’s Rust checker](https://github.com/Automattic/harper), available as an [extension for Zed and VS Code](https://writewithharper.com/docs/integrations) and through a language server in Neovim. Default US rules through harper-py 0.2.0. |
+| Google MediaPipe 200M | November 2026 [Text Proofreader](CURRENT.md#reproducing-google-mediapipe-text-proofreader), MediaPipe 1.5.0. A 117.6 MB mixed INT4/INT8 on-device model on CPU. It can change style. Google Docs’ deployed weights are unknown. |
+| GPT-6 Luna | Commercial OpenAI model via OpenRouter. One minimally invasive proofreading instruction, reasoning off, no demonstrations. [Prompt and cost](results/luna-usage.json) |
+| Proofbird, OGrammar | Quantized BERT edit taggers. December Proofbird 2.5.2 uses a 0.75 threshold. November OGrammar 1.0 uses 0.70. Each uses one pass and local decoding guards, so the numbers apply to these wrappers. |
+| Kotoshu CC | October grammar-en-cc v0.2.0, local decoder, four iterations and a 0.5 threshold. |
+| RoBERTa INT8 | A research control with 5,001 edit labels, up to five passes and no confidence threshold. The weights restrict commercial use. |
+| CoEdIT-large | Grammarly’s 770M research model, BF16 on a Community GPU. It predates the technical run and carries non-commercial terms. It provides no measurement of the Grammarly app. |
+| Isolatte Desktop, Research, Review | Desktop combines Proofbird, filtered Harper and local rules. Research uses one RoBERTa pass at 0.75 plus filtering. Review runs both, giving priority to nearby Desktop edits. Research and Review use non-commercial weights. |
+| Leave unchanged | A no-change control. Empty predictions receive precision 100 by convention and recall zero. |
 
-### Typing cost
+## Results for editors
 
-We measured persistent local processes separately from the concurrent throughput experiments. The test replays 499 individual character additions with a 30-line document already checked. It sends the entire growing text and reads the whole JSON result at each step. The warm writer column covers 120 complete short sentences. Peak memory is the maximum child-process resident set. The executable measurement uses the extracted ZIP.
+The [complete tables](TABLES.md) cover all 17 correction configurations including the no-change control. Below, **web** means all 6,845 CWEB test sentences, scored against combined references. **Changed** counts edits to 4,335 sentences both annotators left alone. **Agreed** counts exact repairs among 803 edits where both gave the same span, correction and category. The technical columns show exact repairs and changed controls, out of 50 each. GLEU and F0.5 use a 0–100 scale.
 
-| Worker | First reply | Writer p95 | Typing median | Typing p95 | Typing p99 | Peak RAM |
-|---|---:|---:|---:|---:|---:|---:|
-| [desktop](results/desktop-latency.json) | 2.05 s | 21.7 ms | 13.9 ms | 19.9 ms | 28.4 ms | 387 MiB |
-| [research](results/research-latency.json) | 1.52 s | 32.3 ms | 17.3 ms | 30.5 ms | 46.7 ms | 410 MiB |
-| [review](results/review-latency.json) | 3.44 s | 52.5 ms | 29.5 ms | 51.4 ms | 60.2 ms | 574 MiB |
-| [linux](results/linux-latency.json) | 1.12 s | 18.0 ms | 13.9 ms | 24.5 ms | 50.1 ms | 393 MiB |
+| Engine | M² F0.5 | GLEU | Web F0.5 | Agreed | Changed | Tech fixed | Tech changed |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| LibreOffice 26.8 | 17.69 | 47.69 | 3.40 | 57 | 1137 | 6 | 21 |
+| Hunspell 1.7.2 | 18.16 | 47.55 | 2.97 | 47 | 1073 | 4 | 20 |
+| Hunspell + LT 6.8 | 28.62 | 50.93 | 10.08 | 180 | 1209 | 25 | 20 |
+| LanguageTool 6.8 | 30.68 | 51.15 | 16.68 | 182 | 696 | 29 | 7 |
+| LanguageTool Dec 25 | 30.64 | 51.15 | 16.58 | 183 | 697 | 29 | 7 |
+| Harper 2.13 | 23.43 | 48.96 | – | – | – | 18 | 15 |
+| Google MediaPipe | 53.19 | 58.37 | – | – | – | 41 | 8 |
+| GPT-6 Luna | 58.90 | 64.54 | 32.26 | 522 | 1172 | 49 | 0 |
+| Isolatte Desktop | 29.35 | 48.56 | 24.81 | 86 | 99 | 31 | 1 |
+| Isolatte Review | 57.07 | 55.62 | 34.48 | 229 | 424 | 40 | 1 |
+| Isolatte Research | 58.35 | 54.75 | – | – | – | 34 | 1 |
 
-This measures computation and IPC. The Tk editor adds a 75 ms debounce and polls for completion every 25 ms. It delays an incomplete last word for about 600 ms. Pasting an entire document is a different workload. For example, the source Desktop process took 441 ms to check 30 lines from scratch. Very long sentences and UI layout can be slower. The [full procedure](bench/README.md) explains why per-corpus timings should not be used to rank tail latency across engines.
+Dashes indicate engines tested only on the common [2,000-sentence web sample](TABLES.md#common-cweb-sample). The [appendix](TABLES.md#full-cweb-test) also reports mean per-annotator F0.5 for comparison with the main CWEB paper.
 
-The [CoEdIT-large comparison](results/coedit-gpu.json) took 186 ms median and 262 ms p95 on the 120 short sentences, excluding network overhead. Batching the 4,179 inputs took 101 seconds. One RunPod Community RTX A4500 at $0.19/hour was terminated and verified absent after 342 seconds. Estimated compute cost was about $0.018.
+Four differences matter for an editor.
 
-## Can this match Word or Google Docs?
+* **A higher score can hide missed edits.** On the full web test, Review scored 34.48 versus Luna's 32.26. F0.5 rewards Review's higher precision (34.87 versus 28.72). Luna had almost twice the recall (63.64 versus 33.00), recovered 522 agreed edits to Review's 229, and changed 1,172 sentences both annotators left alone to Review's 424. Review also depends on non-commercial weights.
+* **Precision versus coverage.** On CWEB, Desktop achieved 36.23 precision and 10.97 recall. LanguageTool's December build reached 15.65 and 21.74. Desktop fixed 8 of 15 agreed verb agreement errors and 14 of 39 spelling errors, but none of 297 agreed punctuation edits. The December build fixed 3, 30 and 29 respectively. Luna fixed 12 of 15, 31 of 39 and 170 of 297. The agreement count is too small to rank systems.
+* **Different mistakes.** Desktop and LanguageTool 6.8 both fixed 18 technical errors. Desktop alone fixed 13 and LanguageTool alone fixed 11. Neither fixed the remaining eight. The apparent two-fix lead hides this disagreement. For example, [“was wrote”](EXAMPLES.md#tech-005) went to LanguageTool and [“depends of”](EXAMPLES.md#tech-037) went to Desktop. Luna’s only technical near miss was [a curly apostrophe](EXAMPLES.md#tech-099). A post-hoc check normalizing only apostrophes gives Luna 50/50.
+* **Technical names.** In [the LLM case](EXAMPLES.md#tech-034), LibreOffice and the hybrid fixed the duplicated word and also replaced “LLM” with “LL”. Teaching the hybrid ChatGPT, slop and LLM increased its total exact repairs from 25 to 27 and reduced changes to controls from 20 to 19. Another unknown acronym, DITA, still caused a change. Only four technical inputs contain these terms. [Dictionary test](results/vocabulary.json)
 
-Low-latency, offline suggestions are viable. Current product parity remains unverified. A [published comparison](RESEARCH.md) used 400 CoNLL examples and November 2021 product builds with a different preprocessing and acceptance protocol. Comparing those numbers directly to this run would be misleading. A low aggregate false-alarm rate can also conceal a major cost to a particular writer. Review's 115 changes on clean web sentences deserve investigation before expanding its role.
+### How often is a change harmful?
 
-For a new iteration, collect licensed edits for omitted articles, prepositions, tense and complements, with clean examples of the same constructions. Hold out entire documents. Train a small candidate scorer or additional insertion head, then require improved recall at a fixed clean-text alarm rate and measured typing budget. The [blinded export and import workflow](bench/README.md#current-product-comparison) supports a matched product evaluation with explicit product versions and settings.
+On real text, two reviewers can leave a genuine error untouched. They can also accept different punctuation and spelling conventions. We rechecked 20 changed examples per system on the common sample, hiding the engine names. One AI reviewer judged 91 distinct pairs. Of Luna's 20, the reviewer judged 14 optional, three useful repairs, three unclear and none clearly harmful. For Desktop, 11 of 20 appeared harmful. For LibreOffice, 18 of 20 appeared harmful, often involving names or acronyms.
+
+These fractions apply only to sampled **changes**. An engine that rarely intervenes has fewer opportunities to cause damage. The sample is small, and a single AI reviewer can be biased. No human panel has independently validated these labels. Treat them as examples of failure modes. [Audit design](bench/EXPERIMENTS.md#audit-of-changes-to-unedited-inputs) · [Counts](TABLES.md#qualitative-review-of-changes)
+
+## Decision models
+
+A typed decision model answers a supplied question. Here every model saw the same source sentence and two possible judgments. A yes probability of at least 0.5 flags the sentence. No candidate, correction, ID or reference is shown to the model. This measures whether the text needs attention. The test does not locate the problem or produce the replacement.
+
+| Model | Tech flagged / 50 | Controls / 50 | Web flagged / 279 | Unedited / 1,249 | Web balanced accuracy | Web AUROC |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| TypeSafe Jev 1.16 | 48 | 0 | 172 | 93 | 77.10 | 86.47 |
+| Kev 1.0 4B | 26 | 0 | 54 | 13 | 59.16 | 75.96 |
+| Kev 1.0 0.8B | 1 | 0 | 0 | 3 | 49.88 | 56.38 |
+| Bekko System One v0 17M | 3 | 4 | 22 | 71 | 51.10 | 53.41 |
+
+With the same question and threshold, Jev flagged 48 technical errors, Kev 4B flagged 26 and Kev 0.8B flagged one. All three left the 50 technical controls alone. That pattern changed on real websites, where Jev flagged 93 sentences that both annotators left alone.
+
+The web sample omits 472 mixed judgments from binary scores. Balanced accuracy averages sensitivity and specificity. AUROC measures how well probabilities rank the two classes across thresholds. Both use a 0–100 scale. On the same inputs, Luna changed 235 of 279 unanimously edited sentences and 321 of 1,249 unchanged ones. A string change can be at the wrong location.
+
+[Jev](bench/JEV.md) charged USD 0.030884 for 4,279 decisions through OpenRouter at its December introductory rate. HTTP latency was 149 ms median and 229 ms p95 with ten workers. [Kev](bench/KEV.md) ran in batches on a GPU. [Bekko](bench/EXPERIMENTS.md#decision-model) used its 29 MB ONNX export on CPU. [All decision scores](TABLES.md#decision-models)
+
+## GPT-6 Luna per paragraph
+
+**USD 0.00008235 per paragraph on average**, or USD 0.08235 per thousand, with 112 words on average. For 245 real paragraphs across 50 CoNLL essays, provider charges totaled USD 0.0201752. There were 44,447 input tokens including repeated instructions and 31,461 output tokens. The cost p95 was USD 0.0001564. HTTP round trips were **1.055 seconds median and 1.863 seconds p95** with one request at a time. This is slow for per-keystroke feedback.
+
+Sending the same text as 1,305 separate sentences cost USD 0.0282516. Whole paragraphs were 28.59% cheaper. The joined sentence predictions scored 43.98 versus 42.11 for whole paragraphs on the same local token-edit F0.5. Whole paragraphs had higher recall and lower precision. This is an internal comparison of context, separate from the M² leaderboard metric. [Length bands and timings](TABLES.md#gpt-6-luna-cost) · [Protocol](bench/EXPERIMENTS.md#paragraph-pairs)
+
+## Latency and cost
+
+The [isolated CPU run](TABLES.md#local-latency) used one engine at a time on the same AMD EPYC 9V74 host with four CPU equivalents and 16 GiB RAM. On 100 complete short technical sentences, warm p95 was 24.8 ms for the December LanguageTool snapshot, 29.1 ms for Desktop, 60.3 ms for Review and 280.5 ms for MediaPipe. The packaged Desktop worker measured 24.5 ms p95 on a separate [499-keystroke replay](results/linux-latency.json) before the UI delay. The editor adds a 75 ms debounce and waits on incomplete final words. User-visible time also includes layout and rendering.
+
+**Estimated external spend across both benchmark rounds was about USD 0.30.** OpenRouter reported USD 0.2129574 for [9,369 Luna calls](results/luna-usage.json) plus USD 0.0000112 for a separate probe and USD 0.030884217 for [4,279 Jev decisions](results/jev-usage.json). Community GPU time adds roughly USD 0.051 at advertised hourly rates, including startup and teardown. CoEdIT used an RTX A4500 for 342 seconds at USD 0.19/hour. [The two Kev attempts](bench/KEV.md#run-record) include a failed CUDA startup. All three pods were terminated and verified absent. This is a prorated estimate, subject to billing granularity and storage charges.
+
+## What the evidence supports
+
+Low latency on CPU is feasible. A generally dependable automatic repair still needs stronger coverage on natural prose. The [Microsoft Zero-COGS article](https://www.microsoft.com/en-us/research/blog/achieving-zero-cogs-with-microsoft-editor-neural-grammar-checker/) describes the path to on-device inference, including example targets of 100 ms and 50 MB RAM. It supplies no contemporary Word result for the tests above.
+
+For a commercial parity claim, the missing measurement is a blinded comparison on the same fresh, licensed documents in the actual products. Collect both underlines and proposed fixes, lock locale and dictionary settings, then independently adjudicate plausible alternatives and changes to meaning. The [import workflow](bench/README.md#current-product-comparison) supports that comparison. This benchmark update leaves the checker and editor unchanged.

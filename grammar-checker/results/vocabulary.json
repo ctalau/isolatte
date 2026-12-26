@@ -1,0 +1,260 @@
+{
+  "data_sha256": "a28d89b2bc98d0bed728a82dbd933daa4bc54c2950ee10cf0e7865520b49e0ce",
+  "vocabulary": [
+    "ChatGPT",
+    "slop",
+    "LLM"
+  ],
+  "occurrences": {
+    "ChatGPT": 2,
+    "LLM": 2,
+    "slop": 1
+  },
+  "engines": {
+    "hunspell": {
+      "before": {
+        "all": {
+          "clean": 50,
+          "clean_changed": 20,
+          "errors": 50,
+          "fixed_exactly": 4
+        },
+        "with_terms": {
+          "clean": 2,
+          "clean_changed": 2,
+          "errors": 2,
+          "fixed_exactly": 0
+        }
+      },
+      "after": {
+        "all": {
+          "clean": 50,
+          "clean_changed": 19,
+          "errors": 50,
+          "fixed_exactly": 5
+        },
+        "with_terms": {
+          "clean": 2,
+          "clean_changed": 1,
+          "errors": 2,
+          "fixed_exactly": 1
+        }
+      },
+      "changed_without_terms": [],
+      "predictions": {
+        "tech-008": {
+          "before": "Does Chatting recognize the acronym DICTA without an example?",
+          "after": "Does ChatGPT recognize the acronym DICTA without an example?"
+        },
+        "tech-034": {
+          "before": "This release fixes a race condition in the the LL worker.",
+          "after": "This release fixes a race condition in the the LLM worker."
+        },
+        "tech-075": {
+          "before": "Chatting generated a plausible but inaccurate summary of the patch.",
+          "after": "ChatGPT generated a plausible but inaccurate summary of the patch."
+        },
+        "tech-092": {
+          "before": "An LL can produce fluent slop even when the prompt is clear.",
+          "after": "An LLM can produce fluent slop even when the prompt is clear."
+        }
+      }
+    },
+    "hunspell-lt": {
+      "before": {
+        "all": {
+          "clean": 50,
+          "clean_changed": 20,
+          "errors": 50,
+          "fixed_exactly": 25
+        },
+        "with_terms": {
+          "clean": 2,
+          "clean_changed": 2,
+          "errors": 2,
+          "fixed_exactly": 0
+        }
+      },
+      "after": {
+        "all": {
+          "clean": 50,
+          "clean_changed": 19,
+          "errors": 50,
+          "fixed_exactly": 27
+        },
+        "with_terms": {
+          "clean": 2,
+          "clean_changed": 1,
+          "errors": 2,
+          "fixed_exactly": 2
+        }
+      },
+      "changed_without_terms": [],
+      "predictions": {
+        "tech-008": {
+          "before": "Does Chatting recognize the acronym DICTA without an example?",
+          "after": "Does ChatGPT recognize the acronym DICTA without an example?"
+        },
+        "tech-034": {
+          "before": "This release fixes a race condition in the LL worker.",
+          "after": "This release fixes a race condition in the LLM worker."
+        },
+        "tech-075": {
+          "before": "Chatting generated a plausible but inaccurate summary of the patch.",
+          "after": "ChatGPT generated a plausible but inaccurate summary of the patch."
+        },
+        "tech-092": {
+          "before": "An LL can produce fluent slop even when the prompt is clear.",
+          "after": "An LLM can produce fluent slop even when the prompt is clear."
+        }
+      }
+    },
+    "languagetool": {
+      "before": {
+        "all": {
+          "clean": 50,
+          "clean_changed": 7,
+          "errors": 50,
+          "fixed_exactly": 29
+        },
+        "with_terms": {
+          "clean": 2,
+          "clean_changed": 1,
+          "errors": 2,
+          "fixed_exactly": 2
+        }
+      },
+      "after": {
+        "all": {
+          "clean": 50,
+          "clean_changed": 7,
+          "errors": 50,
+          "fixed_exactly": 29
+        },
+        "with_terms": {
+          "clean": 2,
+          "clean_changed": 1,
+          "errors": 2,
+          "fixed_exactly": 2
+        }
+      },
+      "changed_without_terms": [],
+      "predictions": {
+        "tech-008": {
+          "before": "Does ChatGPT recognize the acronym DATA without an example?",
+          "after": "Does ChatGPT recognize the acronym DATA without an example?"
+        },
+        "tech-034": {
+          "before": "This release fixes a race condition in the LLM worker.",
+          "after": "This release fixes a race condition in the LLM worker."
+        },
+        "tech-075": {
+          "before": "ChatGPT generated a plausible but inaccurate summary of the patch.",
+          "after": "ChatGPT generated a plausible but inaccurate summary of the patch."
+        },
+        "tech-092": {
+          "before": "An LLM can produce fluent slop even when the prompt is clear.",
+          "after": "An LLM can produce fluent slop even when the prompt is clear."
+        }
+      }
+    },
+    "harper": {
+      "before": {
+        "all": {
+          "clean": 50,
+          "clean_changed": 15,
+          "errors": 50,
+          "fixed_exactly": 18
+        },
+        "with_terms": {
+          "clean": 2,
+          "clean_changed": 1,
+          "errors": 2,
+          "fixed_exactly": 2
+        }
+      },
+      "after": {
+        "all": {
+          "clean": 50,
+          "clean_changed": 15,
+          "errors": 50,
+          "fixed_exactly": 18
+        },
+        "with_terms": {
+          "clean": 2,
+          "clean_changed": 1,
+          "errors": 2,
+          "fixed_exactly": 2
+        }
+      },
+      "changed_without_terms": [],
+      "predictions": {
+        "tech-008": {
+          "before": "Does ChatGPT recognize the acronym Data without an example?",
+          "after": "Does ChatGPT recognize the acronym Data without an example?"
+        },
+        "tech-034": {
+          "before": "This release fixes a race condition in the LLM worker.",
+          "after": "This release fixes a race condition in the LLM worker."
+        },
+        "tech-075": {
+          "before": "ChatGPT generated a plausible but inaccurate summary of the patch.",
+          "after": "ChatGPT generated a plausible but inaccurate summary of the patch."
+        },
+        "tech-092": {
+          "before": "An LLM can produce fluent slop even when the prompt is clear.",
+          "after": "An LLM can produce fluent slop even when the prompt is clear."
+        }
+      }
+    },
+    "desktop": {
+      "before": {
+        "all": {
+          "clean": 50,
+          "clean_changed": 1,
+          "errors": 50,
+          "fixed_exactly": 31
+        },
+        "with_terms": {
+          "clean": 2,
+          "clean_changed": 0,
+          "errors": 2,
+          "fixed_exactly": 2
+        }
+      },
+      "after": {
+        "all": {
+          "clean": 50,
+          "clean_changed": 1,
+          "errors": 50,
+          "fixed_exactly": 31
+        },
+        "with_terms": {
+          "clean": 2,
+          "clean_changed": 0,
+          "errors": 2,
+          "fixed_exactly": 2
+        }
+      },
+      "changed_without_terms": [],
+      "predictions": {
+        "tech-008": {
+          "before": "Does ChatGPT recognize the acronym DITA without an example?",
+          "after": "Does ChatGPT recognize the acronym DITA without an example?"
+        },
+        "tech-034": {
+          "before": "This release fixes a race condition in the LLM worker.",
+          "after": "This release fixes a race condition in the LLM worker."
+        },
+        "tech-075": {
+          "before": "ChatGPT generated a plausible but inaccurate summary of the patch.",
+          "after": "ChatGPT generated a plausible but inaccurate summary of the patch."
+        },
+        "tech-092": {
+          "before": "An LLM can produce fluent slop even when the prompt is clear.",
+          "after": "An LLM can produce fluent slop even when the prompt is clear."
+        }
+      }
+    }
+  }
+}

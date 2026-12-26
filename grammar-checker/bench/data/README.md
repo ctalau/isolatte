@@ -12,7 +12,7 @@ python -m bench.m2 noop
 
 The fetcher checks the release archive and the final JSONL checksums. It caches
 downloads under `bench/data/cache/`. Remove a failed download there to retry.
-Only the original writer and technical cases belong in version control. Keep the downloaded
+The original writer and technical examples can be distributed with this project. Keep the downloaded
 corpora, prediction text and scorer out of the desktop distribution.
 
 | Set | Sentences | References each | All unchanged | Mixed | All edited |
@@ -25,7 +25,7 @@ corpora, prediction text and scorer out of the desktop distribution.
 Each row supplies a stable `id`, source `text`, list of corrected strings `refs`
 and a `category`. Mixed means at least one annotator changed the source and at
 least one kept it. All edited means each annotator changed something, even if
-their corrections differ. Report false alarms on unanimously unchanged rows.
+their corrections differ. Report change rates on unanimously unchanged rows.
 Annotations can miss errors or reject valid alternatives. Keep scores separate
 by corpus since the frequency and kinds of errors vary greatly. These are
 evaluation data. The writer set also informed rule development and should be treated as diagnostic.
@@ -38,7 +38,9 @@ fix suppressed a native logging call that interfered with JSON Lines, and
 editor boundary handling was hardened. The holdout is small and deliberately
 balanced. It is not representative of the real frequency of errors.
 `python -m bench.technical` runs the local engines and writes
-`results/technical.json`. These cases were never sent to the GPU.
+`results/technical.json`. CoEdIT has no technical run. The later decision and hosted-service evaluations used the source strings only.
+
+The [full CWEB extension](../SCORING.md#complete-cweb) uses all 6,845 website sentences, including the 2,000 listed above. Of these, 4,335 were untouched by both annotators. The [paragraph study](../EXPERIMENTS.md#paragraph-pairs) reuses the CoNLL essay material. The [audit labels](audit.json) contain hashes and single-reviewer judgments, without source or prediction text.
 
 ## What each set measures
 

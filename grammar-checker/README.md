@@ -2,9 +2,13 @@
 
 An offline editor and a local checking API for English. The editor underlines an issue and offers an exact replacement. You can accept it, keep writing or teach the checker a term. The software runs on CPU. After setup, typing sends no text to a service.
 
-**Use desktop mode for live suggestions.** On a separate 100-sentence technical writing sample it fixed 31 of 50 errors and changed one of 50 clean sentences. On real web prose it changed 22 of 1,249 sentences both annotators left alone. Its biggest weakness is recall, particularly omissions and tense errors. The optional two-model review mode fixed 40 of those 50 technical errors, at the cost of more false alarms on web prose, higher latency and a non-commercial model restriction.
+## Benchmark first
 
-The [benchmark report](RESULTS.md) covers 4,279 examples, seven existing systems, three local configurations and a no-change control. [Research notes](RESEARCH.md) cover the papers, repositories and license evidence reviewed through 26 December 2026. **Parity with current Word, Google Docs or Grammarly has not been demonstrated.**
+[Results and engine descriptions](RESULTS.md) · [All measured scores](TABLES.md) · [100 technical examples with each engine’s outputs](EXAMPLES.md) · [2026 research and commercial products](CURRENT.md)
+
+The comparison includes the English services shipped in LibreOffice, two LanguageTool releases, Hunspell with and without LanguageTool, Harper, Google MediaPipe, GPT-6 Luna and local models. We measured typed decision models separately. The public tests use CoNLL-2014 M², JFLEG GLEU and CWEB ERRANT. The [protocol](bench/README.md) distinguishes official test sets, the common website sample, the complete website test, and two original diagnostic sets.
+
+**The main limitation is missed edits.** On all 6,845 CWEB test sentences Desktop recovered 86 of 803 edits both reviewers specified identically. LanguageTool's December snapshot recovered 183 and Luna recovered 522. Among the 4,335 sentences both reviewers left alone, the three systems changed 99, 697 and 1,172 respectively. A change can be a valid suggestion or an unwanted intervention. Current Word, Google Docs and Grammarly have no matched product run here.
 
 ## Try it
 
@@ -86,4 +90,4 @@ python -m bench.m2 desktop
 python -m bench.typing_speed
 ```
 
-For the complete local research run, install Java 17 or newer and run `bash bench/reproduce.sh`. This includes non-commercial weights and evaluation corpora. Read the [data terms](bench/data/README.md), [baseline details](baselines/README.md) and [research notes](RESEARCH.md) before reuse. Model and corpus downloads are ignored by Git. The script does not rent GPUs. The [GPU run and external comparison protocol](bench/README.md) are separate.
+For the original local research run, install Java 17 or newer and run `bash bench/reproduce.sh`. This includes non-commercial weights and evaluation corpora. Read the [data terms](bench/data/README.md), [baseline details](baselines/README.md) and [research notes](RESEARCH.md) before reuse. Model and corpus downloads are ignored by Git. The script does not rent GPUs. The [expanded benchmark](bench/EXPERIMENTS.md) documents additional setup, isolated scoring environments, and optional paid runs. [Model sources and license notes](RESEARCH.md) cover the included weights and research controls.

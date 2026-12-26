@@ -1,0 +1,82 @@
+{
+  "hunspell": {
+    "n": 100,
+    "load_and_first_ms": 263.189,
+    "output_differences": 0,
+    "p50_ms": 0.038,
+    "p95_ms": 43.802,
+    "p99_ms": 60.404
+  },
+  "lightproof": {
+    "n": 100,
+    "load_and_first_ms": 1989.102,
+    "output_differences": 0,
+    "p50_ms": 4.089,
+    "p95_ms": 46.636,
+    "p99_ms": 79.801
+  },
+  "languagetool": {
+    "n": 100,
+    "load_and_first_ms": 5618.985,
+    "output_differences": 0,
+    "p50_ms": 9.508,
+    "p95_ms": 26.007,
+    "p99_ms": 69.939
+  },
+  "hunspell-lt": {
+    "n": 100,
+    "load_and_first_ms": 4524.947,
+    "output_differences": 0,
+    "p50_ms": 9.519,
+    "p95_ms": 61.678,
+    "p99_ms": 81.976
+  },
+  "lt-dec": {
+    "n": 100,
+    "load_and_first_ms": 6625.637,
+    "output_differences": 0,
+    "p50_ms": 8.733,
+    "p95_ms": 24.848,
+    "p99_ms": 85.694
+  },
+  "harper": {
+    "n": 100,
+    "load_and_first_ms": 1264.063,
+    "output_differences": 0,
+    "p50_ms": 3.054,
+    "p95_ms": 9.289,
+    "p99_ms": 21.447
+  },
+  "desktop": {
+    "n": 100,
+    "load_and_first_ms": 1829.623,
+    "output_differences": 0,
+    "p50_ms": 19.205,
+    "p95_ms": 29.13,
+    "p99_ms": 107.538
+  },
+  "review": {
+    "n": 100,
+    "load_and_first_ms": 2691.006,
+    "output_differences": 0,
+    "p50_ms": 40.801,
+    "p95_ms": 60.287,
+    "p99_ms": 141.075
+  },
+  "research": {
+    "n": 100,
+    "load_and_first_ms": 1519.812,
+    "output_differences": 0,
+    "p50_ms": 28.066,
+    "p95_ms": 43.545,
+    "p99_ms": 154.628
+  },
+  "mediapipe": {
+    "n": 100,
+    "load_and_first_ms": 898.606,
+    "output_differences": 0,
+    "p50_ms": 111.709,
+    "p95_ms": 280.539,
+    "p99_ms": 346.124
+  }
+}
