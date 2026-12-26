@@ -1,0 +1,9 @@
+{
+  "engine": "research",
+  "corpus": "conll14",
+  "n": 1312,
+  "precision": 0.7267,
+  "recall": 0.3263,
+  "f05": 0.5835,
+  "scorer": "Katsumata420/m2scorer_python3/0c889bcdee1142a59d412771b3522d668f29d60a"
+}

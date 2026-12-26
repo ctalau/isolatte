@@ -1,0 +1,120 @@
+{"id": "writer-001", "text": "The report list three exceptions.", "refs": ["The report lists three exceptions."], "category": "agreement"}
+{"id": "writer-002", "text": "The reports list three exceptions.", "refs": ["The reports list three exceptions."], "category": "agreement"}
+{"id": "writer-003", "text": "These changes affects everyone on the team.", "refs": ["These changes affect everyone on the team."], "category": "agreement"}
+{"id": "writer-004", "text": "This change affects everyone on the team.", "refs": ["This change affects everyone on the team."], "category": "agreement"}
+{"id": "writer-005", "text": "Our editor have a dark mode.", "refs": ["Our editor has a dark mode."], "category": "agreement"}
+{"id": "writer-006", "text": "Does our editor have a dark mode?", "refs": ["Does our editor have a dark mode?"], "category": "agreement"}
+{"id": "writer-007", "text": "My coworkers was waiting outside.", "refs": ["My coworkers were waiting outside."], "category": "agreement"}
+{"id": "writer-008", "text": "My coworker was waiting outside.", "refs": ["My coworker was waiting outside."], "category": "agreement"}
+{"id": "writer-009", "text": "ChatGPT generate a summary after each call.", "refs": ["ChatGPT generates a summary after each call."], "category": "agreement"}
+{"id": "writer-010", "text": "Can ChatGPT generate a summary after each call?", "refs": ["Can ChatGPT generate a summary after each call?"], "category": "agreement"}
+{"id": "writer-011", "text": "The list of available templates are empty.", "refs": ["The list of available templates is empty."], "category": "complex-agreement"}
+{"id": "writer-012", "text": "The available templates are empty.", "refs": ["The available templates are empty."], "category": "complex-agreement"}
+{"id": "writer-013", "text": "Each of the three servers need a patch.", "refs": ["Each of the three servers needs a patch."], "category": "complex-agreement"}
+{"id": "writer-014", "text": "All three servers need a patch.", "refs": ["All three servers need a patch."], "category": "complex-agreement"}
+{"id": "writer-015", "text": "The links in that email points to the wrong page.", "refs": ["The links in that email point to the wrong page."], "category": "complex-agreement"}
+{"id": "writer-016", "text": "The link in those emails points to the wrong page.", "refs": ["The link in those emails points to the wrong page."], "category": "complex-agreement"}
+{"id": "writer-017", "text": "One of my colleagues work remotely.", "refs": ["One of my colleagues works remotely."], "category": "complex-agreement"}
+{"id": "writer-018", "text": "Two of my colleagues work remotely.", "refs": ["Two of my colleagues work remotely."], "category": "complex-agreement"}
+{"id": "writer-019", "text": "The number of retries has increased, but the average delay between requests have fallen.", "refs": ["The number of retries has increased, but the average delay between requests has fallen."], "category": "complex-agreement"}
+{"id": "writer-020", "text": "A number of requests have failed since noon.", "refs": ["A number of requests have failed since noon."], "category": "complex-agreement"}
+{"id": "writer-021", "text": "You need an valid token to continue.", "refs": ["You need a valid token to continue."], "category": "articles"}
+{"id": "writer-022", "text": "You need an active token to continue.", "refs": ["You need an active token to continue."], "category": "articles"}
+{"id": "writer-023", "text": "We left a hour before sunrise.", "refs": ["We left an hour before sunrise."], "category": "articles"}
+{"id": "writer-024", "text": "We left a hotel near the airport.", "refs": ["We left a hotel near the airport."], "category": "articles"}
+{"id": "writer-025", "text": "This is a LLM with a small vocabulary.", "refs": ["This is an LLM with a small vocabulary."], "category": "articles"}
+{"id": "writer-026", "text": "This is a large language model.", "refs": ["This is a large language model."], "category": "articles"}
+{"id": "writer-027", "text": "Please enter an unique username.", "refs": ["Please enter a unique username."], "category": "articles"}
+{"id": "writer-028", "text": "Please enter an unusual username.", "refs": ["Please enter an unusual username."], "category": "articles"}
+{"id": "writer-029", "text": "They hired engineer to improve the search tool.", "refs": ["They hired an engineer to improve the search tool."], "category": "articles"}
+{"id": "writer-030", "text": "They hired engineers to improve the search tool.", "refs": ["They hired engineers to improve the search tool."], "category": "articles"}
+{"id": "writer-031", "text": "Did you checked the results?", "refs": ["Did you check the results?"], "category": "verb-form"}
+{"id": "writer-032", "text": "You checked the results, didn't you?", "refs": ["You checked the results, didn't you?"], "category": "verb-form"}
+{"id": "writer-033", "text": "We should of reserved a room.", "refs": ["We should have reserved a room."], "category": "verb-form"}
+{"id": "writer-034", "text": "We should've reserved a room.", "refs": ["We should've reserved a room."], "category": "verb-form"}
+{"id": "writer-035", "text": "The files have been send to the printer.", "refs": ["The files have been sent to the printer."], "category": "verb-form"}
+{"id": "writer-036", "text": "The files have been ready to send for hours.", "refs": ["The files have been ready to send for hours."], "category": "verb-form"}
+{"id": "writer-037", "text": "She can writes the migration guide.", "refs": ["She can write the migration guide."], "category": "verb-form"}
+{"id": "writer-038", "text": "She writes the migration guide each year.", "refs": ["She writes the migration guide each year."], "category": "verb-form"}
+{"id": "writer-039", "text": "I have never saw this warning before.", "refs": ["I have never seen this warning before."], "category": "verb-form"}
+{"id": "writer-040", "text": "I never saw the warning.", "refs": ["I never saw the warning."], "category": "verb-form"}
+{"id": "writer-041", "text": "We look forward to hear from you.", "refs": ["We look forward to hearing from you."], "category": "complements"}
+{"id": "writer-042", "text": "We hope to hear from you.", "refs": ["We hope to hear from you."], "category": "complements"}
+{"id": "writer-043", "text": "Try to avoid pressuring the team by send fewer reminders.", "refs": ["Try to avoid pressuring the team by sending fewer reminders."], "category": "complements"}
+{"id": "writer-044", "text": "Try to send fewer reminders.", "refs": ["Try to send fewer reminders."], "category": "complements"}
+{"id": "writer-045", "text": "She enjoys to read on the train.", "refs": ["She enjoys reading on the train."], "category": "complements"}
+{"id": "writer-046", "text": "She loves to read on the train.", "refs": ["She loves to read on the train."], "category": "complements"}
+{"id": "writer-047", "text": "I decided waiting until Friday.", "refs": ["I decided to wait until Friday."], "category": "complements"}
+{"id": "writer-048", "text": "I considered waiting until Friday.", "refs": ["I considered waiting until Friday."], "category": "complements"}
+{"id": "writer-049", "text": "They made us to repeat the test.", "refs": ["They made us repeat the test."], "category": "complements"}
+{"id": "writer-050", "text": "We were made to repeat the test.", "refs": ["We were made to repeat the test."], "category": "complements"}
+{"id": "writer-051", "text": "The outcome depends of the input format.", "refs": ["The outcome depends on the input format."], "category": "prepositions"}
+{"id": "writer-052", "text": "The outcome depends on the input data.", "refs": ["The outcome depends on the input data."], "category": "prepositions"}
+{"id": "writer-053", "text": "Are you interested on joining the review?", "refs": ["Are you interested in joining the review?"], "category": "prepositions"}
+{"id": "writer-054", "text": "Are you planning on joining the review?", "refs": ["Are you planning on joining the review?"], "category": "prepositions"}
+{"id": "writer-055", "text": "Maya is responsible of the release.", "refs": ["Maya is responsible for the release."], "category": "prepositions"}
+{"id": "writer-056", "text": "Maya is in charge of the release.", "refs": ["Maya is in charge of the release."], "category": "prepositions"}
+{"id": "writer-057", "text": "We discussed about the outage yesterday.", "refs": ["We discussed the outage yesterday."], "category": "prepositions"}
+{"id": "writer-058", "text": "We talked about the outage yesterday.", "refs": ["We talked about the outage yesterday."], "category": "prepositions"}
+{"id": "writer-059", "text": "She apologized of the delay.", "refs": ["She apologized for the delay."], "category": "prepositions"}
+{"id": "writer-060", "text": "She was aware of the delay.", "refs": ["She was aware of the delay."], "category": "prepositions"}
+{"id": "writer-061", "text": "Please send a copy to Alice and I.", "refs": ["Please send a copy to Alice and me."], "category": "pronouns"}
+{"id": "writer-062", "text": "Alice and I sent a copy.", "refs": ["Alice and I sent a copy."], "category": "pronouns"}
+{"id": "writer-063", "text": "Him and I wrote the first draft.", "refs": ["He and I wrote the first draft."], "category": "pronouns"}
+{"id": "writer-064", "text": "The editor thanked him and me.", "refs": ["The editor thanked him and me."], "category": "pronouns"}
+{"id": "writer-065", "text": "This stays between you and I.", "refs": ["This stays between you and me."], "category": "pronouns"}
+{"id": "writer-066", "text": "You and I should keep this private.", "refs": ["You and I should keep this private."], "category": "pronouns"}
+{"id": "writer-067", "text": "We invited she to dinner.", "refs": ["We invited her to dinner."], "category": "pronouns"}
+{"id": "writer-068", "text": "She invited us to dinner.", "refs": ["She invited us to dinner."], "category": "pronouns"}
+{"id": "writer-069", "text": "It's up to they to choose the date.", "refs": ["It's up to them to choose the date."], "category": "pronouns"}
+{"id": "writer-070", "text": "They get to choose the date.", "refs": ["They get to choose the date."], "category": "pronouns"}
+{"id": "writer-071", "text": "Your going to need a bigger screen.", "refs": ["You're going to need a bigger screen."], "category": "confusables"}
+{"id": "writer-072", "text": "Your going-away party starts at six.", "refs": ["Your going-away party starts at six."], "category": "confusables"}
+{"id": "writer-073", "text": "The server lost it's connection.", "refs": ["The server lost its connection."], "category": "confusables"}
+{"id": "writer-074", "text": "It's connected to the server.", "refs": ["It's connected to the server."], "category": "confusables"}
+{"id": "writer-075", "text": "They left there bags in the lobby.", "refs": ["They left their bags in the lobby."], "category": "confusables"}
+{"id": "writer-076", "text": "They left their bags there.", "refs": ["They left their bags there."], "category": "confusables"}
+{"id": "writer-077", "text": "The new limit is higher then the old one.", "refs": ["The new limit is higher than the old one."], "category": "confusables"}
+{"id": "writer-078", "text": "Check the new limit, then save the file.", "refs": ["Check the new limit, then save the file."], "category": "confusables"}
+{"id": "writer-079", "text": "Be careful not to loose the key.", "refs": ["Be careful not to lose the key."], "category": "confusables"}
+{"id": "writer-080", "text": "Be careful with the loose cable.", "refs": ["Be careful with the loose cable."], "category": "confusables"}
+{"id": "writer-081", "text": "She opened two window side by side.", "refs": ["She opened two windows side by side."], "category": "number"}
+{"id": "writer-082", "text": "She opened two window panes.", "refs": ["She opened two window panes."], "category": "number"}
+{"id": "writer-083", "text": "We need more informations about the incident.", "refs": ["We need more information about the incident."], "category": "number"}
+{"id": "writer-084", "text": "We need more details about the incident.", "refs": ["We need more details about the incident."], "category": "number"}
+{"id": "writer-085", "text": "I saved several copy of the file.", "refs": ["I saved several copies of the file."], "category": "number"}
+{"id": "writer-086", "text": "I saved a copy of the file.", "refs": ["I saved a copy of the file."], "category": "number"}
+{"id": "writer-087", "text": "These setting apply to the entire workspace.", "refs": ["These settings apply to the entire workspace."], "category": "number"}
+{"id": "writer-088", "text": "These settings apply only to new users.", "refs": ["These settings apply only to new users."], "category": "number"}
+{"id": "writer-089", "text": "The manager gave us some useful advices.", "refs": ["The manager gave us some useful advice."], "category": "number"}
+{"id": "writer-090", "text": "The manager gave us some useful tips.", "refs": ["The manager gave us some useful tips."], "category": "number"}
+{"id": "writer-091", "text": "Open the the settings panel.", "refs": ["Open the settings panel."], "category": "repetition"}
+{"id": "writer-092", "text": "I didn't know that that setting was enabled.", "refs": ["I didn't know that that setting was enabled."], "category": "repetition"}
+{"id": "writer-093", "text": "We will will send the files tomorrow.", "refs": ["We will send the files tomorrow."], "category": "repetition"}
+{"id": "writer-094", "text": "She had had enough of the noise.", "refs": ["She had had enough of the noise."], "category": "repetition"}
+{"id": "writer-095", "text": "The logs are stored in in a separate folder.", "refs": ["The logs are stored in a separate folder."], "category": "repetition"}
+{"id": "writer-096", "text": "Please log in in a private window.", "refs": ["Please log in in a private window."], "category": "repetition"}
+{"id": "writer-097", "text": "Do you you still need help?", "refs": ["Do you still need help?"], "category": "repetition"}
+{"id": "writer-098", "text": "Do what you can to help.", "refs": ["Do what you can to help."], "category": "repetition"}
+{"id": "writer-099", "text": "Please review the attached attached memo.", "refs": ["Please review the attached memo."], "category": "repetition"}
+{"id": "writer-100", "text": "What it is is a temporary fix.", "refs": ["What it is is a temporary fix."], "category": "repetition"}
+{"id": "writer-101", "text": "Please seperate the two columns.", "refs": ["Please separate the two columns."], "category": "spelling"}
+{"id": "writer-102", "text": "Please separate the two columns with a tab.", "refs": ["Please separate the two columns with a tab."], "category": "spelling"}
+{"id": "writer-103", "text": "I recieved your invitation.", "refs": ["I received your invitation."], "category": "spelling"}
+{"id": "writer-104", "text": "I received your invitation from the organizer.", "refs": ["I received your invitation from the organizer."], "category": "spelling"}
+{"id": "writer-105", "text": "The change is compatable with the old format.", "refs": ["The change is compatible with the old format."], "category": "spelling"}
+{"id": "writer-106", "text": "The change is compatible with ChatGPT.", "refs": ["The change is compatible with ChatGPT."], "category": "spelling"}
+{"id": "writer-107", "text": "We fixed teh display bug.", "refs": ["We fixed the display bug."], "category": "spelling"}
+{"id": "writer-108", "text": "We filtered out the AI slop.", "refs": ["We filtered out the AI slop."], "category": "spelling"}
+{"id": "writer-109", "text": "The LLM needs additonal context.", "refs": ["The LLM needs additional context."], "category": "spelling"}
+{"id": "writer-110", "text": "An LLM needs enough context.", "refs": ["An LLM needs enough context."], "category": "spelling"}
+{"id": "writer-111", "text": "I dont know the answer.", "refs": ["I don't know the answer."], "category": "mechanics"}
+{"id": "writer-112", "text": "I don't know the answer yet.", "refs": ["I don't know the answer yet."], "category": "mechanics"}
+{"id": "writer-113", "text": "The update wont take long.", "refs": ["The update won't take long."], "category": "mechanics"}
+{"id": "writer-114", "text": "The update won't take more than a minute.", "refs": ["The update won't take more than a minute."], "category": "mechanics"}
+{"id": "writer-115", "text": "My flight leaves on monday.", "refs": ["My flight leaves on Monday."], "category": "mechanics"}
+{"id": "writer-116", "text": "My flight leaves on Monday morning.", "refs": ["My flight leaves on Monday morning."], "category": "mechanics"}
+{"id": "writer-117", "text": "Could you send the logs,please?", "refs": ["Could you send the logs, please?"], "category": "mechanics"}
+{"id": "writer-118", "text": "Please send the logs to help@example.org.", "refs": ["Please send the logs to help@example.org."], "category": "mechanics"}
+{"id": "writer-119", "text": "The folder contains Maya's notes and Peters notes.", "refs": ["The folder contains Maya's notes and Peter's notes."], "category": "mechanics"}
+{"id": "writer-120", "text": "The folder contains Maya's notes and Peter's notes from class.", "refs": ["The folder contains Maya's notes and Peter's notes from class."], "category": "mechanics"}

@@ -1,0 +1,28 @@
+{
+  "pb": {
+    "source": "proofbird/gector-bert-en/resolve/2afde13759fb56bdb2b3d72ccd94dc16a2adbe10",
+    "files": {
+      "tokenizer.json": "343989712a36cd8b253efeaf8baf6a08b9d2583f78e395e83832e8ee9f8d8ee1",
+      "config.json": "ddd9e3b56a65c26ee49340ca866585a378f1396823ba6918870668d2e40683ed",
+      "verb-form-vocab.txt": "54cd9ac4cb6357f92e0be88279626e7914d08d2f227ba2b681387081398e34a3",
+      "gector-guards.json": "c8d0adaf60e427b4d9633aa62dd5d32a7776604549b30e4ffa495d41bd5c83a0",
+      "gector-meta.json": "6e39b2179ce36db23f14c7f4c40baa8d5201cc2385278f3effa8602e6d7a2ade",
+      "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "NOTICE": "b1db6f06881c41881f7defbde425122f6c4c29c1eaec33fea7c43bde4170e7a3",
+      "model.onnx": "fe80ee10aa344b9aa3ffd8a11e1c8b7bc5fefca79df0e03d1599629b7cb47af3"
+    }
+  },
+  "og": {
+    "source": "zazzn/og-gector-bert-en/resolve/fbf135d47616fa5063d59b50040d3928aa841646",
+    "files": {
+      "tokenizer.json": "343989712a36cd8b253efeaf8baf6a08b9d2583f78e395e83832e8ee9f8d8ee1",
+      "config.json": "4d9c202b274e63a583bdb0911f36e59efdbe3ac46ac3b6508eb174221f37b9e7",
+      "verb-form-vocab.txt": "5906804ec8a1acd8cbfc2918522bf429ce5edded8bbc46ffc2be861d280d3abf",
+      "gector-guards.json": "317b17386c173e4cf0decbf2ad33623a746e2f757619175063eba35c6652c103",
+      "gector-meta.json": "e8e1882ea6616f4badd3556c74c587894b4e18a3aceea8463ca2e3bddb8c852a",
+      "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "NOTICE": "2dde462e76036ad7e1301b106f4cb3672e65fbdb3d5c0b986ce5b9aa20d34dab",
+      "model.int8.onnx": "6065fc5d6e10f33f485bc43dd59bda892454e4ed7cf9bd6f7e5e50b4e42b4e4f"
+    }
+  }
+}

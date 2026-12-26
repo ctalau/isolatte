@@ -1,0 +1,4 @@
+numpy==2.5.5
+onnxruntime==1.32.0
+tokenizers==0.22.2
+harper-py==0.2.0

@@ -1,0 +1,11 @@
+{
+  "gpu": "NVIDIA RTX A4500",
+  "torch": "2.6.0+cu124",
+  "transformers": "4.51.3",
+  "revision": "5637bcdf9d8d4419f97c8cfea36f7d35c79232b6",
+  "count": 4179,
+  "sample": 120,
+  "p50_ms": 185.5272240936756,
+  "p95_ms": 262.3351141810417,
+  "batch_seconds": 100.79829328507185
+}

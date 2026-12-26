@@ -1,0 +1,4 @@
+-r requirements.txt
+-r baselines/requirements.txt
+onnx==1.20.1
+pytest==9.2.0
