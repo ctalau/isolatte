@@ -1,0 +1,9 @@
+{
+  "engine": "luna",
+  "corpus": "conll14",
+  "n": 1312,
+  "precision": 0.5837,
+  "recall": 0.6114,
+  "f05": 0.589,
+  "scorer": "Katsumata420/m2scorer_python3/0c889bcdee1142a59d412771b3522d668f29d60a"
+}

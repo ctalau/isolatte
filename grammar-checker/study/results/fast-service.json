@@ -1,0 +1,41 @@
+{
+  "gpu": "NVIDIA RTX A5000",
+  "torch": "2.6.0+cu124",
+  "dtype": "bf16",
+  "models": {
+    "electra-large": "bb4daaaea867b158686e7fce486fdba40c4ae2d8"
+  },
+  "mode": "fast",
+  "short_ms": {
+    "n": 100,
+    "mean": 13.777,
+    "p50": 13.849,
+    "p95": 14.467,
+    "p99": 14.648,
+    "sequential_per_second": 72.586
+  },
+  "paragraph_ms": {
+    "n": 245,
+    "mean": 15.584,
+    "p50": 15.452,
+    "p95": 17.02,
+    "p99": 17.781,
+    "sequential_per_second": 64.169
+  },
+  "peak_allocated_bytes": 710290432,
+  "peak_reserved_bytes": 746586112,
+  "free_device_bytes": 24400625664,
+  "total_device_bytes": 25418268672,
+  "process_peak_rss_kib": 2641780,
+  "n": 12160,
+  "offline_seconds": 8.316,
+  "skipped_passes": 9,
+  "network": {
+    "n": 49,
+    "sentences": 272,
+    "differences_vs_offline": 4,
+    "p50_ms": 301.542,
+    "p95_ms": 394.808,
+    "p99_ms": 509.48
+  }
+}

@@ -1,0 +1,298 @@
+{
+  "n": 500,
+  "unique": 499,
+  "references": 565,
+  "workbook_sha256": "aad8421c6698a6d5348e184523990bef2675973a177714a9464cfb57e386c758",
+  "input_sha256": "a0076ece219243a8c9311c91d344cd08558a551308435cf6d14f161360f6209c",
+  "run_sha256": "93fef8bc472112ba368c326ad7c5fe41dde7c74fa0a39c5813edfe2283e0c7bc",
+  "systems": {
+    "Grammarly": {
+      "source": "workbook",
+      "correct": 222,
+      "accuracy_pct": 44.4,
+      "by_category": {
+        "Sentence Structure Error": 5,
+        "Punctuation Error": 26,
+        "Spelling Error": 99,
+        "Syntax Error": 69,
+        "Semantic Error": 23
+      },
+      "without_spelling": 123,
+      "sensitivity_n498": 222
+    },
+    "Ginger": {
+      "source": "workbook",
+      "correct": 173,
+      "accuracy_pct": 34.6,
+      "by_category": {
+        "Sentence Structure Error": 0,
+        "Punctuation Error": 8,
+        "Spelling Error": 93,
+        "Syntax Error": 47,
+        "Semantic Error": 25
+      },
+      "without_spelling": 80,
+      "sensitivity_n498": 173
+    },
+    "ProWritingAid": {
+      "source": "workbook",
+      "correct": 193,
+      "accuracy_pct": 38.6,
+      "by_category": {
+        "Sentence Structure Error": 7,
+        "Punctuation Error": 42,
+        "Spelling Error": 90,
+        "Syntax Error": 36,
+        "Semantic Error": 18
+      },
+      "without_spelling": 103,
+      "sensitivity_n498": 193
+    },
+    "LanguageTool": {
+      "source": "workbook",
+      "correct": 180,
+      "accuracy_pct": 36.0,
+      "by_category": {
+        "Sentence Structure Error": 11,
+        "Punctuation Error": 11,
+        "Spelling Error": 95,
+        "Syntax Error": 44,
+        "Semantic Error": 19
+      },
+      "without_spelling": 85,
+      "sensitivity_n498": 180
+    },
+    "After the Deadline": {
+      "source": "workbook",
+      "correct": 144,
+      "accuracy_pct": 28.8,
+      "by_category": {
+        "Sentence Structure Error": 0,
+        "Punctuation Error": 8,
+        "Spelling Error": 90,
+        "Syntax Error": 25,
+        "Semantic Error": 21
+      },
+      "without_spelling": 54,
+      "sensitivity_n498": 144
+    },
+    "editor": {
+      "source": "run",
+      "choices_sha256": "ac8c43f89032a09b6172641b760611262893088029c41ccf57afa11f10707da5",
+      "changed": 173,
+      "typography_correct": 117,
+      "multi": 3,
+      "all_correct": 115,
+      "correct": 115,
+      "accuracy_pct": 23.0,
+      "by_category": {
+        "Sentence Structure Error": 1,
+        "Punctuation Error": 13,
+        "Spelling Error": 35,
+        "Syntax Error": 54,
+        "Semantic Error": 12
+      },
+      "without_spelling": 80,
+      "sensitivity_n498": 115
+    },
+    "ensemble": {
+      "source": "run",
+      "choices_sha256": "d2b22f023b9147b723a351dcacd0e576adc71a317b773c57761f1968b803a114",
+      "changed": 314,
+      "typography_correct": 182,
+      "multi": 40,
+      "all_correct": 168,
+      "correct": 176,
+      "accuracy_pct": 35.2,
+      "by_category": {
+        "Sentence Structure Error": 8,
+        "Punctuation Error": 36,
+        "Spelling Error": 39,
+        "Syntax Error": 74,
+        "Semantic Error": 19
+      },
+      "without_spelling": 137,
+      "sensitivity_n498": 176
+    },
+    "web": {
+      "source": "run",
+      "choices_sha256": "ee7f244899e0d37c20f70714cf1dd81e5e198178f408728e0501a1015c836153",
+      "changed": 165,
+      "typography_correct": 109,
+      "multi": 2,
+      "all_correct": 107,
+      "correct": 107,
+      "accuracy_pct": 21.4,
+      "by_category": {
+        "Sentence Structure Error": 1,
+        "Punctuation Error": 13,
+        "Spelling Error": 27,
+        "Syntax Error": 54,
+        "Semantic Error": 12
+      },
+      "without_spelling": 80,
+      "sensitivity_n498": 107
+    },
+    "lt-dec": {
+      "source": "run",
+      "choices_sha256": "708029e287255a807c897ebbd4d721b97418a9651fc055616e2eee93e00da30a",
+      "changed": 201,
+      "typography_correct": 147,
+      "multi": 4,
+      "all_correct": 142,
+      "correct": 144,
+      "accuracy_pct": 28.8,
+      "by_category": {
+        "Sentence Structure Error": 0,
+        "Punctuation Error": 16,
+        "Spelling Error": 85,
+        "Syntax Error": 37,
+        "Semantic Error": 6
+      },
+      "without_spelling": 59,
+      "sensitivity_n498": 144
+    }
+  },
+  "comparisons": [
+    {
+      "first": "editor",
+      "second": "Grammarly",
+      "first_only": 21,
+      "second_only": 128,
+      "both": 94,
+      "delta_pp": -21.4,
+      "ci95_pp": [
+        -25.852,
+        -16.966
+      ],
+      "p": 6.458739915431765e-20,
+      "holm_p": 6.458739915431765e-19
+    },
+    {
+      "first": "editor",
+      "second": "Ginger",
+      "first_only": 43,
+      "second_only": 101,
+      "both": 72,
+      "delta_pp": -11.6,
+      "ci95_pp": [
+        -16.2,
+        -6.986
+      ],
+      "p": 1.4873815889501157e-06,
+      "holm_p": 1.0411671122650809e-05
+    },
+    {
+      "first": "editor",
+      "second": "ProWritingAid",
+      "first_only": 42,
+      "second_only": 120,
+      "both": 73,
+      "delta_pp": -15.6,
+      "ci95_pp": [
+        -20.4,
+        -10.778
+      ],
+      "p": 6.797926739267764e-10,
+      "holm_p": 6.118134065340987e-09
+    },
+    {
+      "first": "editor",
+      "second": "LanguageTool",
+      "first_only": 50,
+      "second_only": 115,
+      "both": 65,
+      "delta_pp": -13.0,
+      "ci95_pp": [
+        -17.928,
+        -8.016
+      ],
+      "p": 4.51444302922317e-07,
+      "holm_p": 3.611554423378536e-06
+    },
+    {
+      "first": "editor",
+      "second": "After the Deadline",
+      "first_only": 65,
+      "second_only": 94,
+      "both": 50,
+      "delta_pp": -5.8,
+      "ci95_pp": [
+        -10.621,
+        -0.802
+      ],
+      "p": 0.026070187610561638,
+      "holm_p": 0.13035093805280817
+    },
+    {
+      "first": "ensemble",
+      "second": "Grammarly",
+      "first_only": 57,
+      "second_only": 103,
+      "both": 119,
+      "delta_pp": -9.2,
+      "ci95_pp": [
+        -14.2,
+        -4.208
+      ],
+      "p": 0.00034385757310835937,
+      "holm_p": 0.0020631454386501563
+    },
+    {
+      "first": "ensemble",
+      "second": "Ginger",
+      "first_only": 88,
+      "second_only": 85,
+      "both": 88,
+      "delta_pp": 0.6,
+      "ci95_pp": [
+        -4.591,
+        5.788
+      ],
+      "p": 0.8791987439042916,
+      "holm_p": 1.0
+    },
+    {
+      "first": "ensemble",
+      "second": "ProWritingAid",
+      "first_only": 75,
+      "second_only": 92,
+      "both": 101,
+      "delta_pp": -3.4,
+      "ci95_pp": [
+        -8.6,
+        1.6
+      ],
+      "p": 0.21555187438375426,
+      "holm_p": 0.6466556231512628
+    },
+    {
+      "first": "ensemble",
+      "second": "LanguageTool",
+      "first_only": 99,
+      "second_only": 103,
+      "both": 77,
+      "delta_pp": -0.8,
+      "ci95_pp": [
+        -6.4,
+        4.8
+      ],
+      "p": 0.8328908240447678,
+      "holm_p": 1.0
+    },
+    {
+      "first": "ensemble",
+      "second": "After the Deadline",
+      "first_only": 117,
+      "second_only": 85,
+      "both": 59,
+      "delta_pp": 6.4,
+      "ci95_pp": [
+        0.802,
+        12.0
+      ],
+      "p": 0.028921237654897666,
+      "holm_p": 0.13035093805280817
+    }
+  ]
+}

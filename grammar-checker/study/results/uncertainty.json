@@ -1,0 +1,279 @@
+{
+  "ctseg_revision": "c07705bf0c5934cb02b834cfdc78b62f3fd61739",
+  "predictions_sha256": {
+    "lt-dec": "70e966c22ec6f57e44e143c1ad513447dab56121c55e246a05f01b3ed8e16f27",
+    "desktop": "7e110f19f959f8d8730e1454057a5e9e6ad4798109fa32f8d49850c6a515d9b8",
+    "review": "8ef1549bab6a8c7ac521a10533fa3997b835369ebba252e660031e2129f44892",
+    "live": "e5485c8dcd729dbe605b9107db0b0cdd681485acfc2a923e19ccd8b190e26a38",
+    "compact": "566f3342a5d4d6624327c8d0e702f70612160337b20256d2450d30dfb3925bb0",
+    "quiet": "a325137b8eeae484093f7612bbb85d8e8342559edbd076ac8a1209f9e990e34b",
+    "assist": "e5faf5c74ceb4daeebbd5482aefcb8cbb2b1b932c0c11cae8be1b5d5b2cfd971",
+    "base": "297f5de9ab8333e6a52d105a4ac5ad4df2e729f662ac1752c8bb0361707962b0",
+    "fast": "9786ab2f40ab4508851944e5834610f2892ee2dbe2641364d91534625e694bdf",
+    "selective": "b6ce6fdbbd8fd613bff3849ecae51ba17b0a415282efeb68fe18da5ee106cc05",
+    "ensemble": "20900f6d93513e577e66d4fa25d486c70332fb5fff36057f989f997db81fdddf",
+    "guard": "28f4682605ef60818dae3e94ecd91af592a53d04bfbf5472a46768d26ce8be91",
+    "web": "b876d8eac2d87b9ed026c45a0aee4b372dafaafad8b57f815e76727b15110ce4"
+  },
+  "method": "paired percentile bootstrap by grammar item, unadjusted",
+  "clusters": 263,
+  "pairs": 1578,
+  "seed": 20261226,
+  "rng": "PCG64",
+  "numpy": "2.5.5",
+  "replicates": 20000,
+  "comparisons": [
+    {
+      "engine": "desktop",
+      "reference": "lt-dec",
+      "exact_and_control_preserved": {
+        "delta_pp": -4.3093,
+        "ci95_pp": [
+          -6.5906,
+          -2.0913
+        ]
+      },
+      "control_changed": {
+        "delta_pp": -0.7605,
+        "ci95_pp": [
+          -1.711,
+          -0.0634
+        ]
+      }
+    },
+    {
+      "engine": "review",
+      "reference": "lt-dec",
+      "exact_and_control_preserved": {
+        "delta_pp": 23.6375,
+        "ci95_pp": [
+          20.7858,
+          26.4892
+        ]
+      },
+      "control_changed": {
+        "delta_pp": 3.7389,
+        "ci95_pp": [
+          2.1546,
+          5.3232
+        ]
+      }
+    },
+    {
+      "engine": "live",
+      "reference": "lt-dec",
+      "exact_and_control_preserved": {
+        "delta_pp": 19.8986,
+        "ci95_pp": [
+          16.9202,
+          22.8137
+        ]
+      },
+      "control_changed": {
+        "delta_pp": 6.9708,
+        "ci95_pp": [
+          5.0697,
+          8.9354
+        ]
+      }
+    },
+    {
+      "engine": "compact",
+      "reference": "lt-dec",
+      "exact_and_control_preserved": {
+        "delta_pp": 29.4677,
+        "ci95_pp": [
+          26.3625,
+          32.5095
+        ]
+      },
+      "control_changed": {
+        "delta_pp": 15.4626,
+        "ci95_pp": [
+          12.801,
+          18.1876
+        ]
+      }
+    },
+    {
+      "engine": "quiet",
+      "reference": "lt-dec",
+      "exact_and_control_preserved": {
+        "delta_pp": -9.8859,
+        "ci95_pp": [
+          -12.6109,
+          -7.2243
+        ]
+      },
+      "control_changed": {
+        "delta_pp": -0.0634,
+        "ci95_pp": [
+          -1.1407,
+          0.8238
+        ]
+      }
+    },
+    {
+      "engine": "assist",
+      "reference": "lt-dec",
+      "exact_and_control_preserved": {
+        "delta_pp": 7.2243,
+        "ci95_pp": [
+          4.3093,
+          10.0127
+        ]
+      },
+      "control_changed": {
+        "delta_pp": 2.5982,
+        "ci95_pp": [
+          1.2041,
+          3.929
+        ]
+      }
+    },
+    {
+      "engine": "base",
+      "reference": "lt-dec",
+      "exact_and_control_preserved": {
+        "delta_pp": 35.0444,
+        "ci95_pp": [
+          31.8124,
+          38.2763
+        ]
+      },
+      "control_changed": {
+        "delta_pp": 12.6743,
+        "ci95_pp": [
+          10.2662,
+          15.1458
+        ]
+      }
+    },
+    {
+      "engine": "fast",
+      "reference": "lt-dec",
+      "exact_and_control_preserved": {
+        "delta_pp": 42.5222,
+        "ci95_pp": [
+          39.2269,
+          45.7541
+        ]
+      },
+      "control_changed": {
+        "delta_pp": 11.4068,
+        "ci95_pp": [
+          9.1255,
+          13.7516
+        ]
+      }
+    },
+    {
+      "engine": "selective",
+      "reference": "lt-dec",
+      "exact_and_control_preserved": {
+        "delta_pp": 34.9176,
+        "ci95_pp": [
+          31.749,
+          38.0862
+        ]
+      },
+      "control_changed": {
+        "delta_pp": 6.7174,
+        "ci95_pp": [
+          4.7529,
+          8.7452
+        ]
+      }
+    },
+    {
+      "engine": "ensemble",
+      "reference": "lt-dec",
+      "exact_and_control_preserved": {
+        "delta_pp": 48.0989,
+        "ci95_pp": [
+          44.8035,
+          51.3308
+        ]
+      },
+      "control_changed": {
+        "delta_pp": 10.8999,
+        "ci95_pp": [
+          8.6819,
+          13.1812
+        ]
+      }
+    },
+    {
+      "engine": "guard",
+      "reference": "lt-dec",
+      "exact_and_control_preserved": {
+        "delta_pp": 10.8999,
+        "ci95_pp": [
+          7.858,
+          13.9417
+        ]
+      },
+      "control_changed": {
+        "delta_pp": 1.5843,
+        "ci95_pp": [
+          0.2535,
+          2.9151
+        ]
+      }
+    },
+    {
+      "engine": "web",
+      "reference": "lt-dec",
+      "exact_and_control_preserved": {
+        "delta_pp": 22.18,
+        "ci95_pp": [
+          19.0114,
+          25.4119
+        ]
+      },
+      "control_changed": {
+        "delta_pp": 3.1052,
+        "ci95_pp": [
+          1.6477,
+          4.5627
+        ]
+      }
+    },
+    {
+      "engine": "quiet",
+      "reference": "live",
+      "exact_and_control_preserved": {
+        "delta_pp": -29.7845,
+        "ci95_pp": [
+          -32.5729,
+          -27.0596
+        ]
+      },
+      "control_changed": {
+        "delta_pp": -7.0342,
+        "ci95_pp": [
+          -8.6185,
+          -5.5767
+        ]
+      }
+    },
+    {
+      "engine": "ensemble",
+      "reference": "fast",
+      "exact_and_control_preserved": {
+        "delta_pp": 5.5767,
+        "ci95_pp": [
+          4.1825,
+          6.9708
+        ]
+      },
+      "control_changed": {
+        "delta_pp": -0.507,
+        "ci95_pp": [
+          -1.3324,
+          0.3169
+        ]
+      }
+    }
+  ]
+}

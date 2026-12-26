@@ -1,0 +1,33 @@
+{
+  "unique": 91,
+  "counts": {
+    "desktop": {
+      "optional": 5,
+      "harm": 11,
+      "unclear": 4
+    },
+    "review": {
+      "optional": 6,
+      "unclear": 1,
+      "harm": 8,
+      "repair": 5
+    },
+    "languagetool": {
+      "harm": 17,
+      "repair": 3
+    },
+    "hunspell-lt": {
+      "harm": 17,
+      "repair": 3
+    },
+    "lightproof": {
+      "optional": 2,
+      "harm": 18
+    },
+    "luna": {
+      "optional": 14,
+      "repair": 3,
+      "unclear": 3
+    }
+  }
+}

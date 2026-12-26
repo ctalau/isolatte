@@ -1,0 +1,516 @@
+{
+  "input_sha256": "d2486d24bd2f11bafd5417ff341901e44a448e28c1fe68b01ddfce4530ea1183",
+  "key_sha256": "2f1b2e93d967a799ec468f92d9dda7481c11732cba018fc0f0f7f2dd1d0a744f",
+  "n": 300,
+  "exclude_prefix_insertions": {
+    "editor": {
+      "hits": 66,
+      "matched": 52,
+      "extra": 14,
+      "mean_f05": 0.526936
+    },
+    "ensemble": {
+      "hits": 102,
+      "matched": 86,
+      "extra": 10,
+      "mean_f05": 0.681589
+    },
+    "web": {
+      "hits": 66,
+      "matched": 52,
+      "extra": 14,
+      "mean_f05": 0.526936
+    }
+  },
+  "systems": {
+    "editor": {
+      "by_text": {
+        "t1-us": {
+          "accepted": [
+            "PR1",
+            "PR2",
+            "PR3",
+            "GR2",
+            "PR5",
+            "PR7",
+            "GR7"
+          ],
+          "other": [
+            "GR1",
+            "GR3",
+            "GR6"
+          ],
+          "extra": 0,
+          "detected": 10,
+          "missed": 40,
+          "f05": 0.555556
+        },
+        "t1-uk": {
+          "accepted": [
+            "PR1",
+            "PR2",
+            "PR3",
+            "GR2",
+            "PR5",
+            "PR7",
+            "GR7"
+          ],
+          "other": [
+            "GR1",
+            "GR3",
+            "GR6"
+          ],
+          "extra": 0,
+          "detected": 10,
+          "missed": 40,
+          "f05": 0.555556
+        },
+        "t2-us": {
+          "accepted": [
+            "PR2",
+            "PR1",
+            "PR5",
+            "GR7",
+            "PR7",
+            "PR3",
+            "GR2",
+            "PR10",
+            "GR8"
+          ],
+          "other": [
+            "GR1",
+            "GR6",
+            "GR5",
+            "GR3",
+            "GR9"
+          ],
+          "extra": 1,
+          "detected": 14,
+          "missed": 36,
+          "f05": 0.636364
+        },
+        "t2-uk": {
+          "accepted": [
+            "PR2",
+            "PR1",
+            "PR5",
+            "GR7",
+            "PR7",
+            "PR3",
+            "GR2",
+            "PR10",
+            "GR8"
+          ],
+          "other": [
+            "GR1",
+            "GR6",
+            "GR5",
+            "GR3",
+            "GR9"
+          ],
+          "extra": 1,
+          "detected": 14,
+          "missed": 36,
+          "f05": 0.636364
+        },
+        "t3-us": {
+          "accepted": [
+            "PR2",
+            "PR5",
+            "PR1",
+            "PR3",
+            "PR10",
+            "PR7",
+            "PR4",
+            "GR7",
+            "GR8",
+            "GR2"
+          ],
+          "other": [
+            "GR1",
+            "GR6",
+            "GR5",
+            "GR3",
+            "GR9"
+          ],
+          "extra": 0,
+          "detected": 15,
+          "missed": 35,
+          "f05": 0.681818
+        },
+        "t3-uk": {
+          "accepted": [
+            "PR2",
+            "PR5",
+            "PR1",
+            "PR3",
+            "PR10",
+            "PR7",
+            "PR4",
+            "GR7",
+            "GR8",
+            "GR2"
+          ],
+          "other": [
+            "GR1",
+            "GR6",
+            "GR5",
+            "GR3",
+            "GR9"
+          ],
+          "extra": 0,
+          "detected": 15,
+          "missed": 35,
+          "f05": 0.681818
+        }
+      },
+      "hits": 78,
+      "matched": 52,
+      "extra": 2,
+      "mean_f05": 0.624579,
+      "by_category": {
+        "PR": 36,
+        "CO": 0,
+        "CW": 0,
+        "GR": 16,
+        "RE": 0
+      }
+    },
+    "ensemble": {
+      "by_text": {
+        "t1-us": {
+          "accepted": [
+            "PR1",
+            "PR2",
+            "PR3",
+            "GR2",
+            "PR4",
+            "RE2",
+            "PR5",
+            "PR7",
+            "PR8",
+            "GR5",
+            "GR6",
+            "GR7",
+            "PR10",
+            "GR8"
+          ],
+          "other": [
+            "GR1",
+            "GR3",
+            "GR4",
+            "GR9"
+          ],
+          "extra": 0,
+          "detected": 18,
+          "missed": 32,
+          "f05": 0.737705
+        },
+        "t1-uk": {
+          "accepted": [
+            "PR1",
+            "PR2",
+            "PR3",
+            "GR2",
+            "PR4",
+            "RE2",
+            "PR5",
+            "PR7",
+            "PR8",
+            "GR5",
+            "GR6",
+            "GR7",
+            "PR10",
+            "GR8"
+          ],
+          "other": [
+            "GR1",
+            "GR3",
+            "GR4",
+            "GR9"
+          ],
+          "extra": 0,
+          "detected": 18,
+          "missed": 32,
+          "f05": 0.737705
+        },
+        "t2-us": {
+          "accepted": [
+            "PR2",
+            "PR1",
+            "PR5",
+            "RE2",
+            "GR7",
+            "GR6",
+            "GR5",
+            "PR7",
+            "PR4",
+            "PR3",
+            "GR2",
+            "GR9",
+            "PR10",
+            "GR8",
+            "PR8"
+          ],
+          "other": [
+            "GR1",
+            "GR3",
+            "GR4"
+          ],
+          "extra": 2,
+          "detected": 18,
+          "missed": 32,
+          "f05": 0.692308
+        },
+        "t2-uk": {
+          "accepted": [
+            "PR2",
+            "PR1",
+            "PR5",
+            "RE2",
+            "GR7",
+            "GR6",
+            "GR5",
+            "PR7",
+            "PR4",
+            "PR3",
+            "GR2",
+            "GR9",
+            "PR10",
+            "GR8",
+            "PR8"
+          ],
+          "other": [
+            "GR1",
+            "GR3",
+            "GR4"
+          ],
+          "extra": 2,
+          "detected": 18,
+          "missed": 32,
+          "f05": 0.692308
+        },
+        "t3-us": {
+          "accepted": [
+            "PR2",
+            "PR5",
+            "PR1",
+            "GR6",
+            "PR3",
+            "GR5",
+            "PR10",
+            "PR7",
+            "PR4",
+            "GR7",
+            "GR9",
+            "PR8",
+            "GR8",
+            "GR2"
+          ],
+          "other": [
+            "CW2",
+            "GR1",
+            "GR3",
+            "GR10"
+          ],
+          "extra": 0,
+          "detected": 18,
+          "missed": 32,
+          "f05": 0.737705
+        },
+        "t3-uk": {
+          "accepted": [
+            "PR2",
+            "PR5",
+            "PR1",
+            "GR6",
+            "PR3",
+            "GR5",
+            "PR10",
+            "PR7",
+            "PR4",
+            "GR7",
+            "GR9",
+            "PR8",
+            "GR8",
+            "GR2"
+          ],
+          "other": [
+            "CW2",
+            "GR1",
+            "GR3",
+            "GR10"
+          ],
+          "extra": 0,
+          "detected": 18,
+          "missed": 32,
+          "f05": 0.737705
+        }
+      },
+      "hits": 108,
+      "matched": 86,
+      "extra": 4,
+      "mean_f05": 0.722573,
+      "by_category": {
+        "PR": 48,
+        "CO": 0,
+        "CW": 0,
+        "GR": 34,
+        "RE": 4
+      }
+    },
+    "web": {
+      "by_text": {
+        "t1-us": {
+          "accepted": [
+            "PR1",
+            "PR2",
+            "PR3",
+            "GR2",
+            "PR5",
+            "PR7",
+            "GR7"
+          ],
+          "other": [
+            "GR1",
+            "GR3",
+            "GR6"
+          ],
+          "extra": 0,
+          "detected": 10,
+          "missed": 40,
+          "f05": 0.555556
+        },
+        "t1-uk": {
+          "accepted": [
+            "PR1",
+            "PR2",
+            "PR3",
+            "GR2",
+            "PR5",
+            "PR7",
+            "GR7"
+          ],
+          "other": [
+            "GR1",
+            "GR3",
+            "GR6"
+          ],
+          "extra": 0,
+          "detected": 10,
+          "missed": 40,
+          "f05": 0.555556
+        },
+        "t2-us": {
+          "accepted": [
+            "PR2",
+            "PR1",
+            "PR5",
+            "GR7",
+            "PR7",
+            "PR3",
+            "GR2",
+            "PR10",
+            "GR8"
+          ],
+          "other": [
+            "GR1",
+            "GR6",
+            "GR5",
+            "GR3",
+            "GR9"
+          ],
+          "extra": 1,
+          "detected": 14,
+          "missed": 36,
+          "f05": 0.636364
+        },
+        "t2-uk": {
+          "accepted": [
+            "PR2",
+            "PR1",
+            "PR5",
+            "GR7",
+            "PR7",
+            "PR3",
+            "GR2",
+            "PR10",
+            "GR8"
+          ],
+          "other": [
+            "GR1",
+            "GR6",
+            "GR5",
+            "GR3",
+            "GR9"
+          ],
+          "extra": 1,
+          "detected": 14,
+          "missed": 36,
+          "f05": 0.636364
+        },
+        "t3-us": {
+          "accepted": [
+            "PR2",
+            "PR5",
+            "PR1",
+            "PR3",
+            "PR10",
+            "PR7",
+            "PR4",
+            "GR7",
+            "GR8",
+            "GR2"
+          ],
+          "other": [
+            "GR1",
+            "GR6",
+            "GR5",
+            "GR3",
+            "GR9"
+          ],
+          "extra": 0,
+          "detected": 15,
+          "missed": 35,
+          "f05": 0.681818
+        },
+        "t3-uk": {
+          "accepted": [
+            "PR2",
+            "PR5",
+            "PR1",
+            "PR3",
+            "PR10",
+            "PR7",
+            "PR4",
+            "GR7",
+            "GR8",
+            "GR2"
+          ],
+          "other": [
+            "GR1",
+            "GR6",
+            "GR5",
+            "GR3",
+            "GR9"
+          ],
+          "extra": 0,
+          "detected": 15,
+          "missed": 35,
+          "f05": 0.681818
+        }
+      },
+      "hits": 78,
+      "matched": 52,
+      "extra": 2,
+      "mean_f05": 0.624579,
+      "by_category": {
+        "PR": 36,
+        "CO": 0,
+        "CW": 0,
+        "GR": 16,
+        "RE": 0
+      }
+    }
+  }
+}

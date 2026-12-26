@@ -1,0 +1,87 @@
+{
+  "engine": "review",
+  "revision": "c07705bf0c5934cb02b834cfdc78b62f3fd61739",
+  "inputs_sha256": "51b00d102cddef56c4862076637331defca8bee09e01acca1e22d7293bf0100d",
+  "predictions_sha256": "8ef1549bab6a8c7ac521a10533fa3997b835369ebba252e660031e2129f44892",
+  "paired": {
+    "all": {
+      "pairs": 1578,
+      "source_changed": 924,
+      "exact": 612,
+      "control_changed": 77,
+      "exact_and_control_preserved": 598
+    },
+    "without_embedded_question_marks": {
+      "pairs": 1575,
+      "source_changed": 921,
+      "exact": 612,
+      "control_changed": 74,
+      "exact_and_control_preserved": 598
+    },
+    "by_level": {
+      "A1": {
+        "pairs": 360,
+        "source_changed": 220,
+        "exact": 153,
+        "control_changed": 16,
+        "exact_and_control_preserved": 152
+      },
+      "A2": {
+        "pairs": 300,
+        "source_changed": 187,
+        "exact": 130,
+        "control_changed": 11,
+        "exact_and_control_preserved": 127
+      },
+      "B1": {
+        "pairs": 468,
+        "source_changed": 282,
+        "exact": 193,
+        "control_changed": 29,
+        "exact_and_control_preserved": 188
+      },
+      "B2": {
+        "pairs": 450,
+        "source_changed": 235,
+        "exact": 136,
+        "control_changed": 21,
+        "exact_and_control_preserved": 131
+      }
+    }
+  },
+  "macro_m2": {
+    "scorer": "Katsumata420/m2scorer_python3/0c889bcdee1142a59d412771b3522d668f29d60a",
+    "all": {
+      "items": 263,
+      "precision": 0.7068531595147565,
+      "recall": 0.42237379224071236,
+      "f05": 0.5926433604462396
+    },
+    "by_level": {
+      "A1": {
+        "items": 60,
+        "precision": 0.7369444444444444,
+        "recall": 0.4492129629629629,
+        "f05": 0.6352543593914074
+      },
+      "A2": {
+        "items": 50,
+        "precision": 0.7626190476190476,
+        "recall": 0.49413492063492065,
+        "f05": 0.6559733234703758
+      },
+      "B1": {
+        "items": 78,
+        "precision": 0.7195665445665446,
+        "recall": 0.44564000814000815,
+        "f05": 0.606129824758991
+      },
+      "B2": {
+        "items": 75,
+        "precision": 0.6323809523809524,
+        "recall": 0.32886483886483886,
+        "f05": 0.5023086630554197
+      }
+    }
+  }
+}

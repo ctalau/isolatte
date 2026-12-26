@@ -1,0 +1,100 @@
+{"id": "tech-001", "text": "Oxygen now displays a warning when a XML declaration is malformed.", "refs": ["Oxygen now displays a warning when an XML declaration is malformed."], "category": "article"}
+{"id": "tech-002", "text": "The example uses a one-time code to verify the device.", "refs": ["The example uses a one-time code to verify the device."], "category": "clean_articles"}
+{"id": "tech-003", "text": "Neither of the two buttons does anything while the upload is pending.", "refs": ["Neither of the two buttons does anything while the upload is pending."], "category": "clean_syntax"}
+{"id": "tech-004", "text": "Both checkbox must be selected to enable the export.", "refs": ["Both checkboxes must be selected to enable the export."], "category": "number"}
+{"id": "tech-005", "text": "The driver was wrote for an older version of Windows.", "refs": ["The driver was written for an older version of Windows."], "category": "verb_tense"}
+{"id": "tech-006", "text": "Oxygen XML Editor can validate a DITA map before publication.", "refs": ["Oxygen XML Editor can validate a DITA map before publication."], "category": "clean_terminology"}
+{"id": "tech-007", "text": "The default timeout is configurabel in the desktop app.", "refs": ["The default timeout is configurable in the desktop app."], "category": "spelling"}
+{"id": "tech-008", "text": "Does ChatGPT recognize the acronym DITA without an example?", "refs": ["Does ChatGPT recognize the acronym DITA without an example?"], "category": "clean_terminology"}
+{"id": "tech-009", "text": "You need a USB cable and an SD card for the recovery procedure.", "refs": ["You need a USB cable and an SD card for the recovery procedure."], "category": "clean_articles"}
+{"id": "tech-010", "text": "The effect of the new cache was most visible on older laptops.", "refs": ["The effect of the new cache was most visible on older laptops."], "category": "clean_context"}
+{"id": "tech-011", "text": "Use a UUID as the primary key for each record.", "refs": ["Use a UUID as the primary key for each record."], "category": "clean_articles"}
+{"id": "tech-012", "text": "Please reply my message in the release channel.", "refs": ["Please reply to my message in the release channel."], "category": "preposition"}
+{"id": "tech-013", "text": "The API client is compatible to Python 3.12.", "refs": ["The API client is compatible with Python 3.12."], "category": "preposition"}
+{"id": "tech-014", "text": "I'm looking forward to test the new extension.", "refs": ["I'm looking forward to testing the new extension."], "category": "preposition"}
+{"id": "tech-015", "text": "Check the logs first, then restart the service.", "refs": ["Check the logs first, then restart the service."], "category": "clean_context"}
+{"id": "tech-016", "text": "We rely regular backups to recover deleted projects.", "refs": ["We rely on regular backups to recover deleted projects."], "category": "preposition"}
+{"id": "tech-017", "text": "What looks like a deadlock is actually a long network timeout.", "refs": ["What looks like a deadlock is actually a long network timeout."], "category": "clean_syntax"}
+{"id": "tech-018", "text": "The proxy blocks all requests accept those from localhost.", "refs": ["The proxy blocks all requests except those from localhost."], "category": "confusion"}
+{"id": "tech-019", "text": "Márta named the new branch `fix/invalid-utf8`.", "refs": ["Márta named the new branch `fix/invalid-utf8`."], "category": "clean_literal"}
+{"id": "tech-020", "text": "Avoid to store access tokens in plain text.", "refs": ["Avoid storing access tokens in plain text."], "category": "verb_form"}
+{"id": "tech-021", "text": "The maintainers moved there examples to a separate repository.", "refs": ["The maintainers moved their examples to a separate repository."], "category": "possessive"}
+{"id": "tech-022", "text": "I filed an issue against a utility that ships with the SDK.", "refs": ["I filed an issue against a utility that ships with the SDK."], "category": "clean_articles"}
+{"id": "tech-023", "text": "An error in the CSS can hide a perfectly valid HTML element.", "refs": ["An error in the CSS can hide a perfectly valid HTML element."], "category": "clean_articles"}
+{"id": "tech-024", "text": "The OpenTelemetry collector runs in its own container.", "refs": ["The OpenTelemetry collector runs in its own container."], "category": "clean_terminology"}
+{"id": "tech-025", "text": "Why does both replicas have the same identifier?", "refs": ["Why do both replicas have the same identifier?"], "category": "agreement"}
+{"id": "tech-026", "text": "This setting lets administrators to hide inactive accounts.", "refs": ["This setting lets administrators hide inactive accounts."], "category": "verb_form"}
+{"id": "tech-027", "text": "If you're offline, your edits stay on this device.", "refs": ["If you're offline, your edits stay on this device."], "category": "clean_context"}
+{"id": "tech-028", "text": "There is two ways to disable telemetry in Isolatte.", "refs": ["There are two ways to disable telemetry in Isolatte."], "category": "agreement"}
+{"id": "tech-029", "text": "The credentials have already been revoke.", "refs": ["The credentials have already been revoked."], "category": "verb_tense"}
+{"id": "tech-030", "text": "An HTTPS request can still return a 404 response.", "refs": ["An HTTPS request can still return a 404 response."], "category": "clean_articles"}
+{"id": "tech-031", "text": "One of the sample prompt contains a typo.", "refs": ["One of the sample prompts contains a typo."], "category": "number"}
+{"id": "tech-032", "text": "The CLI prints a JSON object for each matching row.", "refs": ["The CLI prints a JSON object for each matching row."], "category": "clean_articles"}
+{"id": "tech-033", "text": "The setup guide is at https://example.com/docs/setup?lang=en&mode=dev.", "refs": ["The setup guide is at https://example.com/docs/setup?lang=en&mode=dev."], "category": "clean_literal"}
+{"id": "tech-034", "text": "This release fixes a race condition in the the LLM worker.", "refs": ["This release fixes a race condition in the LLM worker."], "category": "mechanics"}
+{"id": "tech-035", "text": "Did the new model forgot the first instruction?", "refs": ["Did the new model forget the first instruction?"], "category": "verb_tense"}
+{"id": "tech-036", "text": "There are two tabs, and their labels are easy to confuse.", "refs": ["There are two tabs, and their labels are easy to confuse."], "category": "clean_context"}
+{"id": "tech-037", "text": "The preview depends of the fonts installed on your machine.", "refs": ["The preview depends on the fonts installed on your machine."], "category": "preposition"}
+{"id": "tech-038", "text": "The new policy will effect how long we retain chat history.", "refs": ["The new policy will affect how long we retain chat history."], "category": "confusion"}
+{"id": "tech-039", "text": "The model returned an one-word answer on the second attempt.", "refs": ["The model returned a one-word answer on the second attempt."], "category": "article"}
+{"id": "tech-040", "text": "The changes that the reviewer requested have already landed.", "refs": ["The changes that the reviewer requested have already landed."], "category": "clean_syntax"}
+{"id": "tech-041", "text": "It's a temporary workaround, and we know its limitations.", "refs": ["It's a temporary workaround, and we know its limitations."], "category": "clean_context"}
+{"id": "tech-042", "text": "Each of the nightly builds include debug symbols.", "refs": ["Each of the nightly builds includes debug symbols."], "category": "agreement"}
+{"id": "tech-043", "text": "Had I known about the outage, I would have delayed the rollout.", "refs": ["Had I known about the outage, I would have delayed the rollout."], "category": "clean_syntax"}
+{"id": "tech-044", "text": "Please include the exact error mesage when you open an issue.", "refs": ["Please include the exact error message when you open an issue."], "category": "spelling"}
+{"id": "tech-045", "text": "Isolatte stores the last successful import in a local cache.", "refs": ["Isolatte stores the last successful import in a local cache."], "category": "clean_terminology"}
+{"id": "tech-046", "text": "The parser should rejects empty attribute names.", "refs": ["The parser should reject empty attribute names."], "category": "verb_form"}
+{"id": "tech-047", "text": "The test checks whether the model can tell right from wrong.", "refs": ["The test checks whether the model can tell right from wrong."], "category": "clean_context"}
+{"id": "tech-048", "text": "Could you check who's SSH key is still active?", "refs": ["Could you check whose SSH key is still active?"], "category": "possessive"}
+{"id": "tech-049", "text": "I used Wireshark to inspect the traffic between the two VMs.", "refs": ["I used Wireshark to inspect the traffic between the two VMs."], "category": "clean_terminology"}
+{"id": "tech-050", "text": "A European mirror serves most of our nightly builds.", "refs": ["A European mirror serves most of our nightly builds."], "category": "clean_articles"}
+{"id": "tech-051", "text": "The new model uses less memory then its predecessor.", "refs": ["The new model uses less memory than its predecessor."], "category": "confusion"}
+{"id": "tech-052", "text": "The value of `max_retries` must be greater than zero.", "refs": ["The value of `max_retries` must be greater than zero."], "category": "clean_literal"}
+{"id": "tech-053", "text": "The file named `run.sh` is missing from the archive.", "refs": ["The file named `run.sh` is missing from the archive."], "category": "clean_literal"}
+{"id": "tech-054", "text": "Several users reported the same problem on three different device.", "refs": ["Several users reported the same problem on three different devices."], "category": "number"}
+{"id": "tech-055", "text": "The trial lasts for seven day after activation.", "refs": ["The trial lasts for seven days after activation."], "category": "number"}
+{"id": "tech-056", "text": "That context window is to small for the entire transcript.", "refs": ["That context window is too small for the entire transcript."], "category": "confusion"}
+{"id": "tech-057", "text": "Our linter flags “teh” even inside quoted examples.", "refs": ["Our linter flags “teh” even inside quoted examples."], "category": "clean_literal"}
+{"id": "tech-058", "text": "I added WebAuthn and gRPC to my personal dictionary.", "refs": ["I added WebAuthn and gRPC to my personal dictionary."], "category": "clean_terminology"}
+{"id": "tech-059", "text": "In VS Code, press Ctrl+Shift+P to open the Command Palette.", "refs": ["In VS Code, press Ctrl+Shift+P to open the Command Palette."], "category": "clean_terminology"}
+{"id": "tech-060", "text": "The copy I had had an extra newline at the end.", "refs": ["The copy I had had an extra newline at the end."], "category": "clean_context"}
+{"id": "tech-061", "text": "Open a SSH tunnel before you start the debugger.", "refs": ["Open an SSH tunnel before you start the debugger."], "category": "article"}
+{"id": "tech-062", "text": "Our docs use PostgreSQL on the first mention and Postgres thereafter.", "refs": ["Our docs use PostgreSQL on the first mention and Postgres thereafter."], "category": "clean_terminology"}
+{"id": "tech-063", "text": "The list of supported encodings appear below the preview.", "refs": ["The list of supported encodings appears below the preview."], "category": "agreement"}
+{"id": "tech-064", "text": "Run `git status` before you switch branches.", "refs": ["Run `git status` before you switch branches."], "category": "clean_literal"}
+{"id": "tech-065", "text": "I have ran the importer twice with the same input.", "refs": ["I have run the importer twice with the same input."], "category": "verb_tense"}
+{"id": "tech-066", "text": "All the information you need is in the first two paragraphs.", "refs": ["All the information you need is in the first two paragraphs."], "category": "clean_syntax"}
+{"id": "tech-067", "text": "The plugin stopped respond after I switched workspaces.", "refs": ["The plugin stopped responding after I switched workspaces."], "category": "verb_form"}
+{"id": "tech-068", "text": "Send the request ID to support@example.org if the problem persists.", "refs": ["Send the request ID to support@example.org if the problem persists."], "category": "clean_literal"}
+{"id": "tech-069", "text": "We expose an API for uploading a single PDF at a time.", "refs": ["We expose an API for uploading a single PDF at a time."], "category": "clean_articles"}
+{"id": "tech-070", "text": "I used to work on the search team, so I'm used to reading query plans.", "refs": ["I used to work on the search team, so I'm used to reading query plans."], "category": "clean_context"}
+{"id": "tech-071", "text": "Can you attach screenshot of the settings panel?", "refs": ["Can you attach a screenshot of the settings panel?"], "category": "article"}
+{"id": "tech-072", "text": "The logs include each users email address.", "refs": ["The logs include each user's email address."], "category": "possessive"}
+{"id": "tech-073", "text": "We might loose unsaved changes if we restart now.", "refs": ["We might lose unsaved changes if we restart now."], "category": "confusion"}
+{"id": "tech-074", "text": "Can we move the demo to Thursday.", "refs": ["Can we move the demo to Thursday?"], "category": "mechanics"}
+{"id": "tech-075", "text": "ChatGPT generated a plausible but inacurate summary of the patch.", "refs": ["ChatGPT generated a plausible but inaccurate summary of the patch."], "category": "spelling"}
+{"id": "tech-076", "text": "Thanks for catching that typo in the changelog, José!", "refs": ["Thanks for catching that typo in the changelog, José!"], "category": "clean_literal"}
+{"id": "tech-077", "text": "You can change you're password from the account menu.", "refs": ["You can change your password from the account menu."], "category": "possessive"}
+{"id": "tech-078", "text": "A number of tests still fail on machines with less than 8 GB of RAM.", "refs": ["A number of tests still fail on machines with less than 8 GB of RAM."], "category": "clean_syntax"}
+{"id": "tech-079", "text": "I couldn't reproduce the crash in a clean enviroment.", "refs": ["I couldn't reproduce the crash in a clean environment."], "category": "spelling"}
+{"id": "tech-080", "text": "The number of retries has fallen since we changed the default.", "refs": ["The number of retries has fallen since we changed the default."], "category": "clean_syntax"}
+{"id": "tech-081", "text": "Please accept the invitation before you try to sign in.", "refs": ["Please accept the invitation before you try to sign in."], "category": "clean_context"}
+{"id": "tech-082", "text": "Who's going to review the permissions on this bucket?", "refs": ["Who's going to review the permissions on this bucket?"], "category": "clean_context"}
+{"id": "tech-083", "text": "It's safe to delete the cache once the worker has finished it's job.", "refs": ["It's safe to delete the cache once the worker has finished its job."], "category": "possessive"}
+{"id": "tech-084", "text": "The upload may take an hour on a slow connection.", "refs": ["The upload may take an hour on a slow connection."], "category": "clean_articles"}
+{"id": "tech-085", "text": "The only thing missing from the release notes is a migration guide.", "refs": ["The only thing missing from the release notes is a migration guide."], "category": "clean_syntax"}
+{"id": "tech-086", "text": "Each response includes an URL that expires after ten minutes.", "refs": ["Each response includes a URL that expires after ten minutes."], "category": "article"}
+{"id": "tech-087", "text": "You can download the lastest build from https://example.org/releases.", "refs": ["You can download the latest build from https://example.org/releases."], "category": "spelling"}
+{"id": "tech-088", "text": "The logs that Priya attached yesterday shows three retries.", "refs": ["The logs that Priya attached yesterday show three retries."], "category": "agreement"}
+{"id": "tech-089", "text": "Every line in these files starts with a timestamp.", "refs": ["Every line in these files starts with a timestamp."], "category": "clean_syntax"}
+{"id": "tech-090", "text": "We didn't received a webhook when the subscription expired.", "refs": ["We didn't receive a webhook when the subscription expired."], "category": "verb_tense"}
+{"id": "tech-091", "text": "The installer couldn't find the user's home directory..", "refs": ["The installer couldn't find the user's home directory."], "category": "mechanics"}
+{"id": "tech-092", "text": "An LLM can produce fluent slop even when the prompt is clear.", "refs": ["An LLM can produce fluent slop even when the prompt is clear."], "category": "clean_terminology"}
+{"id": "tech-093", "text": "The client retries the request if if the connection drops.", "refs": ["The client retries the request if the connection drops."], "category": "mechanics"}
+{"id": "tech-094", "text": "The placeholder `{user_name}` is replaced when the email is sent.", "refs": ["The placeholder `{user_name}` is replaced when the email is sent."], "category": "clean_literal"}
+{"id": "tech-095", "text": "Why did the job that usually takes an hour finish in seconds?", "refs": ["Why did the job that usually takes an hour finish in seconds?"], "category": "clean_syntax"}
+{"id": "tech-096", "text": "We rebuilt the SQLite index after switching to UTF-8.", "refs": ["We rebuilt the SQLite index after switching to UTF-8."], "category": "clean_terminology"}
+{"id": "tech-097", "text": "The message “No results found” appears when the filter excludes every row.", "refs": ["The message “No results found” appears when the filter excludes every row."], "category": "clean_literal"}
+{"id": "tech-098", "text": "The new endpoint accepts up to 100 request per minute.", "refs": ["The new endpoint accepts up to 100 requests per minute."], "category": "number"}
+{"id": "tech-099", "text": "The editor doesnt send your text to our servers.", "refs": ["The editor doesn't send your text to our servers."], "category": "mechanics"}
+{"id": "tech-100", "text": "Would you mind to review my changes before lunch?", "refs": ["Would you mind reviewing my changes before lunch?"], "category": "verb_form"}

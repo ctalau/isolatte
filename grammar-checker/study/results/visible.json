@@ -1,0 +1,25 @@
+{
+  "n": 102,
+  "debounce_ms": 250,
+  "poll_ms": 25,
+  "visible": {
+    "p50_ms": 566.5119,
+    "p95_ms": 773.2728,
+    "p99_ms": 865.8685
+  },
+  "with_suggestions": 20,
+  "suggestions_only": {
+    "p50_ms": 588.6726,
+    "p95_ms": 732.7666,
+    "p99_ms": 809.8795
+  },
+  "round_trip": {
+    "p50_ms": 292.1706,
+    "p95_ms": 482.6748,
+    "p99_ms": 589.0969
+  },
+  "changed_outputs": 0,
+  "peak_process_mib": 84.68,
+  "gpu": "NVIDIA RTX A4500",
+  "transport": "Authenticated RunPod HTTPS proxy, persistent requests.Session"
+}

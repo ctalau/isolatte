@@ -1,0 +1,106 @@
+{
+  "lt-dec": {
+    "matched": 259,
+    "extra": 239,
+    "missed": 1976,
+    "untouched_n": 136,
+    "changed": 6,
+    "f05": 0.3064
+  },
+  "desktop": {
+    "matched": 202,
+    "extra": 126,
+    "missed": 1927,
+    "untouched_n": 136,
+    "changed": 5,
+    "f05": 0.2935
+  },
+  "review": {
+    "matched": 860,
+    "extra": 379,
+    "missed": 1719,
+    "untouched_n": 136,
+    "changed": 11,
+    "f05": 0.5707
+  },
+  "live": {
+    "matched": 689,
+    "extra": 247,
+    "missed": 1733,
+    "untouched_n": 136,
+    "changed": 8,
+    "f05": 0.5587
+  },
+  "compact": {
+    "matched": 1206,
+    "extra": 649,
+    "missed": 1506,
+    "untouched_n": 136,
+    "changed": 17,
+    "f05": 0.5951
+  },
+  "quiet": {
+    "matched": 253,
+    "extra": 61,
+    "missed": 1935,
+    "untouched_n": 136,
+    "changed": 1,
+    "f05": 0.3673
+  },
+  "assist": {
+    "matched": 574,
+    "extra": 173,
+    "missed": 1837,
+    "untouched_n": 136,
+    "changed": 6,
+    "f05": 0.5316
+  },
+  "base": {
+    "matched": 1280,
+    "extra": 657,
+    "missed": 1495,
+    "untouched_n": 136,
+    "changed": 18,
+    "f05": 0.6082
+  },
+  "fast": {
+    "matched": 1334,
+    "extra": 590,
+    "missed": 1484,
+    "untouched_n": 136,
+    "changed": 18,
+    "f05": 0.6344
+  },
+  "selective": {
+    "matched": 932,
+    "extra": 221,
+    "missed": 1656,
+    "untouched_n": 136,
+    "changed": 3,
+    "f05": 0.6472
+  },
+  "ensemble": {
+    "matched": 1497,
+    "extra": 590,
+    "missed": 1364,
+    "untouched_n": 136,
+    "changed": 15,
+    "f05": 0.6678
+  },
+  "guard": {
+    "matched": 429,
+    "extra": 70,
+    "missed": 1823,
+    "untouched_n": 136,
+    "changed": 0,
+    "f05": 0.5049
+  },
+  "web": {
+    "matched": 703,
+    "extra": 151,
+    "missed": 1755,
+    "untouched_n": 136,
+    "changed": 3,
+    "f05": 0.5984
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "reference": "https://api-docs.deepseek.com/quick_start/pricing/",
+  "tokenizer": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/resolve/1589ebaad349c28fa53ee02584ff0b48c1728522/tokenizer.json",
+  "paragraphs": 245,
+  "total_content_tokens": 30853,
+  "mean_content_tokens": 125.93061224489796,
+  "mean_words": 112.05714285714286,
+  "prompt_tokens": 39,
+  "prompt": "Correct only clear errors in grammar, spelling and punctuation. Preserve formatting, technical terms, tone and meaning. Return the corrected English paragraph alone. If no correction is needed, copy it exactly.\n\n",
+  "usd_per_gpu_hour": 0.16,
+  "scenarios": {
+    "peak_rewrite": {
+      "api_usd_per_1000": 0.20059591836734691,
+      "gpu_equal_average_requests_per_second": 0.2215620577236986
+    },
+    "peak_cached_prefix": {
+      "api_usd_per_1000": 0.18912991836734694,
+      "gpu_equal_average_requests_per_second": 0.2349942559490774
+    },
+    "peak_cached_input": {
+      "api_usd_per_1000": 0.15210631836734692,
+      "gpu_equal_average_requests_per_second": 0.29219328244542836
+    },
+    "peak_edits16": {
+      "api_usd_per_1000": 0.057213183673469385,
+      "gpu_equal_average_requests_per_second": 0.7768217321745373
+    },
+    "off_peak_rewrite": {
+      "api_usd_per_1000": 0.10029795918367346,
+      "gpu_equal_average_requests_per_second": 0.4431241154473972
+    },
+    "off_peak_cached_prefix": {
+      "api_usd_per_1000": 0.09456495918367347,
+      "gpu_equal_average_requests_per_second": 0.4699885118981548
+    },
+    "off_peak_cached_input": {
+      "api_usd_per_1000": 0.07605315918367346,
+      "gpu_equal_average_requests_per_second": 0.5843865648908567
+    },
+    "off_peak_edits16": {
+      "api_usd_per_1000": 0.028606591836734693,
+      "gpu_equal_average_requests_per_second": 1.5536434643490746
+    }
+  },
+  "gpu_usd_per_1000_by_average_requests_per_second": {
+    "0.05": 0.8888888888888888,
+    "0.1": 0.4444444444444444,
+    "0.25": 0.17777777777777778,
+    "0.5": 0.08888888888888889,
+    "1": 0.044444444444444446,
+    "2": 0.022222222222222223,
+    "5": 0.008888888888888889,
+    "10": 0.0044444444444444444,
+    "20": 0.0022222222222222222,
+    "40": 0.0011111111111111111,
+    "60": 0.0007407407407407408
+  }
+}

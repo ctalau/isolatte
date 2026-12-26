@@ -1,0 +1,20 @@
+{
+  "engine": "linux",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "first_response_ms": 1121.2,
+  "writer": {
+    "n": 120,
+    "p50_ms": 14.516,
+    "p95_ms": 18.023,
+    "p99_ms": 21.734
+  },
+  "preload_30_ms": 426.15,
+  "keystrokes": {
+    "n": 499,
+    "p50_ms": 13.945,
+    "p95_ms": 24.478,
+    "p99_ms": 50.145
+  },
+  "end_document_chars": 1590,
+  "max_rss_kib_linux": 402412
+}
