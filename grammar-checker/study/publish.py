@@ -233,15 +233,17 @@ def page(c, body, num, total, scale):
     return y
 
 
-def publish():
+def publish(
+    source="PAPER.md",
+    dest="Grammar-checking-2026.pdf",
+    title="English grammar checking under desktop and GPU constraints",
+):
     import io
 
     fonts()
-    pages = (DOC / "PAPER.md").read_text().split("\n---\n")
-    output = Canvas(
-        str(DOC / "Grammar-checking-2026.pdf"), pagesize=(WIDTH, HEIGHT), invariant=True
-    )
-    output.setTitle("English grammar checking under desktop and GPU constraints")
+    pages = (DOC / source).read_text().split("\n---\n")
+    output = Canvas(str(DOC / dest), pagesize=(WIDTH, HEIGHT), invariant=True)
+    output.setTitle(title)
     output.setAuthor("Isolatte research")
     for i, body in enumerate(pages, 1):
         for factor in range(105, 79, -1):

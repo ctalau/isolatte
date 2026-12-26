@@ -2,6 +2,12 @@
 
 An English editor and a checking API. The default installation runs offline on CPU. The source checkout also includes a private GPU option for research.
 
+## Precision and recall experiment
+
+[Five-page paper](study/Tournament.pdf) · [Results and limitations](study/Tournament.md) · [Run the new checker](study/Tournament-setup.md)
+
+We compared DeepSeek prompts, Gemma, Qwen4 and Muse Glimmer, then trained a filter on their proposed edits. On a disjoint confirmation sample, Balanced improved exact edit F1 from 46.27 to 57.69 over our earlier DeepSeek Review. A separate high-precision configuration changed 9 of 250 accepted sentences but recalled only 38.8% of reference edits. These hosted research profiles are separate from the offline build.
+
 ## Editor recommendation
 
 **Pilot [Editor in inline mode](study/README.md#editor-pilot)** for an English editor where writers can opt in to a private inference service. It checks completed sentences, preserves technical terms, offers one suggestion at a time and supports dismiss, undo and a personal dictionary. The standalone build stays offline.
