@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="424" viewBox="0 0 520 212" role="img" aria-labelledby="title">
+<title id="title">Coverage versus intervention risk on 6,845 CWEB test sentences</title>
+<rect width="520" height="212" fill="white"/>
+<text x="6" y="11" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="9" font-weight="700" fill="#152D3B">Agreed edits recovered (%)</text>
+<text x="513" y="207" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="9" font-weight="700" fill="#152D3B">Unchanged controls modified (%)</text>
+<path d="M30 173L507 173" stroke="#D7E2E4" stroke-width=".55"/>
+<text x="22" y="176" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="8" font-weight="400" fill="#4C6270">0</text>
+<path d="M30 143L507 143" stroke="#D7E2E4" stroke-width=".55"/>
+<text x="22" y="146" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="8" font-weight="400" fill="#4C6270">10</text>
+<path d="M30 113L507 113" stroke="#D7E2E4" stroke-width=".55"/>
+<text x="22" y="116" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="8" font-weight="400" fill="#4C6270">20</text>
+<path d="M30 83L507 83" stroke="#D7E2E4" stroke-width=".55"/>
+<text x="22" y="86" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="8" font-weight="400" fill="#4C6270">30</text>
+<path d="M30 53L507 53" stroke="#D7E2E4" stroke-width=".55"/>
+<text x="22" y="56" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="8" font-weight="400" fill="#4C6270">40</text>
+<path d="M30 23L507 23" stroke="#D7E2E4" stroke-width=".55"/>
+<text x="22" y="26" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="8" font-weight="400" fill="#4C6270">50</text>
+<text x="30.0" y="187" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="8" font-weight="400" fill="#4C6270">0</text>
+<text x="109.5" y="187" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="8" font-weight="400" fill="#4C6270">5</text>
+<text x="189.0" y="187" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="8" font-weight="400" fill="#4C6270">10</text>
+<text x="268.5" y="187" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="8" font-weight="400" fill="#4C6270">15</text>
+<text x="348.0" y="187" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="8" font-weight="400" fill="#4C6270">20</text>
+<text x="427.5" y="187" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="8" font-weight="400" fill="#4C6270">25</text>
+<text x="507.0" y="187" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="8" font-weight="400" fill="#4C6270">30</text>
+<circle cx="285.64656" cy="104.63" r="3.8" fill="#4C6270"/>
+<text x="292.64656" y="107.63" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="8" font-weight="700" fill="#4C6270">LT Dec</text>
+<circle cx="185.51630999999998" cy="87.446" r="3.8" fill="#4C6270"/>
+<text x="192.51630999999998" y="83.446" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="8" font-weight="700" fill="#4C6270">Review v1</text>
+<circle cx="66.67812" cy="136.388" r="3.8" fill="#006B60"/>
+<text x="72.67812" y="138.388" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="8" font-weight="700" fill="#006B60">Guard</text>
+<circle cx="75.11466" cy="146.474" r="3.8" fill="#AF5029"/>
+<text x="81.11466" y="154.474" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="8" font-weight="700" fill="#AF5029">Quiet</text>
+<circle cx="102.62325" cy="101.64200000000001" r="3.8" fill="#006B60"/>
+<text x="107.62325" y="112.64200000000001" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="8" font-weight="700" fill="#006B60">Web</text>
+<circle cx="140.40165" cy="96.785" r="3.8" fill="#006B60"/>
+<text x="135.40165" y="87.785" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="8" font-weight="700" fill="#006B60">Selective</text>
+<circle cx="209.72247" cy="110.60900000000001" r="3.8" fill="#AF5029"/>
+<text x="215.72247" y="120.60900000000001" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="8" font-weight="700" fill="#AF5029">Live</text>
+<circle cx="343.23159000000004" cy="65.777" r="3.8" fill="#006B60"/>
+<text x="350.23159000000004" y="67.777" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="8" font-weight="700" fill="#006B60">Fast</text>
+<circle cx="316.09029000000004" cy="35.888000000000005" r="3.8" fill="#006B60"/>
+<text x="323.09029000000004" y="38.888000000000005" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="8" font-weight="700" fill="#006B60">Ensemble</text>
+<circle cx="471.23931" cy="63.161" r="3.8" fill="#AF5029"/>
+<text x="464.23931" y="57.161" text-anchor="end" font-family="DejaVu Sans,sans-serif" font-size="8" font-weight="700" fill="#AF5029">Compact</text>
+<text x="255" y="11" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="8" font-weight="700" fill="#AF5029">CPU</text>
+<text x="303" y="11" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="8" font-weight="700" fill="#006B60">GPU</text>
+<text x="350" y="11" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="8" font-weight="700" fill="#4C6270">Earlier baselines</text>
+</svg>

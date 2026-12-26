@@ -2,7 +2,13 @@
 
 An offline editor and a local checking API for English. The editor underlines an issue and offers an exact replacement. You can accept it, keep writing or teach the checker a term. The software runs on CPU. After setup, typing sends no text to a service.
 
-## Benchmark first
+## December 2026 study
+
+[Research paper](study/PAPER.md) · [PDF](study/Grammar-checking-2026.pdf) · [Reproduction and inference workers](study/README.md) · [Academic evidence on commercial products](study/Products.md)
+
+We evaluated ten new CPU and GPU configurations on 12,160 inputs each, including full CWEB and a separate CTSEG paired challenge. We also rescored six published CoNLL prediction sets. The paper covers detection, accepted repairs, interventions, latency, memory and the traffic needed to make a dedicated GPU economical. These research workers run independently of the packaged editor described below.
+
+## Earlier editor benchmark
 
 [Results and engine descriptions](RESULTS.md) · [All measured scores](TABLES.md) · [100 technical examples with each engine’s outputs](EXAMPLES.md) · [2026 research and commercial products](CURRENT.md)
 

@@ -1,0 +1,42 @@
+{
+  "name": "live",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "first_reply_ms": 636.01,
+  "warm_bytes": {
+    "VmHWM": 135192576,
+    "VmRSS": 135192576
+  },
+  "end_bytes": {
+    "VmHWM": 177614848,
+    "VmRSS": 161906688
+  },
+  "files": {
+    "model.onnx": 592851,
+    "weights.bin": 80590120,
+    "tokenizer.json": 669368,
+    "config.json": 300715
+  },
+  "artifacts_bytes": 82153054,
+  "short": {
+    "n": 100,
+    "mean_ms": 10.237,
+    "p50_ms": 10.083,
+    "p95_ms": 12.501,
+    "p99_ms": 13.808
+  },
+  "prefixes": {
+    "n": 499,
+    "mean_ms": 7.023,
+    "p50_ms": 6.97,
+    "p95_ms": 9.331,
+    "p99_ms": 10.498
+  },
+  "paragraphs": {
+    "n": 245,
+    "mean_ms": 73.699,
+    "p50_ms": 67.219,
+    "p95_ms": 152.953,
+    "p99_ms": 193.974
+  },
+  "output_differences": 0
+}

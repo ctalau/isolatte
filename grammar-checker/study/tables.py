@@ -1,0 +1,193 @@
+"""Generate the study tables from aggregate results without original evaluation texts."""
+
+import json
+from pathlib import Path
+
+ROOT = Path("study/results")
+BASES = ("lt-dec", "desktop", "review")
+CPU = ("quiet", "assist", "live", "compact", "base")
+GPU = ("guard", "fast", "web", "selective", "ensemble")
+ALL = BASES + CPU + GPU
+
+
+def display(n):
+    return {"lt-dec": "LT Dec", "desktop": "Desktop v1", "review": "Review v1"}.get(
+        n, n.title()
+    )
+
+
+def get(name, folder=ROOT):
+    return json.loads((folder / (name + ".json")).read_text())
+
+
+def record(n):
+    if n not in BASES:
+        return get(n)
+
+    def old(k):
+        return get(k, Path("results"))
+
+    outcomes = old("outcomes")
+    tech = outcomes["technical"][n]
+    return dict(
+        conll14=old(n + "-m2"),
+        jfleg=old("standard-" + n)["jfleg"],
+        cweb_full=old("standard-" + n + "-full")["cweb_full"],
+        web={"clean_changed": outcomes["cweb_full"][n]},
+        technical={
+            "exact_on_error": tech["exact"],
+            "clean_changed": tech["clean_changed"],
+        },
+        **old("ctseg-" + n),
+    )
+
+
+def table(headers, rows):
+    headers = headers.split("|")
+
+    def line(values):
+        assert len(values) == len(headers)
+        return "| " + " | ".join(str(x) for x in values) + " |"
+
+    return "\n".join(
+        [line(headers), line(["---"] + ["---:"] * (len(headers) - 1)), *map(line, rows)]
+    )
+
+
+def pct(v):
+    return f"{100 * v:.2f}"
+
+
+def scores(n, d):
+    web = d["cweb_full"]
+    return [
+        display(n),
+        *(pct(d["conll14"][k]) for k in ("precision", "recall", "f05")),
+        pct(d["jfleg"]["gleu"]),
+        pct(d["macro_m2"]["all"]["f05"]),
+        pct(web["correction"]["f05"]),
+        pct(web["mean_individual_f05"]),
+        pct(web["generic"]["f05"]),
+    ]
+
+
+def alarms(n, d):
+    web = d["cweb_full"]
+    det = web["detection"]
+    fix = web["correction"]
+    return [
+        display(n),
+        det["tp"],
+        det["fp"],
+        det["fn"],
+        pct(det["recall"]),
+        pct(fix["precision"]),
+        pct(fix["recall"]),
+        web["consensus"]["matched"],
+        d["web"]["clean_changed"]["count"],
+    ]
+
+
+def controlled(n, d):
+    ct = d["paired"]["all"]
+    tech = d["technical"]
+    return [
+        display(n),
+        pct(d["macro_m2"]["all"]["recall"]),
+        ct["source_changed"],
+        ct["exact"],
+        ct["control_changed"],
+        ct["exact_and_control_preserved"],
+        tech["exact_on_error"]["count"],
+        tech["clean_changed"]["count"],
+    ]
+
+
+def worker(n):
+    v = get(n + "-worker")
+    return [
+        display(n),
+        round(v["artifacts_bytes"] / 1e6, 1),
+        round(v["end_bytes"]["VmHWM"] / 1e6, 1),
+        round(v["first_reply_ms"]),
+        round(v["prefixes"]["p95_ms"], 1),
+        round(v["short"]["p50_ms"], 1),
+        round(v["short"]["p95_ms"], 1),
+        round(v["paragraphs"]["p95_ms"], 1),
+    ]
+
+
+def service(n):
+    v = get(n + "-service")
+    return [
+        display(n),
+        round(v["process_peak_rss_kib"] * 1024 / 1e9, 2),
+        round(v["peak_allocated_bytes"] / 1e9, 2),
+        round(v["peak_reserved_bytes"] / 1e9, 2),
+        round(v["short_ms"]["p95"], 1),
+        round(v["paragraph_ms"]["p50"], 1),
+        round(v["paragraph_ms"]["p95"], 1),
+        round(v["paragraph_ms"]["sequential_per_second"], 1),
+        round(v["network"]["p95_ms"]) if "network" in v else "—",
+    ]
+
+
+def generate():
+    data = {n: record(n) for n in ALL}
+    totals = get("conll-counts")
+    for n, r in data.items():
+        assert abs(r["conll14"]["f05"] - totals[n]["f05"]) < 0.00011
+    return {
+        "scores": table(
+            "Profile|P|R|M²|GLEU|CTSEG|Web|Mean|Web G",
+            [scores(n, r) for n, r in data.items()],
+        ),
+        "alarms": table(
+            "Profile|Hit|Extra|Miss|Det R|Fix P|Fix R|Agreed|Changed",
+            [alarms(n, r) for n, r in data.items()],
+        ),
+        "controlled": table(
+            "Profile|Macro R|Touched|Exact|Control|Joint|Tech|Clean",
+            [controlled(n, r) for n, r in data.items()],
+        ),
+        "cpu": table(
+            "Profile|Files|RAM|Start|Type 95|Short 50|Short 95|Para 95",
+            [worker(n) for n in CPU],
+        ),
+        "gpu": table(
+            "Profile|RAM|Alloc|Res.|Short 95|Para 50|Para 95|Req/s|HTTP 95",
+            [service(n) for n in GPU],
+        ),
+        "counts": table(
+            "CoNLL system|Hit|Extra|Miss|Changed|M²",
+            [
+                ["GECToR-2024 *", 1218, 407, 1508, 8, "66.01"],
+                ["Vote (7) *", 1217, 237, 1447, 4, "71.76"],
+                ["Vote + ranking *", 1269, 243, 1403, 4, "72.76"],
+            ]
+            + [
+                [
+                    display(n),
+                    *(totals[n][k] for k in ("matched", "extra", "missed", "changed")),
+                    pct(r["conll14"]["f05"]),
+                ]
+                for n, r in data.items()
+            ],
+        ),
+    }
+
+
+if __name__ == "__main__":
+    from re import subn
+
+    doc = Path("study/PAPER.md")
+    text = doc.read_text()
+    for key, body in generate().items():
+        text, count = subn(
+            r"(?m)^(\*Table [0-9]+ · " + key + r" · [^\n]+\*\n\n)(?:\|[^\n]*\n)+",
+            lambda m, body=body: m[1] + body + "\n",
+            text,
+        )
+        if count != 1:
+            raise ValueError(f"Expected one table slot for {key}")
+    doc.write_text(text)
