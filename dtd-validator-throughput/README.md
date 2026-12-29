@@ -7,6 +7,9 @@ pure-Rust one (**rusty_xml**), libxml2 used as a library with cached DTDs,
 by far — **validators compiled from the DTDs into Rust, JavaScript and Java code**
 (see [Compiling the DTDs to Rust, JS and Java](#compiling-the-dtds-to-rust-js-and-java)).
 
+See also the [Rust, Blood and x86-64 assembly comparison](native-backends/README.md)
+using 376 DITA-OT documents and the same XML parser for all three backends.
+
 ## Corpus
 
 - `oxygenxml/userguide` @ HEAD (shallow clone): **2,757 `.dita` topics, 15.1 MB**

@@ -1,0 +1,35 @@
+namespace model
+
+// Three 7-bit digits per word keep static strings valid UTF-8. A record is a (key, value) pair.
+fn word(data: str, i: u32) -> u32 {
+    let j = i.to_u64() * 3
+    data.byte(j).to_u32() | (data.byte(j + 1).to_u32() << 7) | (data.byte(j + 2).to_u32() << 14)
+}
+
+fn lookup(offsets: str, records: str, row: u32, key: u32) -> u32 {
+    let lo = word(offsets, row)
+    let hi = word(offsets, row + 1)
+    while lo < hi {
+        let mid = (lo + hi) / 2
+        let k = word(records, mid * 2)
+        if k == key { return word(records, mid * 2 + 1) }
+        if k < key { lo = mid + 1 } else { hi = mid }
+    }
+    65535
+}
+
+@export("dtd_step")
+pub fn dtd_step(state: u32, symbol: u32) -> u32 {
+    lookup(TRANS_OFF, TRANS, state, symbol)
+}
+
+@export("dtd_attr")
+pub fn dtd_attr(list: u32, attr: u32) -> u32 {
+    lookup(ATTR_OFF, ATTR, list, attr)
+}
+
+@export("dtd_final")
+pub fn dtd_final(state: u32) -> u32 {
+    let flags = FLAGS
+    flags.byte(state.to_u64()).to_u32()
+}

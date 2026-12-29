@@ -1,0 +1,5 @@
+Package {
+    name: "model"
+    version: "0.1.0"
+    ffi: Ffi { symbols: ["dtd_step", "dtd_attr", "dtd_final"] }
+}
