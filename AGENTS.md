@@ -11,6 +11,7 @@ Each top-level folder is a self-contained experiment or research artifact. Do no
 
 - **bwrap-seccomp** — bubblewrap sandbox with a custom seccomp-BPF syscall filter
 - **nsjail-dita** — nsjail jail for DITA-OT processing with namespace isolation and capability drops
+- **dita-ot-ant-overhead** — inventory of how DITA-OT 4.4.2 uses Ant and an Ant-free HTML5 pipeline benchmarked on the Oxygen user guide: no process is forked and removing Ant saves ~2 s of 52 s (byte-identical output), while an indexed file lookup, a repaired in-memory store and parallel steps give 28 s (1.85x); also finds that stock `store-type=memory` skips DITAVAL filtering
 - **smokescreen-proxy** — egress ACL enforcement via Stripe's Smokescreen proxy over a veth pair
 - **podman-node-v10** — baseline podman setup for a constrained Node v10 container environment
 - **jenkins-container** — Jenkins CI inside a udocker container with isolated repos and restricted auth

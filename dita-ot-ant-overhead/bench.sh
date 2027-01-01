@@ -22,5 +22,9 @@ for i in $(seq 8); do
     t=$( { time "${c[@]}" >/dev/null 2>&1; } 2>&1 ); printf '%s\t%s\n' $k "$t" >> "$WORK/mini.tsv"
   done
 done
-"$D/bin/dita" -i "$M" -f html5 --filter="$V" -o "$WORK/o/m" -t "$WORK/t/m" --repeat=12 2>&1 | grep -iE '[0-9]+ ?ms' > "$WORK/mini-repeat.txt"
+# warm JVM: cumulative milliseconds since JVM start after each of 12 builds
+CLASSPATH=; . "$D/config/env.sh"
+java -Dtasktimer.out="$WORK/r/warm" -cp "$CP" -Dant.home="$D" -Ddita.dir="$D" org.apache.tools.ant.launch.Launcher -buildfile "$D/build.xml" \
+  -main TimedMain -i "$M" -f html5 --filter="$V" -o "$WORK/o/m" -t "$WORK/t/m" --repeat=12 >/dev/null 2>&1
+for i in $(seq 12); do awk -F'\t' '$1=="_jvm"{print $3}' "$WORK/r/warm.$i.tsv"; done > "$WORK/mini-warm.txt"
 echo finished > "$WORK/bench.done"
