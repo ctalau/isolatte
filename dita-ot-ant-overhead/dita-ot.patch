@@ -1,0 +1,232 @@
+diff --git a/src/main/java/org/dita/dost/module/CleanPreprocessModule.java b/src/main/java/org/dita/dost/module/CleanPreprocessModule.java
+index 056c559..fd5846e 100644
+--- a/src/main/java/org/dita/dost/module/CleanPreprocessModule.java
++++ b/src/main/java/org/dita/dost/module/CleanPreprocessModule.java
+@@ -184,11 +184,11 @@ public class CleanPreprocessModule extends AbstractPipelineModuleImpl {
+               job.getStore().transform(srcFile.toURI(), destFile.toURI(), processingPipe);
+               if (!srcFile.equals(destFile)) {
+                 logger.debug("Deleting " + srcFile.toURI());
+-                FileUtils.deleteQuietly(srcFile);
++                job.getStore().delete(srcFile.toURI());
+               }
+             } else if (!srcFile.equals(destFile)) {
+               logger.info("Moving " + srcFile.toURI() + " to " + destFile.toURI());
+-              FileUtils.moveFile(srcFile, destFile);
++              job.getStore().move(srcFile.toURI(), destFile.toURI());
+             }
+           }
+         }
+diff --git a/src/main/java/org/dita/dost/module/FilterModule.java b/src/main/java/org/dita/dost/module/FilterModule.java
+index 679005e..3271512 100644
+--- a/src/main/java/org/dita/dost/module/FilterModule.java
++++ b/src/main/java/org/dita/dost/module/FilterModule.java
+@@ -40,7 +40,7 @@ final class FilterModule extends AbstractPipelineModuleImpl {
+     final String transtype = input.getAttribute(ANT_INVOKER_EXT_PARAM_TRANSTYPE);
+     final File ditavalFile = Optional
+       .of(new File(job.tempDir, FILE_NAME_MERGED_DITAVAL))
+-      .filter(File::exists)
++      .filter(f -> job.getStore().exists(f.toURI()))
+       .orElse(null);
+ 
+     final DitaValReader ditaValReader = new DitaValReader();
+@@ -86,7 +86,7 @@ final class FilterModule extends AbstractPipelineModuleImpl {
+         logger.info("Loading subject schemes");
+         for (final URI schema : schemaSet) {
+           final File scheme = new File(job.tempDirURI.resolve(schema.getPath() + SUBJECT_SCHEME_EXTENSION));
+-          if (scheme.exists()) {
++          if (job.getStore().exists(scheme.toURI())) {
+             subjectSchemeReader.loadSubjectScheme(scheme);
+           }
+         }
+@@ -100,7 +100,7 @@ final class FilterModule extends AbstractPipelineModuleImpl {
+         if (!writer.hasElementOutput()) {
+           logger.info("All content in " + file.getAbsolutePath() + " was filtered out");
+           job.remove(f);
+-          FileUtils.delete(file);
++          job.getStore().delete(file.toURI());
+         }
+       } catch (final Exception e) {
+         logger.error("Failed to profile " + file.getAbsolutePath() + ": " + e.getMessage());
+diff --git a/src/main/java/org/dita/dost/module/ProfileModule.java b/src/main/java/org/dita/dost/module/ProfileModule.java
+index 8aab0fc..8d5aa4d 100644
+--- a/src/main/java/org/dita/dost/module/ProfileModule.java
++++ b/src/main/java/org/dita/dost/module/ProfileModule.java
+@@ -89,7 +89,7 @@ public final class ProfileModule extends AbstractPipelineModuleImpl {
+     final String transtype = input.getAttribute(ANT_INVOKER_EXT_PARAM_TRANSTYPE);
+     final File ditavalFile = Optional
+       .of(new File(job.tempDir, FILE_NAME_MERGED_DITAVAL))
+-      .filter(File::exists)
++      .filter(f -> job.getStore().exists(f.toURI()))
+       .orElse(null);
+ 
+     final DitaValReader ditaValReader = new DitaValReader();
+diff --git a/src/main/java/org/dita/dost/module/filter/MapBranchFilterModule.java b/src/main/java/org/dita/dost/module/filter/MapBranchFilterModule.java
+index 37a3408..f4f151a 100644
+--- a/src/main/java/org/dita/dost/module/filter/MapBranchFilterModule.java
++++ b/src/main/java/org/dita/dost/module/filter/MapBranchFilterModule.java
+@@ -81,7 +81,7 @@ public class MapBranchFilterModule extends AbstractBranchFilterModule {
+     this.map = fi.uri;
+     currentFile = job.tempDirURI.resolve(map);
+     ditavalFile =
+-      Optional.of(new File(job.tempDir, FILE_NAME_MERGED_DITAVAL)).filter(File::exists).map(File::toURI).orElse(null);
++      Optional.of(new File(job.tempDir, FILE_NAME_MERGED_DITAVAL)).filter(f -> job.getStore().exists(f.toURI())).map(File::toURI).orElse(null);
+ 
+     logger.info("Processing " + currentFile);
+     final Document doc;
+diff --git a/src/main/java/org/dita/dost/module/reader/AbstractReaderModule.java b/src/main/java/org/dita/dost/module/reader/AbstractReaderModule.java
+index 4ffaaba..399eb8f 100644
+--- a/src/main/java/org/dita/dost/module/reader/AbstractReaderModule.java
++++ b/src/main/java/org/dita/dost/module/reader/AbstractReaderModule.java
+@@ -316,7 +316,7 @@ public abstract class AbstractReaderModule extends AbstractPipelineModuleImpl {
+         .map(Boolean::parseBoolean)
+         .orElse(true);
+     if (profilingEnabled) {
+-      ditavalFile = Optional.of(new File(job.tempDir, FILE_NAME_MERGED_DITAVAL)).filter(File::exists).orElse(null);
++      ditavalFile = Optional.of(new File(job.tempDir, FILE_NAME_MERGED_DITAVAL)).filter(f -> job.getStore().exists(f.toURI())).orElse(null);
+     }
+   }
+ 
+diff --git a/src/main/java/org/dita/dost/reader/SubjectSchemeReader.java b/src/main/java/org/dita/dost/reader/SubjectSchemeReader.java
+index 1d37b44..3b768f9 100644
+--- a/src/main/java/org/dita/dost/reader/SubjectSchemeReader.java
++++ b/src/main/java/org/dita/dost/reader/SubjectSchemeReader.java
+@@ -116,7 +116,7 @@ public class SubjectSchemeReader {
+    */
+   public Map<URI, Set<URI>> readMapFromXML(final File inputFile) throws IOException {
+     final Map<URI, Set<URI>> graph = new HashMap<>();
+-    if (!inputFile.exists()) {
++    if (!job.getStore().exists(inputFile.toURI())) {
+       return Collections.emptyMap();
+     }
+     final Properties prop = new Properties();
+diff --git a/src/main/java/org/dita/dost/store/CacheStore.java b/src/main/java/org/dita/dost/store/CacheStore.java
+index 4e49c3e..deac4d6 100644
+--- a/src/main/java/org/dita/dost/store/CacheStore.java
++++ b/src/main/java/org/dita/dost/store/CacheStore.java
+@@ -15,6 +15,7 @@ import static org.dita.dost.util.URLUtils.toURI;
+ import java.io.*;
+ import java.net.URI;
+ import java.util.*;
++import java.util.concurrent.ConcurrentHashMap;
+ import javax.xml.transform.Source;
+ import javax.xml.transform.TransformerException;
+ import javax.xml.transform.dom.DOMSource;
+@@ -54,7 +55,7 @@ public class CacheStore extends AbstractStore implements Store {
+   public CacheStore(final File tempDir, final XMLUtils xmlUtils) {
+     super(tempDir, xmlUtils);
+     fallback = new StreamStore(tempDir, xmlUtils);
+-    this.cache = new HashMap<>();
++    this.cache = new ConcurrentHashMap<>();
+   }
+ 
+   @Override
+@@ -198,6 +199,7 @@ public class CacheStore extends AbstractStore implements Store {
+             source.setSystemId(f.toString());
+             final XdmNode node = xmlUtils.getProcessor().newDocumentBuilder().build(source);
+             put(f, new Entry(entry.doc, node, entry.bytes));
++            return node;
+           } catch (SaxonApiException e) {
+             throw new IOException(e);
+           }
+diff --git a/src/main/java/org/dita/dost/util/Job.java b/src/main/java/org/dita/dost/util/Job.java
+index c7baee5..c6b1afd 100644
+--- a/src/main/java/org/dita/dost/util/Job.java
++++ b/src/main/java/org/dita/dost/util/Job.java
+@@ -122,6 +122,11 @@ public final class Job {
+   public final URI tempDirURI;
+   private final File jobFile;
+   private final Map<URI, FileInfo> files = new ConcurrentHashMap<>();
++  /**
++   * Entries of {@link #files} by src and by result URI, keyed again by temp URI. {@link #getFileInfo(URI)} uses it to
++   * answer misses and unique hits without scanning all files. Built on first use; {@code null} when not built.
++   */
++  private volatile Map<URI, Map<URI, FileInfo>> bySrcOrResult;
+   private long lastModified;
+   private final Store store;
+ 
+@@ -410,7 +415,12 @@ public final class Job {
+    * Add file info. If file info with the same file already exists, it will be replaced.
+    */
+   public void add(final FileInfo fileInfo) {
+-    files.put(fileInfo.uri, fileInfo);
++    final FileInfo old = files.put(fileInfo.uri, fileInfo);
++    final Map<URI, Map<URI, FileInfo>> index = bySrcOrResult;
++    if (index != null) {
++      unindex(index, old);
++      index(index, fileInfo);
++    }
+   }
+ 
+   /**
+@@ -419,7 +429,12 @@ public final class Job {
+    * @return removed file info, {@code null} if not found
+    */
+   public FileInfo remove(final FileInfo fileInfo) {
+-    return files.remove(fileInfo.uri);
++    final FileInfo old = files.remove(fileInfo.uri);
++    final Map<URI, Map<URI, FileInfo>> index = bySrcOrResult;
++    if (index != null) {
++      unindex(index, old);
++    }
++    return old;
+   }
+ 
+   /**
+@@ -555,6 +570,20 @@ public final class Job {
+       final URI relative = getRelativePath(jobFile.toURI(), file);
+       return files.get(relative);
+     } else {
++      Map<URI, Map<URI, FileInfo>> index = bySrcOrResult;
++      if (index == null) {
++        index = buildIndex();
++      }
++      final Map<URI, FileInfo> candidates = index.get(file);
++      if (candidates == null || candidates.isEmpty()) {
++        return null;
++      }
++      if (candidates.size() == 1) {
++        for (final FileInfo candidate : candidates.values()) {
++          return candidate;
++        }
++      }
++      // Ambiguous: keep the original scan so that the same entry wins.
+       return files
+         .values()
+         .stream()
+@@ -564,6 +593,36 @@ public final class Job {
+     }
+   }
+ 
++  private synchronized Map<URI, Map<URI, FileInfo>> buildIndex() {
++    if (bySrcOrResult == null) {
++      final Map<URI, Map<URI, FileInfo>> index = new ConcurrentHashMap<>();
++      files.values().forEach(fi -> index(index, fi));
++      bySrcOrResult = index;
++    }
++    return bySrcOrResult;
++  }
++
++  private static void index(final Map<URI, Map<URI, FileInfo>> index, final FileInfo fi) {
++    if (fi.src != null) {
++      index.computeIfAbsent(fi.src, k -> new ConcurrentHashMap<>()).put(fi.uri, fi);
++    }
++    if (fi.result != null) {
++      index.computeIfAbsent(fi.result, k -> new ConcurrentHashMap<>()).put(fi.uri, fi);
++    }
++  }
++
++  private static void unindex(final Map<URI, Map<URI, FileInfo>> index, final FileInfo fi) {
++    if (fi == null) {
++      return;
++    }
++    for (final URI key : new URI[] { fi.src, fi.result }) {
++      final Map<URI, FileInfo> m = key != null ? index.get(key) : null;
++      if (m != null) {
++        m.remove(fi.uri);
++      }
++    }
++  }
++
+   /**
+    * Get or create FileInfo for given path.
+    * @param file relative URI to temporary directory
